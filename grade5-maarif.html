@@ -4,17 +4,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grade 5 Maarif Model | ELT Library</title>
+<title>Grade 5 Maarif Model - ELT Library</title>
 
 <style>
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Arial, sans-serif;
     background: #F4F8FC;
     color: #17365D;
 }
@@ -28,25 +28,23 @@ header {
 }
 
 .logo {
-    color: #FFFFFF;
+    color: white;
     font-size: 23px;
     font-weight: bold;
-    letter-spacing: 1px;
 }
 
 header a {
-    color: #FFFFFF;
+    color: white;
     text-decoration: none;
-    font-size: 14px;
 }
 
 .hero {
     background: linear-gradient(135deg, #17365D, #315F8F);
-    color: #FFFFFF;
-    padding: 65px 8%;
+    color: white;
+    padding: 60px 8%;
 }
 
-.hero-label {
+.hero span {
     color: #E5B85C;
     font-size: 13px;
     font-weight: bold;
@@ -54,7 +52,7 @@ header a {
 }
 
 .hero h1 {
-    font-size: 38px;
+    font-size: 36px;
     margin: 15px 0;
 }
 
@@ -66,13 +64,13 @@ header a {
 
 .container {
     max-width: 1150px;
-    width: 90%;
     margin: 45px auto;
+    padding: 0 25px;
 }
 
 .container h2 {
-    font-size: 26px;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+    font-size: 25px;
 }
 
 .description {
@@ -82,16 +80,16 @@ header a {
 
 .theme-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 18px;
 }
 
 .theme-card {
-    background: #FFFFFF;
+    background: white;
     border: 1px solid #DCE6F0;
     border-radius: 12px;
     padding: 23px;
-    min-height: 165px;
+    min-height: 160px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -106,7 +104,7 @@ header a {
     box-shadow: 0 7px 20px rgba(23,54,93,0.09);
 }
 
-.theme-number {
+.number {
     color: #B58A35;
     font-size: 12px;
     font-weight: bold;
@@ -123,10 +121,10 @@ header a {
     color: #315F8F;
     font-size: 13px;
     font-weight: bold;
-    margin-top: 16px;
+    margin-top: 15px;
 }
 
-.revision-card {
+.revision {
     border-top: 4px solid #E5B85C;
 }
 
@@ -139,27 +137,19 @@ footer {
     font-size: 13px;
 }
 
-@media (max-width: 850px) {
+@media (max-width: 800px) {
     .theme-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (max-width: 550px) {
-    header {
-        padding: 18px 6%;
-    }
-
-    .hero {
-        padding: 45px 6%;
+    .theme-grid {
+        grid-template-columns: 1fr;
     }
 
     .hero h1 {
         font-size: 29px;
-    }
-
-    .theme-grid {
-        grid-template-columns: 1fr;
     }
 }
 </style>
@@ -173,11 +163,11 @@ footer {
 </header>
 
 <section class="hero">
-    <div class="hero-label">ENGLISH LEARNING MATERIALS</div>
+    <span>ENGLISH LEARNING MATERIALS</span>
     <h1>Grade 5 – Maarif Model</h1>
     <p>
-        Explore the official 8 themes of the Grade 5 English Curriculum.
-        Select a theme to discover its learning topics and resources.
+        Explore the Grade 5 English Curriculum.
+        Choose a theme to discover learning topics and educational resources.
     </p>
 </section>
 
@@ -185,81 +175,81 @@ footer {
 
     <h2>Explore the Themes</h2>
     <p class="description">
-        Choose a theme to explore its topics and learning resources.
+        Select a theme to explore its learning resources.
     </p>
 
     <div class="theme-grid">
 
-        <a class="theme-card revision-card" href="resources.html?grade=5&amp;program=maarif&amp;section=revision-week">
+        <a class="theme-card revision" href="resources.html?grade=5&amp;program=maarif&amp;section=revision-week">
             <div>
-                <div class="theme-number">REVISION</div>
+                <div class="number">REVISION</div>
                 <h3>Revision Week</h3>
             </div>
-            <span class="explore">Explore →</span>
+            <div class="explore">Explore →</div>
         </a>
 
         <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-1">
             <div>
-                <div class="theme-number">THEME 01</div>
+                <div class="number">THEME 01</div>
                 <h3>School Life</h3>
             </div>
-            <span class="explore">Explore →</span>
+            <div class="explore">Explore →</div>
         </a>
 
         <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-2">
             <div>
-                <div class="theme-number">THEME 02</div>
+                <div class="number">THEME 02</div>
                 <h3>Classroom Life</h3>
             </div>
-            <span class="explore">Explore →</span>
+            <div class="explore">Explore →</div>
         </a>
 
         <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-3">
             <div>
-                <div class="theme-number">THEME 03</div>
+                <div class="number">THEME 03</div>
                 <h3>Personal Life</h3>
             </div>
-            <span class="explore">Explore →</span>
+            <div class="explore">Explore →</div>
         </a>
 
         <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-4">
             <div>
-                <div class="theme-number">THEME 04</div>
+                <div class="number">THEME 04</div>
                 <h3>Family Life</h3>
             </div>
-            <span class="explore">Explore →</span>
+            <div class="explore">Explore →</div>
         </a>
 
         <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-5">
             <div>
-                <div class="theme-number">THEME 05</div>
+                <div class="number">THEME 05</div>
                 <h3>Life in the Neighbourhood &amp; City</h3>
             </div>
-            <span class="explore">Explore →</span>
+            <div class="explore">Explore →</div>
         </a>
 
         <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-6">
             <div>
-                <div class="theme-number">THEME 06</div>
+                <div class="number">THEME 06</div>
                 <h3>Life in the World</h3>
             </div>
-            <span class="explore">Explore →</span>
+            <div class="explore">Explore →</div>
         </a>
 
         <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-7">
             <div>
-                <div class="theme-number">THEME 07</div>
+                <div class="number">THEME 07</div>
                 <h3>Life in Nature</h3>
             </div>
-            <span class="explore">Explore →</span>
+            <div class="explore">Explore →</div>
         </a>
 
         <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-8">
             <div>
-                <div class="theme-number">THEME 08</div>
+                <div class="number">THEME 08</div>
                 <h3>Life in the Universe &amp; Future</h3>
             </div>
-            <span class="explore">Explore →</span>
+            <div class="explore">Explore →</div>
         </a>
 
     </div>
