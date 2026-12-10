@@ -2,287 +2,272 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Grade 5 Maarif Model English learning themes and resources.">
-    <title>Grade 5 Maarif Model | ELT Library</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 5 Maarif Model | ELT Library</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: #F4F8FC;
-            color: #17365D;
-            line-height: 1.6;
-        }
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #F4F8FC;
+    color: #17365D;
+}
 
-        header {
-            background-color: #17365D;
-            color: #FFFFFF;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+header {
+    background: #17365D;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-        .logo {
-            font-size: 23px;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
+.logo {
+    color: #FFFFFF;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
 
-        header a {
-            color: #FFFFFF;
-            text-decoration: none;
-            font-size: 14px;
-        }
+header a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+}
 
-        header a:hover {
-            color: #E5B85C;
-        }
+.hero {
+    background: linear-gradient(135deg, #17365D, #315F8F);
+    color: #FFFFFF;
+    padding: 65px 8%;
+}
 
-        .hero {
-            background: linear-gradient(135deg, #17365D, #315F8F);
-            color: #FFFFFF;
-            padding: 65px 8%;
-        }
+.hero-label {
+    color: #E5B85C;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
 
-        .hero-label {
-            color: #E5B85C;
-            font-size: 13px;
-            font-weight: bold;
-            letter-spacing: 2px;
-        }
+.hero h1 {
+    font-size: 38px;
+    margin: 15px 0;
+}
 
-        .hero h1 {
-            font-size: 38px;
-            margin: 15px 0;
-            line-height: 1.25;
-        }
+.hero p {
+    color: #DCEAF7;
+    max-width: 650px;
+    line-height: 1.7;
+}
 
-        .hero p {
-            color: #DCEAF7;
-            max-width: 680px;
-            font-size: 16px;
-        }
+.container {
+    max-width: 1150px;
+    width: 90%;
+    margin: 45px auto;
+}
 
-        .container {
-            width: 84%;
-            max-width: 1150px;
-            margin: 45px auto;
-        }
+.container h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
 
-        .section-title {
-            font-size: 26px;
-            margin-bottom: 8px;
-        }
+.description {
+    color: #64748B;
+    margin-bottom: 28px;
+}
 
-        .section-description {
-            color: #64748B;
-            margin-bottom: 28px;
-        }
+.theme-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
 
-        .theme-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 18px;
-        }
+.theme-card {
+    background: #FFFFFF;
+    border: 1px solid #DCE6F0;
+    border-radius: 12px;
+    padding: 23px;
+    min-height: 165px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: #17365D;
+    transition: 0.2s;
+}
 
-        .theme-card {
-            background-color: #FFFFFF;
-            border: 1px solid #DCE6F0;
-            border-radius: 12px;
-            padding: 23px;
-            min-height: 165px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            text-decoration: none;
-            color: #17365D;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-        }
+.theme-card:hover {
+    transform: translateY(-4px);
+    border-color: #E5B85C;
+    box-shadow: 0 7px 20px rgba(23,54,93,0.09);
+}
 
-        .theme-card:hover {
-            transform: translateY(-4px);
-            border-color: #E5B85C;
-            box-shadow: 0 7px 20px rgba(23, 54, 93, 0.09);
-        }
+.theme-number {
+    color: #B58A35;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
 
-        .theme-number {
-            color: #B58A35;
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 1.5px;
-            margin-bottom: 12px;
-        }
+.theme-card h3 {
+    font-size: 18px;
+    line-height: 1.4;
+}
 
-        .theme-card h3 {
-            font-size: 18px;
-            line-height: 1.4;
-        }
+.explore {
+    color: #315F8F;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 16px;
+}
 
-        .explore {
-            color: #315F8F;
-            font-size: 13px;
-            font-weight: bold;
-            margin-top: 16px;
-        }
+.revision-card {
+    border-top: 4px solid #E5B85C;
+}
 
-        .revision-card {
-            border-top: 4px solid #E5B85C;
-        }
+footer {
+    background: #17365D;
+    color: #DCEAF7;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+    font-size: 13px;
+}
 
-        footer {
-            background-color: #17365D;
-            color: #DCEAF7;
-            text-align: center;
-            padding: 25px 15px;
-            margin-top: 60px;
-            font-size: 13px;
-        }
+@media (max-width: 850px) {
+    .theme-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
 
-        @media (max-width: 850px) {
-            .theme-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
+@media (max-width: 550px) {
+    header {
+        padding: 18px 6%;
+    }
 
-            .container {
-                width: 90%;
-            }
-        }
+    .hero {
+        padding: 45px 6%;
+    }
 
-        @media (max-width: 550px) {
-            header {
-                padding: 18px 6%;
-            }
+    .hero h1 {
+        font-size: 29px;
+    }
 
-            .hero {
-                padding: 45px 6%;
-            }
-
-            .hero h1 {
-                font-size: 29px;
-            }
-
-            .theme-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    .theme-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <div class="logo">ELT LIBRARY</div>
-        <a href="index.html">← Back to Home</a>
-    </header>
+<header>
+    <div class="logo">ELT LIBRARY</div>
+    <a href="index.html">← Back to Home</a>
+</header>
 
-    <section class="hero">
-        <div class="hero-label">ENGLISH LEARNING MATERIALS</div>
-        <h1>Grade 5 – Maarif Model</h1>
-        <p>
-            Explore the 8 themes of the Grade 5 English Curriculum.
-            Select a theme to discover its learning topics and
-            educational resources.
-        </p>
-    </section>
+<section class="hero">
+    <div class="hero-label">ENGLISH LEARNING MATERIALS</div>
+    <h1>Grade 5 – Maarif Model</h1>
+    <p>
+        Explore the official 8 themes of the Grade 5 English Curriculum.
+        Select a theme to discover its learning topics and resources.
+    </p>
+</section>
 
-    <main class="container">
+<main class="container">
 
-        <h2 class="section-title">Explore the Themes</h2>
-        <p class="section-description">
-            Choose a theme to explore its topics and learning resources.
-        </p>
+    <h2>Explore the Themes</h2>
+    <p class="description">
+        Choose a theme to explore its topics and learning resources.
+    </p>
 
-        <div class="theme-grid">
+    <div class="theme-grid">
 
-            <a class="theme-card revision-card"
-               href="resources.html?grade=5&amp;program=maarif&amp;section=revision-week">
-                <div>
-                    <div class="theme-number">REVISION</div>
-                    <h3>Revision Week</h3>
-                </div>
-                <span class="explore">Explore →</span>
-            </a>
+        <a class="theme-card revision-card" href="resources.html?grade=5&amp;program=maarif&amp;section=revision-week">
+            <div>
+                <div class="theme-number">REVISION</div>
+                <h3>Revision Week</h3>
+            </div>
+            <span class="explore">Explore →</span>
+        </a>
 
-            <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-1">
-                <div>
-                    <div class="theme-number">THEME 01</div>
-                    <h3>School Life</h3>
-                </div>
-                <span class="explore">Explore →</span>
-            </a>
+        <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-1">
+            <div>
+                <div class="theme-number">THEME 01</div>
+                <h3>School Life</h3>
+            </div>
+            <span class="explore">Explore →</span>
+        </a>
 
-            <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-2">
-                <div>
-                    <div class="theme-number">THEME 02</div>
-                    <h3>Classroom Life</h3>
-                </div>
-                <span class="explore">Explore →</span>
-            </a>
+        <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-2">
+            <div>
+                <div class="theme-number">THEME 02</div>
+                <h3>Classroom Life</h3>
+            </div>
+            <span class="explore">Explore →</span>
+        </a>
 
-            <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-3">
-                <div>
-                    <div class="theme-number">THEME 03</div>
-                    <h3>Personal Life</h3>
-                </div>
-                <span class="explore">Explore →</span>
-            </a>
+        <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-3">
+            <div>
+                <div class="theme-number">THEME 03</div>
+                <h3>Personal Life</h3>
+            </div>
+            <span class="explore">Explore →</span>
+        </a>
 
-            <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-4">
-                <div>
-                    <div class="theme-number">THEME 04</div>
-                    <h3>Family Life</h3>
-                </div>
-                <span class="explore">Explore →</span>
-            </a>
+        <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-4">
+            <div>
+                <div class="theme-number">THEME 04</div>
+                <h3>Family Life</h3>
+            </div>
+            <span class="explore">Explore →</span>
+        </a>
 
-            <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-5">
-                <div>
-                    <div class="theme-number">THEME 05</div>
-                    <h3>Life in the Neighbourhood &amp; City</h3>
-                </div>
-                <span class="explore">Explore →</span>
-            </a>
+        <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-5">
+            <div>
+                <div class="theme-number">THEME 05</div>
+                <h3>Life in the Neighbourhood &amp; City</h3>
+            </div>
+            <span class="explore">Explore →</span>
+        </a>
 
-            <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-6">
-                <div>
-                    <div class="theme-number">THEME 06</div>
-                    <h3>Life in the World</h3>
-                </div>
-                <span class="explore">Explore →</span>
-            </a>
+        <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-6">
+            <div>
+                <div class="theme-number">THEME 06</div>
+                <h3>Life in the World</h3>
+            </div>
+            <span class="explore">Explore →</span>
+        </a>
 
-            <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-7">
-                <div>
-                    <div class="theme-number">THEME 07</div>
-                    <h3>Life in Nature</h3>
-                </div>
-                <span class="explore">Explore →</span>
-            </a>
+        <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-7">
+            <div>
+                <div class="theme-number">THEME 07</div>
+                <h3>Life in Nature</h3>
+            </div>
+            <span class="explore">Explore →</span>
+        </a>
 
-            <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-8">
-                <div>
-                    <div class="theme-number">THEME 08</div>
-                    <h3>Life in the Universe &amp; Future</h3>
-                </div>
-                <span class="explore">Explore →</span>
-            </a>
+        <a class="theme-card" href="resources.html?grade=5&amp;program=maarif&amp;section=theme-8">
+            <div>
+                <div class="theme-number">THEME 08</div>
+                <h3>Life in the Universe &amp; Future</h3>
+            </div>
+            <span class="explore">Explore →</span>
+        </a>
 
-        </div>
-    </main>
+    </div>
+</main>
 
-    <footer>
-        ELT Library © 2026 | English Learning Resources
-    </footer>
+<footer>
+    ELT Library © 2026 | English Learning Resources
+</footer>
 
 </body>
 </html>
