@@ -5,101 +5,147 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ELT Library | Learning Centre</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f4f7fb;color:#17365d}
 header{height:70px;background:#17365d;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 6%}
 .logo{font-size:23px;font-weight:bold;letter-spacing:1px}
 header a{color:white;text-decoration:none;font-size:14px}
-.layout{display:flex;min-height:calc(100vh - 120px)}
-.sidebar{width:245px;background:white;border-right:1px solid #e0e7ef;padding:28px 18px;flex-shrink:0}
-.sidebar h3{font-size:12px;color:#9aa9ba;margin:0 10px 17px;letter-spacing:1px}
-.menu{display:flex;flex-direction:column;gap:6px}
-.menu button{border:0;background:transparent;text-align:left;padding:13px 14px;border-radius:8px;color:#52677f;font-size:14px;cursor:pointer}
-.menu button:hover,.menu button.active{background:#eaf1f8;color:#17365d;font-weight:bold}
-.content{flex:1;padding:45px 5%;max-width:1100px}
+.hero{background:linear-gradient(135deg,#17365d,#315d8b);color:white;text-align:center;padding:55px 20px}
+.hero h1{font-size:32px;margin-bottom:12px}
+.hero p{color:#e2edf8;line-height:1.7}
+main{max-width:1050px;margin:auto;padding:45px 25px}
 .breadcrumb{font-size:13px;color:#8a9aad;margin-bottom:22px}
-h1{font-size:32px;margin-bottom:12px}
-.description{color:#708197;line-height:1.7;margin-bottom:30px}
-.content-box{background:white;border:1px solid #e1e8f0;border-radius:12px;padding:25px;margin-bottom:18px}
-.content-box h2{font-size:19px;margin-bottom:10px}
-.content-box p{color:#718096;font-size:14px;line-height:1.7}
-.resource-list{display:grid;gap:12px;margin-top:18px}
-.resource{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f8fafc;border:1px solid #e5ebf2;padding:16px;border-radius:9px}
-.resource span{font-size:14px}
-.resource small{color:#9aa9ba}
+.intro{text-align:center;margin-bottom:30px}
+.intro h2{font-size:25px;margin-bottom:10px}
+.intro p{color:#708197;line-height:1.6}
+.topic-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:17px}
+.topic{background:white;border:1px solid #e1e8f0;border-radius:12px;padding:22px;cursor:pointer;text-align:left;color:#17365d;transition:.2s;width:100%}
+.topic:hover{transform:translateY(-3px);border-color:#e5b85c}
+.topic strong{display:block;font-size:17px;margin-bottom:8px}
+.topic span{font-size:13px;color:#8796a8}
+.materials{display:none;background:white;border:1px solid #e1e8f0;border-radius:12px;padding:25px;margin-top:25px}
+.materials.show{display:block}
+.materials h2{font-size:21px;margin-bottom:10px}
+.materials p{color:#708197;line-height:1.6;font-size:14px}
+.material-item{background:#f4f7fb;padding:15px;border-radius:8px;margin-top:12px;font-size:14px}
+.back{display:inline-block;margin-top:25px;color:#17365d;text-decoration:none;font-weight:bold}
 footer{background:#17365d;color:#dceaf7;text-align:center;padding:22px;font-size:13px}
-@media(max-width:650px){.layout{display:block}.sidebar{width:100%;border-right:0;border-bottom:1px solid #e0e7ef;padding:18px}.menu{display:grid;grid-template-columns:1fr 1fr}.content{padding:30px 18px}h1{font-size:26px}}
+@media(max-width:600px){.hero h1{font-size:26px}main{padding:30px 18px}}
 </style>
 </head>
+
 <body>
+
 <header>
 <div class="logo">ELT LIBRARY</div>
-<a href="index.html">← Back to Home</a>
+<a href="grade6-cyd.html">← Back to Themes</a>
 </header>
 
-<div class="layout">
-<aside class="sidebar">
-<h3>LEARNING MENU</h3>
-<div class="menu">
-<button class="active" data-section="grammar">Grammar</button>
-<button data-section="vocabulary">Vocabulary</button>
-<button data-section="worksheets">Worksheets</button>
-<button data-section="listening">Listening</button>
-<button data-section="reading">Reading</button>
-<button data-section="games">Games</button>
-<button data-section="practice">Practice Tests</button>
-</div>
-</aside>
+<section class="hero">
+<h1 id="page-title">Grade 6 – ÇYD</h1>
+<p id="page-description">Explore your learning topics and materials.</p>
+</section>
 
-<main class="content">
-<div class="breadcrumb" id="breadcrumb">ELT Library / Learning Resources / Grammar</div>
-<h1 id="title">Grammar</h1>
-<p class="description" id="description">Improve your English grammar with explanations, examples and activities.</p>
+<main>
+<div class="breadcrumb" id="breadcrumb">ELT Library / Grade 6 / Theme</div>
 
-<div class="content-box">
-<h2 id="box-title">Grammar Topics</h2>
-<p id="box-description">Choose a learning material below.</p>
-<div class="resource-list" id="resource-list">
-<div class="resource"><span>Grammar notes</span><small>Coming soon</small></div>
-<div class="resource"><span>Grammar exercises</span><small>Coming soon</small></div>
-<div class="resource"><span>Grammar practice</span><small>Coming soon</small></div>
+<div class="intro">
+<h2 id="section-title">Learning Topics</h2>
+<p>Select a topic to explore its learning materials.</p>
 </div>
+
+<div class="topic-list" id="topic-list"></div>
+
+<div class="materials" id="materials">
+<h2 id="material-title">Learning Materials</h2>
+<p>Choose a material to continue learning.</p>
+<div class="material-item">PDF materials will be added here.</div>
+<div class="material-item">Worksheets and activities will be added here.</div>
+<div class="material-item">Practice tests will be added here.</div>
 </div>
+
+<a class="back" href="grade6-cyd.html">← Back to Themes</a>
 </main>
-</div>
 
 <footer>© 2026 ELT Library · Learn English, Explore More.</footer>
 
 <script>
-const params=new URLSearchParams(location.search);
-const grade=params.get("grade")||"6";
-const program=params.get("program")||"cyd";
+const params = new URLSearchParams(window.location.search);
+const section = params.get("section") || "theme-1";
 
-const sections={
-grammar:["Grammar","Improve your grammar with clear explanations and examples.","Grammar Topics",["Grammar Notes","Grammar Exercises","Grammar Practice"]],
-vocabulary:["Vocabulary","Learn new words, meanings and pronunciation.","Vocabulary Centre",["Word Lists","Word Meanings","Vocabulary Exercises"]],
-worksheets:["Worksheets","Practise English with printable learning activities.","Worksheets",["Grammar Worksheets","Vocabulary Worksheets","Reading Worksheets"]],
-listening:["Listening","Improve your listening and understanding skills.","Listening Activities",["Listening Practice","Audio Activities","Listening Exercises"]],
-reading:["Reading","Develop your reading and comprehension skills.","Reading Centre",["Reading Texts","Reading Comprehension","Reading Activities"]],
-games:["Games","Learn English through fun and interactive games.","English Games",["Vocabulary Games","Grammar Games","Word Games"]],
-practice:["Practice Tests","Review topics and check your progress.","Practice Centre",["Topic Tests","Mixed Tests","Revision Exercises"]]
+const themes = {
+"revision-week": {
+title:"Revision Week",
+description:"Review and practise your English skills.",
+topics:["Revision Topic 1","Revision Topic 2","Revision Topic 3","General Revision"]
+},
+"theme-1": {
+title:"Theme 1 – School Life & Education",
+description:"Explore school life and education.",
+topics:["Topic 1","Topic 2","Topic 3","Topic 4"]
+},
+"theme-2": {
+title:"Theme 2 – Classroom Life & Learning",
+description:"Discover classroom activities and learning.",
+topics:["Topic 1","Topic 2","Topic 3","Topic 4"]
+},
+"theme-3": {
+title:"Theme 3 – Personal Life & Well-being",
+description:"Learn about personal life and well-being.",
+topics:["Topic 1","Topic 2","Topic 3","Topic 4"]
+},
+"theme-4": {
+title:"Theme 4 – Family Life & Home",
+description:"Explore family life and home.",
+topics:["Topic 1","Topic 2","Topic 3","Topic 4"]
+},
+"theme-5": {
+title:"Theme 5 – Life in the Neighborhood, City & Social Life",
+description:"Discover your neighborhood and social life.",
+topics:["Topic 1","Topic 2","Topic 3","Topic 4"]
+},
+"theme-6": {
+title:"Theme 6 – Life in the World & Culture",
+description:"Explore the world and different cultures.",
+topics:["Topic 1","Topic 2","Topic 3","Topic 4"]
+},
+"theme-7": {
+title:"Theme 7 – Life in Nature & Global Problems",
+description:"Learn about nature and global problems.",
+topics:["Topic 1","Topic 2","Topic 3","Topic 4"]
+},
+"theme-8": {
+title:"Theme 8 – Life in the Universe & Future",
+description:"Discover the universe and the future.",
+topics:["Topic 1","Topic 2","Topic 3","Topic 4"]
+}
 };
 
-function showSection(name){
-const data=sections[name]||sections.grammar;
-document.getElementById("title").textContent=data[0];
-document.getElementById("description").textContent=data[1];
-document.getElementById("box-title").textContent=data[2];
-document.getElementById("box-description").textContent="Grade "+grade+" · "+program.toUpperCase()+" Programme";
-document.getElementById("breadcrumb").textContent="ELT Library / Grade "+grade+" / "+data[0];
-document.getElementById("resource-list").innerHTML=data[3].map(item=>'<div class="resource"><span>'+item+'</span><small>Coming soon</small></div>').join("");
-document.querySelectorAll(".menu button").forEach(button=>button.classList.toggle("active",button.dataset.section===name));
-}
-document.querySelectorAll(".menu button").forEach(button=>{
-button.addEventListener("click",()=>showSection(button.dataset.section));
+const data = themes[section] || themes["theme-1"];
+
+document.getElementById("page-title").textContent = data.title;
+document.getElementById("page-description").textContent = data.description;
+document.getElementById("section-title").textContent = "Learning Topics";
+document.getElementById("breadcrumb").textContent = "ELT Library / Grade 6 / " + data.title;
+
+const list = document.getElementById("topic-list");
+
+data.topics.forEach((topic,index) => {
+const button = document.createElement("button");
+button.className = "topic";
+button.innerHTML = "<strong>" + String(index+1).padStart(2,"0") + " · " + topic + "</strong><span>Explore learning materials →</span>";
+
+button.addEventListener("click", () => {
+document.getElementById("material-title").textContent = topic;
+document.getElementById("materials").classList.add("show");
+document.getElementById("materials").scrollIntoView({behavior:"smooth",block:"center"});
 });
-showSection("grammar");
+
+list.appendChild(button);
+});
 </script>
+
 </body>
 </html>
