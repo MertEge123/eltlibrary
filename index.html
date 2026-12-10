@@ -4,141 +4,118 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ELT Library</title>
+<title>ELT Library | English Learning Resources</title>
 <style>
-* {box-sizing:border-box}
-body {
- margin:0;
- font-family:Arial,sans-serif;
- background:#f7f9fc;
- color:#17365d;
-}
-header {
- background:white;
- padding:22px 8%;
- display:flex;
- justify-content:space-between;
- align-items:center;
-}
-.logo {font-size:25px;font-weight:bold}
-.logo span {color:#c69b42}
-nav a {
- margin-left:20px;
- text-decoration:none;
- color:#17365d;
- font-weight:bold;
-}
-.hero {
- background:#17365d;
- color:white;
- text-align:center;
- padding:90px 20px;
-}
-.hero h1 {font-size:48px;margin:10px}
-.hero p {color:#dceaf7;font-size:18px}
-.btn {
- display:inline-block;
- background:#e5b85c;
- color:#17365d;
- padding:13px 25px;
- border-radius:8px;
- text-decoration:none;
- font-weight:bold;
- margin-top:15px;
-}
-section {padding:55px 8%;text-align:center}
-h2 {font-size:30px}
-.grades {
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:18px;
-}
-.card {
- background:white;
- padding:30px 15px;
- border-radius:13px;
- border:1px solid #dce5ee;
-}
-.card h3 {color:#17365d}
-.quick {
- background:#eaf2f9;
-}
-.quick-items {
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:15px;
-}
-.quick-items div {
- background:white;
- padding:20px 28px;
- border-radius:10px;
- font-weight:bold;
-}
-footer {
- background:#102640;
- color:white;
- text-align:center;
- padding:25px;
-}
-@media(max-width:650px) {
- header {flex-direction:column;gap:15px}
- nav a {margin:5px}
- .grades {grid-template-columns:repeat(2,1fr)}
- .hero h1 {font-size:36px}
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f8fc;color:#17365d}
+header{background:#17365d;color:white;padding:22px 8%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:bold;letter-spacing:1px}
+nav a{color:white;text-decoration:none;margin-left:22px;font-size:14px}
+.hero{padding:85px 8%;text-align:center;background:linear-gradient(135deg,#17365d,#315d8b);color:white}
+.hero h1{font-size:42px;margin-bottom:18px}
+.hero p{font-size:17px;line-height:1.7;max-width:650px;margin:auto;color:#e2edf8}
+.section{padding:65px 8%}
+.section h2{text-align:center;font-size:29px;margin-bottom:12px}
+.subtitle{text-align:center;color:#64748b;margin-bottom:38px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:white;border:1px solid #dce6f1;border-radius:14px;padding:25px;text-decoration:none;color:#17365d;transition:.2s;box-shadow:0 4px 14px #17365d0b}
+.card:hover{transform:translateY(-5px);border-color:#e5b85c;box-shadow:0 8px 22px #17365d18}
+.card .number{color:#bd9138;font-size:13px;font-weight:bold;margin-bottom:13px}
+.card h3{font-size:19px;margin-bottom:10px}
+.card p{font-size:14px;color:#64748b;line-height:1.6}
+.card .arrow{display:block;margin-top:20px;color:#bd9138;font-weight:bold}
+footer{background:#17365d;color:#dceaf7;text-align:center;padding:25px;font-size:13px}
+@media(max-width:600px){.hero h1{font-size:32px}nav a{margin-left:10px}}
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">ELT <span>Library</span></div>
- <nav>
-  <a href="#home">Home</a>
-  <a href="#grades">Explore</a>
-  <a href="#quick">Quick Access</a>
- </nav>
+<div class="logo">ELT LIBRARY</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#library">Our Library</a>
+<a href="#about">About</a>
+</nav>
 </header>
 
-<div class="hero" id="home">
- <h1>Welcome to ELT Library</h1>
- <p>Your English learning journey starts here.</p>
- <p>Learn, practise and improve your English!</p>
- <a class="btn" href="#grades">Explore Our Library →</a>
+<section class="hero" id="home">
+<h1>Welcome to ELT Library</h1>
+<p>Your learning space for English. Explore lessons, improve your skills and discover new activities for every grade.</p>
+</section>
+
+<section class="section" id="library">
+<h2>Explore Our Library</h2>
+<p class="subtitle">Choose your grade and English programme.</p>
+
+<div class="grid">
+
+<a class="card" href="grade5-maarif.html">
+<div class="number">GRADE 5</div>
+<h3>Maarif Model</h3>
+<p>English learning resources for Grade 5 students.</p>
+<span class="arrow">Explore →</span>
+</a>
+
+<a class="card" href="grade6-maarif.html">
+<div class="number">GRADE 6</div>
+<h3>Maarif Model</h3>
+<p>English learning resources for Grade 6 students.</p>
+<span class="arrow">Explore →</span>
+</a>
+
+<a class="card" href="grade7-english.html">
+<div class="number">GRADE 7</div>
+<h3>English</h3>
+<p>English lessons and practice materials for Grade 7.</p>
+<span class="arrow">Explore →</span>
+</a>
+
+<a class="card" href="grade8-english.html">
+<div class="number">GRADE 8</div>
+<h3>English</h3>
+<p>English lessons and practice materials for Grade 8.</p>
+<span class="arrow">Explore →</span>
+</a>
+
+<a class="card" href="grade5-cyd.html">
+<div class="number">GRADE 5</div>
+<h3>ÇYD Programme</h3>
+<p>English resources for the Çoklu Yabancı Dil programme.</p>
+<span class="arrow">Explore →</span>
+</a>
+
+<a class="card" href="grade6-cyd.html">
+<div class="number">GRADE 6</div>
+<h3>ÇYD Programme</h3>
+<p>English resources for the Çoklu Yabancı Dil programme.</p>
+<span class="arrow">Explore →</span>
+</a>
+
+<a class="card" href="grade7-cyd.html">
+<div class="number">GRADE 7</div>
+<h3>ÇYD Programme</h3>
+<p>English resources for the Çoklu Yabancı Dil programme.</p>
+<span class="arrow">Explore →</span>
+</a>
+
+<a class="card" href="grade8-cyd.html">
+<div class="number">GRADE 8</div>
+<h3>ÇYD Programme</h3>
+<p>English resources for the Çoklu Yabancı Dil programme.</p>
+<span class="arrow">Explore →</span>
+</a>
+
 </div>
-
-<section id="grades">
- <h2>Explore Our Library</h2>
- <p>Choose your grade and start learning!</p>
- <div class="grades">
-  <div class="card"><h3>Grade 5</h3><p>English Materials</p></div>
-  <div class="card"><h3>Grade 6</h3><p>English Materials</p></div>
-  <div class="card"><h3>Grade 7</h3><p>English Materials</p></div>
-  <div class="card"><h3>Grade 8</h3><p>English Materials</p></div>
- </div>
 </section>
 
-<section class="quick" id="quick">
- <h2>Quick Access</h2>
- <div class="quick-items">
-  <div>📘 Grammar</div>
-  <div>🔤 Vocabulary</div>
-  <div>✍️ Worksheets</div>
-  <div>🎧 Listening</div>
-  <div>📖 Reading</div>
-  <div>✅ Quizzes</div>
- </div>
-</section>
-
-<section>
- <h2>About ELT Library</h2>
- <p>A friendly place to learn English and discover new things.</p>
+<section class="section" id="about">
+<h2>About ELT Library</h2>
+<p class="subtitle">A place to learn, practise and improve your English skills.</p>
 </section>
 
 <footer>
- <b>ELT Library</b>
- <p>Your English Learning Space</p>
- © 2026 ELT Library
+© 2026 ELT Library · Learn English, Explore More.
 </footer>
 
 </body>
