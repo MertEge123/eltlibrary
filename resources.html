@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning Resources - ELT Library</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f8fc;color:#17365d}
+header{background:#17365d;color:white;padding:22px 8%;display:flex;justify-content:space-between}
+header a{color:white;text-decoration:none}
+.hero{background:linear-gradient(135deg,#17365d,#315d8b);color:white;text-align:center;padding:65px 8%}
+.hero h1{font-size:34px;margin-bottom:15px}
+.hero p{color:#e2edf8;line-height:1.6}
+main{max-width:950px;margin:auto;padding:55px 8%}
+.panel{background:white;border:1px solid #dce6f1;border-radius:15px;padding:30px;margin-bottom:22px}
+.panel h2{margin-bottom:15px}
+.panel p{color:#64748b;line-height:1.7}
+footer{background:#17365d;color:#dceaf7;text-align:center;padding:22px}
+</style>
+</head>
+<body>
+<header>
+<strong>ELT LIBRARY</strong>
+<a href="index.html">← Back to Home</a>
+</header>
+<section class="hero">
+<h1 id="heading">Learning Resources</h1>
+<p id="subtitle">Explore your English learning materials.</p>
+</section>
+<main>
+<div class="panel">
+<h2>Learning Materials</h2>
+<p id="description">Your learning resources will be organised here.</p>
+</div>
+<div class="panel">
+<h2>What you can find here</h2>
+<p>Explanations, vocabulary activities, worksheets, listening and reading practice, games and practice tests.</p>
+</div>
+</main>
+<footer>© 2026 ELT Library · Learn English, Explore More.</footer>
+<script>
+const params=new URLSearchParams(window.location.search);
+const grade=params.get("grade")||"";
+const program=params.get("program")||"";
+const section=params.get("section")||"Learning Resources";
+const heading=document.getElementById("heading");
+const subtitle=document.getElementById("subtitle");
+const description=document.getElementById("description");
+const niceSection=section.replaceAll("-"," ").replace(/\b\w/g,c=>c.toUpperCase());
+heading.textContent=grade ? "Grade "+grade+" – "+niceSection : niceSection;
+subtitle.textContent=program ? program.toUpperCase()+" Programme · ELT Library" : "ELT Library";
+description.textContent="Explore "+niceSection.toLowerCase()+" materials for Grade "+grade+". New learning materials will be added here.";
+</script>
+</body>
+</html>
