@@ -2,269 +2,355 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grade 5 ÇYD | ELT Library</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Grade 5 ÇYD English learning themes and resources.">
+    <title>Grade 5 ÇYD Programme | ELT Library</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #F4F8FC;
-    color: #17365D;
-}
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #F4F8FC;
+            color: #17365D;
+            line-height: 1.6;
+        }
 
-header {
-    background: #17365D;
-    padding: 22px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
+        header {
+            background-color: #17365D;
+            color: #FFFFFF;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
 
-.logo {
-    color: white;
-    font-size: 23px;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
 
-header a {
-    color: white;
-    text-decoration: none;
-}
+        header a {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 14px;
+        }
 
-.hero {
-    background: linear-gradient(135deg, #17365D, #315F8F);
-    color: white;
-    padding: 65px 8%;
-}
+        header a:hover {
+            color: #E5B85C;
+        }
 
-.hero span {
-    color: #E5B85C;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
+        .hero {
+            background: linear-gradient(135deg, #17365D, #315F8F);
+            color: #FFFFFF;
+            padding: 65px 8%;
+        }
 
-.hero h1 {
-    font-size: 38px;
-    margin: 16px 0;
-}
+        .hero-label {
+            color: #E5B85C;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
 
-.hero p {
-    color: #DCEAF7;
-    line-height: 1.7;
-    max-width: 650px;
-}
+        .hero h1 {
+            font-size: 38px;
+            margin: 15px 0;
+            line-height: 1.25;
+        }
 
-.container {
-    max-width: 1150px;
-    margin: 45px auto;
-    padding: 0 25px;
-}
+        .hero p {
+            color: #DCEAF7;
+            max-width: 680px;
+            font-size: 16px;
+        }
 
-.container h2 {
-    font-size: 25px;
-    margin-bottom: 12px;
-}
+        .container {
+            width: 84%;
+            max-width: 1150px;
+            margin: 45px auto;
+        }
 
-.description {
-    color: #64748B;
-    margin-bottom: 28px;
-    line-height: 1.6;
-}
+        .section-title {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
 
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 18px;
-}
+        .section-description {
+            color: #64748B;
+            margin-bottom: 28px;
+        }
 
-.card {
-    background: white;
-    border: 1px solid #DCE6F0;
-    border-radius: 12px;
-    padding: 23px;
-    min-height: 155px;
-    text-decoration: none;
-    color: #17365D;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: 0.2s;
-}
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
 
-.card:hover {
-    transform: translateY(-4px);
-    border-color: #E5B85C;
-    box-shadow: 0 7px 20px rgba(23,54,93,0.09);
-}
+        .theme-card {
+            background-color: #FFFFFF;
+            border: 1px solid #DCE6F0;
+            border-radius: 12px;
+            padding: 23px;
+            min-height: 165px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-decoration: none;
+            color: #17365D;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
 
-.number {
-    color: #B58A35;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1.5px;
-    margin-bottom: 13px;
-}
+        .theme-card:hover {
+            transform: translateY(-4px);
+            border-color: #E5B85C;
+            box-shadow: 0 7px 20px rgba(23, 54, 93, 0.09);
+        }
 
-.card h3 {
-    font-size: 18px;
-    line-height: 1.4;
-    margin-bottom: 15px;
-}
+        .theme-number {
+            color: #B58A35;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
 
-.explore {
-    color: #315F8F;
-    font-size: 13px;
-    font-weight: bold;
-}
+        .theme-card h3 {
+            font-size: 18px;
+            line-height: 1.4;
+        }
 
-.revision {
-    border-top: 4px solid #E5B85C;
-}
+        .explore {
+            color: #315F8F;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 16px;
+        }
 
-footer {
-    background: #17365D;
-    color: #DCEAF7;
-    text-align: center;
-    padding: 25px;
-    margin-top: 60px;
-    font-size: 13px;
-}
+        .revision-card {
+            border-top: 4px solid #E5B85C;
+        }
 
-@media(max-width:600px) {
-    .hero h1 {
-        font-size: 29px;
-    }
-}
-</style>
+        footer {
+            background-color: #17365D;
+            color: #DCEAF7;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 60px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 850px) {
+            .theme-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .container {
+                width: 90%;
+            }
+        }
+
+        @media (max-width: 550px) {
+            header {
+                padding: 18px 6%;
+            }
+
+            .hero {
+                padding: 45px 6%;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .theme-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 90%;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">ELT LIBRARY</div>
-    <a href="index.html">← Back to Home</a>
-</header>
+    <header>
+        <div class="logo">ELT LIBRARY</div>
+        <a href="index.html">← Back to Home</a>
+    </header>
 
-<section class="hero">
-    <span>ENGLISH LEARNING MATERIALS</span>
-    <h1>Grade 5 – ÇYD Programme</h1>
-    <p>
-        Explore all 16 themes of the Grade 5 ÇYD Programme.
-        Choose a theme to discover its learning topics and materials.
-    </p>
-</section>
+    <section class="hero">
+        <div class="hero-label">ENGLISH LEARNING MATERIALS</div>
+        <h1>Grade 5 – ÇYD Programme</h1>
+        <p>
+            Explore the 16 themes of the Grade 5 Multiple Foreign
+            Language Education Programme. Choose a theme to discover
+            its learning topics and educational resources.
+        </p>
+    </section>
 
-<main class="container">
-    <h2>Explore the Themes</h2>
-    <p class="description">
-        Select a theme to explore its topics and learning resources.
-    </p>
+    <main class="container">
 
-    <div class="grid">
+        <h2 class="section-title">Explore the Themes</h2>
+        <p class="section-description">
+            Select a theme to explore its topics and learning resources.
+        </p>
 
-        <a class="card revision" href="resources.html?grade=5&amp;program=cyd&amp;section=revision-week">
-            <div>
-                <div class="number">REVISION</div>
-                <h3>Revision Week</h3>
-            </div>
-            <span class="explore">Explore →</span>
-        </a>
+        <div class="theme-grid">
 
-        <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-1">
-            <div><div class="number">THEME 01</div><h3>School Life</h3></div>
-            <span class="explore">Explore →</span>
-        </a>
+            <a class="theme-card revision-card"
+               href="resources.html?grade=5&amp;program=cyd&amp;section=revision-week">
+                <div>
+                    <div class="theme-number">REVISION</div>
+                    <h3>Revision Week</h3>
+                </div>
+                <span class="explore">Explore →</span>
+            </a>
 
-        <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-2">
-            <div><div class="number">THEME 02</div><h3>Classroom Life</h3></div>
-            <span class="explore">Explore →</span>
-        </a>
+            <a class="theme-card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-1">
+                <div>
+                    <div class="theme-number">THEME 01</div>
+                    <h3>School Life</h3>
+                </div>
+                <span class="explore">Explore →</span>
+            </a>
 
-        <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-3">
-            <div><div class="number">THEME 03</div><h3>Personal Life</h3></div>
-            <span class="explore">Explore →</span>
-        </a>
+            <a class="theme-card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-2">
+                <div>
+                    <div class="theme-number">THEME 02</div>
+                    <h3>Classroom Life</h3>
+                </div>
+                <span class="explore">Explore →</span>
+            </a>
 
-        <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-4">
-            <div><div class="number">THEME 04</div><h3>Family Life</h3></div>
-            <span class="explore">Explore →</span>
-        </a>
+            <a class="theme-card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-3">
+                <div>
+                    <div class="theme-number">THEME 03</div>
+                    <h3>Personal Life</h3>
+                </div>
+                <span class="explore">Explore →</span>
+            </a>
 
-        <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-5">
-            <div><div class="number">THEME 05</div><h3>Life in the Neighbourhood &amp; City</h3></div>
-            <span class="explore">Explore →</span>
-        </a>
+            <a class="theme-card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-4">
+                <div>
+                    <div class="theme-number">THEME 04</div>
+                    <h3>Family Life</h3>
+                </div>
+                <span class="explore">Explore →</span>
+            </a>
 
-        <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-6">
-            <div><div class="number">THEME 06</div><h3>Life in the World</h3></div>
-            <span class="explore">Explore →</span>
-        </a>
+            <a class="theme-card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-5">
+                <div>
+                    <div class="theme-number">THEME 05</div>
+                    <h3>Life in the Neighbourhood &amp; City</h3>
+                </div>
+                <span class="explore">Explore →</span>
+            </a>
 
-        <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-7">
-            <div><div class="number">THEME 07</div><h3>Life in Nature</h3></div>
-            <span class="explore">Explore →</span>
-        </a>
+            <a class="theme-card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-6">
+                <div>
+                    <div class="theme-number">THEME 06</div>
+                    <h3>Life in the World</h3>
+                </div>
+                <span class="explore">Explore →</span>
+            </a>
 
-        <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-8">
-            <div><div class="number">THEME 08</div><h3>Life in the Universe</h3></div>
-            <span class="explore">Explore →</span>
-        </a>
+            <a class="theme-card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-7">
+                <div>
+                    <div class="theme-number">THEME 07</div>
+                    <h3>Life in Nature</h3>
+                </div>
+                <span class="explore">Explore →</span>
+            </a>
 
-        <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-9">
-            <div><div class="number">THEME 09</div><h3>School Life &amp; Education</h3></div>
-            <span class="explore">Explore →</span>
-        </a>
+            <a class="theme-card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-8">
+                <div>
+                    <div class="theme-number">THEME 08</div>
+                    <h3>Life in the Universe</h3>
+                </div>
+                <span class="explore">Explore →</span>
+            </a>
 
-        <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-10">
-            <div><div class="number">THEME 10</div><h3>Classroom Life &amp; Learning</h3></div>
-            <span class="explore">Explore →</span>
-        </a>
+            <a class="theme-card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-9">
+                <div>
+                    <div class="theme-number">THEME 09</div>
+                    <h3>School Life &amp; Education</h3>
+                </div>
+                <span class="explore">Explore →</span>
+            </a>
 
-        <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-11">
-            <div><div class="number">THEME 11</div><h3>Personal Life &amp; Well-being</h3></div>
-            <span class="explore">Explore →</span>
-        </a>
+            <a class="theme-card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-10">
+                <div>
+                    <div class="theme-number">THEME 10</div>
+                    <h3>Classroom Life &amp; Learning</h3>
+                </div>
+                <span class="explore">Explore →</span>
+            </a>
 
-        <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-12">
-            <div><div class="number">THEME 12</div><h3>Family Life &amp; Home</h3></div>
-            <span class="explore">Explore →</span>
-        </a>
+            <a class="theme-card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-11">
+                <div>
+                    <div class="theme-number">THEME 11</div>
+                    <h3>Personal Life &amp; Well-being</h3>
+                </div>
+                <span class="explore">Explore →</span>
+            </a>
 
-        <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-13">
-            <div><div class="number">THEME 13</div><h3>Life in the Neighbourhood, City &amp; Social Life</h3></div>
-            <span class="explore">Explore →</span>
-        </a>
+            <a class="theme-card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-12">
+                <div>
+                    <div class="theme-number">THEME 12</div>
+                    <h3>Family Life &amp; Home</h3>
+                </div>
+                <span class="explore">Explore →</span>
+            </a>
 
-        <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-14">
-            <div><div class="number">THEME 14</div><h3>Life in the World &amp; Culture</h3></div>
-            <span class="explore">Explore →</span>
-        </a>
+            <a class="theme-card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-13">
+                <div>
+                    <div class="theme-number">THEME 13</div>
+                    <h3>Life in the Neighbourhood, City &amp; Social Life</h3>
+                </div>
+                <span class="explore">Explore →</span>
+            </a>
 
-        <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-15">
-            <div><div class="number">THEME 15</div><h3>Life in Nature</h3></div>
-            <span class="explore">Explore →</span>
-        </a>
+            <a class="theme-card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-14">
+                <div>
+                    <div class="theme-number">THEME 14</div>
+                    <h3>Life in the World &amp; Culture</h3>
+                </div>
+                <span class="explore">Explore →</span>
+            </a>
 
-        <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-16">
-            <div><div class="number">THEME 16</div><h3>Life in the Universe &amp; Future</h3></div>
-            <span class="explore">Explore →</span>
-        </a>
+            <a class="theme-card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-15">
+                <div>
+                    <div class="theme-number">THEME 15</div>
+                    <h3>Life in Nature</h3>
+                </div>
+                <span class="explore">Explore →</span>
+            </a>
 
-    </div>
-</main>
+            <a class="theme-card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-16">
+                <div>
+                    <div class="theme-number">THEME 16</div>
+                    <h3>Life in the Universe &amp; Future</h3>
+                </div>
+                <span class="explore">Explore →</span>
+            </a>
 
-<footer>
-    ELT Library © 2026 | English Learning Resources
-</footer>
+        </div>
+    </main>
+
+    <footer>
+        ELT Library © 2026 | English Learning Resources
+    </footer>
 
 </body>
 </html>
