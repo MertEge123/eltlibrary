@@ -4,118 +4,294 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ELT Library | English Learning Resources</title>
+<title>ELT Library</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f5f8fc;color:#17365d}
-header{background:#17365d;color:white;padding:22px 8%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-size:25px;font-weight:bold;letter-spacing:1px}
-nav a{color:white;text-decoration:none;margin-left:22px;font-size:14px}
-.hero{padding:85px 8%;text-align:center;background:linear-gradient(135deg,#17365d,#315d8b);color:white}
-.hero h1{font-size:42px;margin-bottom:18px}
-.hero p{font-size:17px;line-height:1.7;max-width:650px;margin:auto;color:#e2edf8}
-.section{padding:65px 8%}
-.section h2{text-align:center;font-size:29px;margin-bottom:12px}
-.subtitle{text-align:center;color:#64748b;margin-bottom:38px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:white;border:1px solid #dce6f1;border-radius:14px;padding:25px;text-decoration:none;color:#17365d;transition:.2s;box-shadow:0 4px 14px #17365d0b}
-.card:hover{transform:translateY(-5px);border-color:#e5b85c;box-shadow:0 8px 22px #17365d18}
-.card .number{color:#bd9138;font-size:13px;font-weight:bold;margin-bottom:13px}
-.card h3{font-size:19px;margin-bottom:10px}
-.card p{font-size:14px;color:#64748b;line-height:1.6}
-.card .arrow{display:block;margin-top:20px;color:#bd9138;font-weight:bold}
-footer{background:#17365d;color:#dceaf7;text-align:center;padding:25px;font-size:13px}
-@media(max-width:600px){.hero h1{font-size:32px}nav a{margin-left:10px}}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f5f8fc;
+    color: #17365D;
+}
+
+header {
+    background: #17365D;
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #17365D, #315b87);
+    color: white;
+    padding: 85px 8%;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "ELT";
+    position: absolute;
+    right: 8%;
+    bottom: -55px;
+    font-size: 190px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.06);
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    color: #dceaf7;
+    max-width: 550px;
+    line-height: 1.7;
+}
+
+.section {
+    padding: 65px 8%;
+}
+
+.section-title {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    color: #718096;
+    margin-bottom: 35px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    text-decoration: none;
+    color: #17365D;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #e3ebf4;
+    position: relative;
+    overflow: hidden;
+    min-height: 205px;
+    display: flex;
+    flex-direction: column;
+    transition: 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(23,54,93,0.12);
+    border-color: #e5b85c;
+}
+
+.number {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    background: #dceaf7;
+    color: #17365D;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.tag {
+    color: #a77b27;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 23px;
+    margin-bottom: 10px;
+    max-width: 85%;
+}
+
+.card p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.explore {
+    color: #b58a35;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-top: auto;
+}
+
+.about {
+    background: #eaf1f8;
+    padding: 55px 8%;
+    line-height: 1.8;
+}
+
+.about h2 {
+    margin-bottom: 15px;
+}
+
+footer {
+    background: #17365D;
+    color: #dceaf7;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">ELT LIBRARY</div>
-<nav>
-<a href="#home">Home</a>
-<a href="#library">Our Library</a>
-<a href="#about">About</a>
-</nav>
+    <div class="logo">ELT LIBRARY</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#library">Our Library</a>
+        <a href="#about">About</a>
+    </nav>
 </header>
 
-<section class="hero" id="home">
-<h1>Welcome to ELT Library</h1>
-<p>Your learning space for English. Explore lessons, improve your skills and discover new activities for every grade.</p>
+<section class="hero">
+    <h1>Welcome to ELT Library</h1>
+    <p>Your English learning resource library. Explore lessons, activities and practice materials designed for different grades and English programs.</p>
 </section>
 
 <section class="section" id="library">
-<h2>Explore Our Library</h2>
-<p class="subtitle">Choose your grade and English programme.</p>
+    <h2 class="section-title">Explore Our Library</h2>
+    <p class="section-subtitle">Choose your grade and English program to get started.</p>
 
-<div class="grid">
+    <div class="grid">
 
-<a class="card" href="grade5-maarif.html">
-<div class="number">GRADE 5</div>
-<h3>Maarif Model</h3>
-<p>English learning resources for Grade 5 students.</p>
-<span class="arrow">Explore →</span>
-</a>
+        <a class="card" href="grade5-maarif.html">
+            <span class="number">01</span>
+            <span class="tag">MAARIF MODEL</span>
+            <h3>Grade 5</h3>
+            <p>English learning materials for Grade 5 students.</p>
+            <span class="explore">EXPLORE LIBRARY →</span>
+        </a>
 
-<a class="card" href="grade6-maarif.html">
-<div class="number">GRADE 6</div>
-<h3>Maarif Model</h3>
-<p>English learning resources for Grade 6 students.</p>
-<span class="arrow">Explore →</span>
-</a>
+        <a class="card" href="grade6-maarif.html">
+            <span class="number">02</span>
+            <span class="tag">MAARIF MODEL</span>
+            <h3>Grade 6</h3>
+            <p>English learning materials for Grade 6 students.</p>
+            <span class="explore">EXPLORE LIBRARY →</span>
+        </a>
 
-<a class="card" href="grade7-english.html">
-<div class="number">GRADE 7</div>
-<h3>English</h3>
-<p>English lessons and practice materials for Grade 7.</p>
-<span class="arrow">Explore →</span>
-</a>
+        <a class="card" href="grade7-english.html">
+            <span class="number">03</span>
+            <span class="tag">NORMAL ENGLISH</span>
+            <h3>Grade 7</h3>
+            <p>English resources and practice for Grade 7.</p>
+            <span class="explore">EXPLORE LIBRARY →</span>
+        </a>
 
-<a class="card" href="grade8-english.html">
-<div class="number">GRADE 8</div>
-<h3>English</h3>
-<p>English lessons and practice materials for Grade 8.</p>
-<span class="arrow">Explore →</span>
-</a>
+        <a class="card" href="grade8-english.html">
+            <span class="number">04</span>
+            <span class="tag">NORMAL ENGLISH</span>
+            <h3>Grade 8</h3>
+            <p>English resources and practice for Grade 8.</p>
+            <span class="explore">EXPLORE LIBRARY →</span>
+        </a>
 
-<a class="card" href="grade5-cyd.html">
-<div class="number">GRADE 5</div>
-<h3>ÇYD Programme</h3>
-<p>English resources for the Çoklu Yabancı Dil programme.</p>
-<span class="arrow">Explore →</span>
-</a>
+        <a class="card" href="grade5-cyd.html">
+            <span class="number">05</span>
+            <span class="tag">ÇYD PROGRAM</span>
+            <h3>Grade 5 ÇYD</h3>
+            <p>English materials for the foreign language program.</p>
+            <span class="explore">EXPLORE LIBRARY →</span>
+        </a>
 
-<a class="card" href="grade6-cyd.html">
-<div class="number">GRADE 6</div>
-<h3>ÇYD Programme</h3>
-<p>English resources for the Çoklu Yabancı Dil programme.</p>
-<span class="arrow">Explore →</span>
-</a>
+        <a class="card" href="grade6-cyd.html">
+            <span class="number">06</span>
+            <span class="tag">ÇYD PROGRAM</span>
+            <h3>Grade 6 ÇYD</h3>
+            <p>English materials for Grade 6 ÇYD students.</p>
+            <span class="explore">EXPLORE LIBRARY →</span>
+        </a>
 
-<a class="card" href="grade7-cyd.html">
-<div class="number">GRADE 7</div>
-<h3>ÇYD Programme</h3>
-<p>English resources for the Çoklu Yabancı Dil programme.</p>
-<span class="arrow">Explore →</span>
-</a>
+        <a class="card" href="grade7-cyd.html">
+            <span class="number">07</span>
+            <span class="tag">ÇYD PROGRAM</span>
+            <h3>Grade 7 ÇYD</h3>
+            <p>English materials for Grade 7 ÇYD students.</p>
+            <span class="explore">EXPLORE LIBRARY →</span>
+        </a>
 
-<a class="card" href="grade8-cyd.html">
-<div class="number">GRADE 8</div>
-<h3>ÇYD Programme</h3>
-<p>English resources for the Çoklu Yabancı Dil programme.</p>
-<span class="arrow">Explore →</span>
-</a>
+        <a class="card" href="grade8-cyd.html">
+            <span class="number">08</span>
+            <span class="tag">ÇYD PROGRAM</span>
+            <h3>Grade 8 ÇYD</h3>
+            <p>English materials for Grade 8 ÇYD students.</p>
+            <span class="explore">EXPLORE LIBRARY →</span>
+        </a>
 
-</div>
+    </div>
 </section>
 
-<section class="section" id="about">
-<h2>About ELT Library</h2>
-<p class="subtitle">A place to learn, practise and improve your English skills.</p>
+<section class="about" id="about">
+    <h2>About ELT Library</h2>
+    <p>ELT Library is a learning platform that brings English educational materials together in one organized place. Discover resources, improve your skills and enjoy learning English!</p>
 </section>
 
 <footer>
-© 2026 ELT Library · Learn English, Explore More.
+    © 2026 ELT Library · Learn English, Explore More.
 </footer>
 
 </body>
