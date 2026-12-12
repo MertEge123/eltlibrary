@@ -156,18 +156,14 @@ const program = params.get("program");
 const section = params.get("section");
 
 const main = document.getElementById("mainContent");
-
 const backLink = document.getElementById("backLink");
-
 const pageTitle = document.getElementById("pageTitle");
 const pageSubtitle = document.getElementById("pageSubtitle");
 
-// Sınıf sayfasına geri dönüş
 if(grade && program){
 backLink.href = `grade-${grade}-${program}.html`;
 }
 
-// Yalnızca 6. sınıf ÇYD Tema 1 içerikleri
 const isGrade6Theme1 =
 grade === "6" &&
 program === "cyd" &&
@@ -240,7 +236,13 @@ main.innerHTML = `
 
 <section class="content" id="games">
 <h2>🎮 Oyun & Etkinlik</h2>
-<p>Games and activities will be added soon.</p>
+
+<div class="material">
+<strong>Reading Comprehension</strong>
+<p>Grade 6 – Theme 1</p>
+<a href="pdfs/grade-6-cyd/ELT%20Library%20Grade%206%20Theme%201%20Reading%20Comprehension.pdf" target="_blank">View PDF</a>
+</div>
+
 </section>
 
 <section class="content" id="quizzes">
@@ -259,11 +261,6 @@ main.innerHTML = `
 <div class="material">
 <strong>Vocabulary with Answer Key</strong>
 <a href="pdfs/grade-6-cyd/ELT%20Library%20Grade%206%20Theme%201%20Vocabulary%20with%20Answer%20Key.pdf" target="_blank">View PDF</a>
-</div>
-
-<div class="material">
-<strong>Reading Comprehension</strong>
-<a href="pdfs/grade-6-cyd/ELT%20Library%20Grade%206%20Theme%201%20Reading%20Comprehension.pdf" target="_blank">View PDF</a>
 </div>
 
 </section>
@@ -288,7 +285,6 @@ Please check back later!
 `;
 
 }
-
 </script>
 
 </body>
