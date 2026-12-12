@@ -4,148 +4,224 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ELT Library | Learning Centre</title>
+<title>ELT Library | Grade 6 ÇYD</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f4f7fb;color:#17365d}
-header{height:70px;background:#17365d;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 6%}
-.logo{font-size:23px;font-weight:bold;letter-spacing:1px}
-header a{color:white;text-decoration:none;font-size:14px}
-.hero{background:linear-gradient(135deg,#17365d,#315d8b);color:white;text-align:center;padding:55px 20px}
+
+body{
+font-family:Arial,sans-serif;
+background:#f4f7fb;
+color:#17365d;
+}
+
+header{
+background:#17365d;
+color:white;
+padding:22px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header a{color:white;text-decoration:none}
+
+.hero{
+background:linear-gradient(135deg,#17365d,#315d8b);
+color:white;
+text-align:center;
+padding:55px 20px;
+}
+
 .hero h1{font-size:32px;margin-bottom:12px}
 .hero p{color:#e2edf8;line-height:1.7}
-main{max-width:1050px;margin:auto;padding:45px 25px}
-.breadcrumb{font-size:13px;color:#8a9aad;margin-bottom:22px}
-.intro{text-align:center;margin-bottom:30px}
-.intro h2{font-size:25px;margin-bottom:10px}
-.intro p{color:#708197;line-height:1.6}
-.topic-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:17px}
-.topic{background:white;border:1px solid #e1e8f0;border-radius:12px;padding:22px;cursor:pointer;text-align:left;color:#17365d;transition:.2s;width:100%}
-.topic:hover{transform:translateY(-3px);border-color:#e5b85c}
-.topic strong{display:block;font-size:17px;margin-bottom:8px}
-.topic span{font-size:13px;color:#8796a8}
-.materials{display:none;background:white;border:1px solid #e1e8f0;border-radius:12px;padding:25px;margin-top:25px}
-.materials.show{display:block}
-.materials h2{font-size:21px;margin-bottom:10px}
-.materials p{color:#708197;line-height:1.6;font-size:14px}
-.material-item{background:#f4f7fb;padding:15px;border-radius:8px;margin-top:12px;font-size:14px}
-.back{display:inline-block;margin-top:25px;color:#17365d;text-decoration:none;font-weight:bold}
-footer{background:#17365d;color:#dceaf7;text-align:center;padding:22px;font-size:13px}
-@media(max-width:600px){.hero h1{font-size:26px}main{padding:30px 18px}}
+
+main{
+max-width:1100px;
+margin:auto;
+padding:45px 22px;
+}
+
+.intro{text-align:center;margin-bottom:35px}
+.intro h2{font-size:26px;margin-bottom:10px}
+.intro p{color:#708197}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border:1px solid #dce6f1;
+border-radius:15px;
+padding:28px 22px;
+text-decoration:none;
+color:#17365d;
+transition:.2s;
+display:block;
+}
+
+.card:hover{
+transform:translateY(-5px);
+border-color:#d5ae61;
+box-shadow:0 8px 22px #17365d15;
+}
+
+.card .icon{font-size:30px;margin-bottom:15px}
+.card h3{font-size:19px;margin-bottom:9px}
+.card p{font-size:14px;color:#708197;line-height:1.6}
+.card span{display:inline-block;margin-top:17px;color:#b18b3e;font-size:13px;font-weight:bold}
+
+.content{
+margin-top:35px;
+background:white;
+padding:25px;
+border-radius:14px;
+border:1px solid #dce6f1;
+}
+
+.content h2{margin-bottom:15px}
+.material{
+background:#f4f7fb;
+padding:17px;
+border-radius:9px;
+margin-top:12px;
+}
+
+.material a{
+display:inline-block;
+background:#17365d;
+color:white;
+padding:9px 14px;
+border-radius:7px;
+text-decoration:none;
+margin-top:10px;
+font-size:13px;
+}
+
+footer{
+background:#17365d;
+color:#dceaf7;
+text-align:center;
+padding:22px;
+margin-top:35px;
+}
+
+@media(max-width:600px){
+.hero h1{font-size:25px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="logo">ELT LIBRARY</div>
-<a href="grade6-cyd.html">← Back to Themes</a>
+<strong>ELT LIBRARY</strong>
+<a href="grade-6-cyd.html">← Back to Themes</a>
 </header>
 
 <section class="hero">
-<h1 id="page-title">Grade 6 – ÇYD</h1>
-<p id="page-description">Explore your learning topics and materials.</p>
+<h1>Grade 6 – Theme 1</h1>
+<p>School Life & Education</p>
 </section>
 
 <main>
-<div class="breadcrumb" id="breadcrumb">ELT Library / Grade 6 / Theme</div>
 
 <div class="intro">
-<h2 id="section-title">Learning Topics</h2>
-<p>Select a topic to explore its learning materials.</p>
+<h2>Explore Learning Materials</h2>
+<p>Choose a category and improve your English!</p>
 </div>
 
-<div class="topic-list" id="topic-list"></div>
+<div class="grid">
 
-<div class="materials" id="materials">
-<h2 id="material-title">Learning Materials</h2>
-<p>Choose a material to continue learning.</p>
-<div class="material-item">PDF materials will be added here.</div>
-<div class="material-item">Worksheets and activities will be added here.</div>
-<div class="material-item">Practice tests will be added here.</div>
+<a class="card" href="#worksheets">
+<div class="icon">📄</div>
+<h3>Çalışma Kağıdı</h3>
+<p>Worksheets and answer keys.</p>
+<span>EXPLORE →</span>
+</a>
+
+<a class="card" href="#lessons">
+<div class="icon">📚</div>
+<h3>Konu Anlatımı</h3>
+<p>Learn grammar and important topics.</p>
+<span>EXPLORE →</span>
+</a>
+
+<a class="card" href="#games">
+<div class="icon">🎮</div>
+<h3>Oyun & Etkinlik</h3>
+<p>Learn English with fun activities.</p>
+<span>EXPLORE →</span>
+</a>
+
+<a class="card" href="#quizzes">
+<div class="icon">📝</div>
+<h3>Test & Quiz</h3>
+<p>Test your knowledge and skills.</p>
+<span>EXPLORE →</span>
+</a>
+
+<a class="card" href="#vocabulary">
+<div class="icon">🔤</div>
+<h3>Vocabulary</h3>
+<p>Improve your English vocabulary.</p>
+<span>EXPLORE →</span>
+</a>
+
 </div>
 
-<a class="back" href="grade6-cyd.html">← Back to Themes</a>
+<section class="content" id="worksheets">
+<h2>📄 Çalışma Kağıdı</h2>
+<div class="material">
+<strong>Worksheet with Answer Key</strong>
+<p>Grade 6 – Theme 1</p>
+<a href="pdfs/grade-6-cyd/ELT%20Library%20Grade%206%20Theme%201%20Worksheet%20with%20Answer%20Key.pdf" target="_blank">View PDF</a>
+</div>
+</section>
+
+<section class="content" id="lessons">
+<h2>📚 Konu Anlatımı</h2>
+<p>Lesson notes will be added soon.</p>
+</section>
+
+<section class="content" id="games">
+<h2>🎮 Oyun & Etkinlik</h2>
+<p>Games and activities will be added soon.</p>
+</section>
+
+<section class="content" id="quizzes">
+<h2>📝 Test & Quiz</h2>
+<p>Tests and quizzes will be added soon.</p>
+</section>
+
+<section class="content" id="vocabulary">
+<h2>🔤 Vocabulary</h2>
+
+<div class="material">
+<strong>Vocabulary List</strong>
+<a href="pdfs/grade-6-cyd/ELT%20Library%20Grade%206%20Theme%201%20Vocabulary%20Liste.pdf" target="_blank">View PDF</a>
+</div>
+
+<div class="material">
+<strong>Vocabulary with Answer Key</strong>
+<a href="pdfs/grade-6-cyd/ELT%20Library%20Grade%206%20Theme%201%20Vocabulary%20with%20Answer%20Key.pdf" target="_blank">View PDF</a>
+</div>
+
+<div class="material">
+<strong>Reading Comprehension</strong>
+<a href="pdfs/grade-6-cyd/ELT%20Library%20Grade%206%20Theme%201%20Reading%20Comprehension.pdf" target="_blank">View PDF</a>
+</div>
+
+</section>
+
 </main>
 
-<footer>© 2026 ELT Library · Learn English, Explore More.</footer>
-
-<script>
-const params = new URLSearchParams(window.location.search);
-const section = params.get("section") || "theme-1";
-
-const themes = {
-"revision-week": {
-title:"Revision Week",
-description:"Review and practise your English skills.",
-topics:["Revision Topic 1","Revision Topic 2","Revision Topic 3","General Revision"]
-},
-"theme-1": {
-title:"Theme 1 – School Life & Education",
-description:"Explore school life and education.",
-topics:["Topic 1","Topic 2","Topic 3","Topic 4"]
-},
-"theme-2": {
-title:"Theme 2 – Classroom Life & Learning",
-description:"Discover classroom activities and learning.",
-topics:["Topic 1","Topic 2","Topic 3","Topic 4"]
-},
-"theme-3": {
-title:"Theme 3 – Personal Life & Well-being",
-description:"Learn about personal life and well-being.",
-topics:["Topic 1","Topic 2","Topic 3","Topic 4"]
-},
-"theme-4": {
-title:"Theme 4 – Family Life & Home",
-description:"Explore family life and home.",
-topics:["Topic 1","Topic 2","Topic 3","Topic 4"]
-},
-"theme-5": {
-title:"Theme 5 – Life in the Neighborhood, City & Social Life",
-description:"Discover your neighborhood and social life.",
-topics:["Topic 1","Topic 2","Topic 3","Topic 4"]
-},
-"theme-6": {
-title:"Theme 6 – Life in the World & Culture",
-description:"Explore the world and different cultures.",
-topics:["Topic 1","Topic 2","Topic 3","Topic 4"]
-},
-"theme-7": {
-title:"Theme 7 – Life in Nature & Global Problems",
-description:"Learn about nature and global problems.",
-topics:["Topic 1","Topic 2","Topic 3","Topic 4"]
-},
-"theme-8": {
-title:"Theme 8 – Life in the Universe & Future",
-description:"Discover the universe and the future.",
-topics:["Topic 1","Topic 2","Topic 3","Topic 4"]
-}
-};
-
-const data = themes[section] || themes["theme-1"];
-
-document.getElementById("page-title").textContent = data.title;
-document.getElementById("page-description").textContent = data.description;
-document.getElementById("section-title").textContent = "Learning Topics";
-document.getElementById("breadcrumb").textContent = "ELT Library / Grade 6 / " + data.title;
-
-const list = document.getElementById("topic-list");
-
-data.topics.forEach((topic,index) => {
-const button = document.createElement("button");
-button.className = "topic";
-button.innerHTML = "<strong>" + String(index+1).padStart(2,"0") + " · " + topic + "</strong><span>Explore learning materials →</span>";
-
-button.addEventListener("click", () => {
-document.getElementById("material-title").textContent = topic;
-document.getElementById("materials").classList.add("show");
-document.getElementById("materials").scrollIntoView({behavior:"smooth",block:"center"});
-});
-
-list.appendChild(button);
-});
-</script>
+<footer>
+© 2026 ELT Library · Learn English, Explore More.
+</footer>
 
 </body>
 </html>
