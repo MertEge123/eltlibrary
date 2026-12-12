@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ELT Library | Grade 6 ÇYD</title>
+<title>ELT Library | Learning Materials</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -72,7 +72,13 @@ box-shadow:0 8px 22px #17365d15;
 .card .icon{font-size:30px;margin-bottom:15px}
 .card h3{font-size:19px;margin-bottom:9px}
 .card p{font-size:14px;color:#708197;line-height:1.6}
-.card span{display:inline-block;margin-top:17px;color:#b18b3e;font-size:13px;font-weight:bold}
+.card span{
+display:inline-block;
+margin-top:17px;
+color:#b18b3e;
+font-size:13px;
+font-weight:bold;
+}
 
 .content{
 margin-top:35px;
@@ -83,6 +89,7 @@ border:1px solid #dce6f1;
 }
 
 .content h2{margin-bottom:15px}
+
 .material{
 background:#f4f7fb;
 padding:17px;
@@ -99,6 +106,14 @@ border-radius:7px;
 text-decoration:none;
 margin-top:10px;
 font-size:13px;
+}
+
+.message{
+background:white;
+padding:30px;
+border-radius:14px;
+text-align:center;
+line-height:1.8;
 }
 
 footer{
@@ -119,15 +134,51 @@ margin-top:35px;
 
 <header>
 <strong>ELT LIBRARY</strong>
-<a href="grade-6-cyd.html">← Back to Themes</a>
+<a id="backLink" href="index.html">← Back</a>
 </header>
 
 <section class="hero">
-<h1>Grade 6 – Theme 1</h1>
-<p>School Life & Education</p>
+<h1 id="pageTitle">Learning Materials</h1>
+<p id="pageSubtitle">Explore and improve your English!</p>
 </section>
 
-<main>
+<main id="mainContent"></main>
+
+<footer>
+© 2026 ELT Library · Learn English, Explore More.
+</footer>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+const grade = params.get("grade");
+const program = params.get("program");
+const section = params.get("section");
+
+const main = document.getElementById("mainContent");
+
+const backLink = document.getElementById("backLink");
+
+const pageTitle = document.getElementById("pageTitle");
+const pageSubtitle = document.getElementById("pageSubtitle");
+
+// Sınıf sayfasına geri dönüş
+if(grade && program){
+backLink.href = `grade-${grade}-${program}.html`;
+}
+
+// Yalnızca 6. sınıf ÇYD Tema 1 içerikleri
+const isGrade6Theme1 =
+grade === "6" &&
+program === "cyd" &&
+section === "theme-1";
+
+if(isGrade6Theme1){
+
+pageTitle.textContent = "Grade 6 – Theme 1";
+pageSubtitle.textContent = "School Life & Education";
+
+main.innerHTML = `
 
 <div class="intro">
 <h2>Explore Learning Materials</h2>
@@ -216,12 +267,29 @@ margin-top:35px;
 </div>
 
 </section>
+`;
 
-</main>
+}else{
 
-<footer>
-© 2026 ELT Library · Learn English, Explore More.
-</footer>
+pageTitle.textContent =
+grade ? `Grade ${grade} – Learning Materials` : "Learning Materials";
+
+pageSubtitle.textContent =
+"Choose your class and explore English!";
+
+main.innerHTML = `
+<div class="message">
+<h2>📚 Materials Coming Soon!</h2>
+<p>
+There are no materials available for this class and theme yet.
+Please check back later!
+</p>
+</div>
+`;
+
+}
+
+</script>
 
 </body>
 </html>
