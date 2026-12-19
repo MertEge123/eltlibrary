@@ -1,10 +1,10 @@
 
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ELT Library | Learning Materials</title>
+<title>Grade 6 ÇYD | ELT Library</title>
 
 <style>
 * {
@@ -39,8 +39,8 @@ header a {
     color: white;
     text-decoration: none;
     border: 1px solid #ffffff70;
+    padding: 9px 16px;
     border-radius: 8px;
-    padding: 9px 15px;
     font-size: 13px;
 }
 
@@ -51,158 +51,107 @@ header a:hover {
 
 .hero {
     background: #e4edf7;
-    padding: 35px 7%;
+    padding: 48px 7%;
+    text-align: center;
 }
 
 .hero h1 {
-    margin: 0 0 7px;
-    font-size: 29px;
+    font-size: 32px;
+    margin: 0 0 10px;
 }
 
 .hero p {
-    margin: 0;
     color: #64748b;
     font-size: 14px;
-}
-
-.container {
-    width: 86%;
-    max-width: 1250px;
-    margin: 30px auto 60px;
-}
-
-.breadcrumb {
-    font-size: 12px;
-    color: #8793a3;
-    margin-bottom: 17px;
-}
-
-.unit-heading {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 22px;
-}
-
-.folder-icon {
-    background: #fff0d5;
-    color: #bd852b;
-    width: 43px;
-    height: 43px;
-    border-radius: 11px;
-    display: grid;
-    place-items: center;
-    font-size: 21px;
-}
-
-.unit-heading h2 {
     margin: 0;
-    font-size: 23px;
+    line-height: 1.6;
 }
 
-.unit-heading p {
-    margin: 4px 0 0;
-    color: #8793a3;
+main {
+    width: 86%;
+    max-width: 1300px;
+    margin: 38px auto 65px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    margin: 0 0 7px;
+    font-size: 24px;
+}
+
+.section-heading p {
+    color: #8290a0;
     font-size: 13px;
+    margin: 0;
 }
 
-.tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-bottom: 23px;
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
 }
 
-.tab {
-    border: 1px solid #e4e8ee;
+.theme-card {
     background: white;
-    color: #46566b;
-    border-radius: 9px;
-    padding: 10px 15px;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-    font-family: inherit;
+    border: 1px solid #e8edf3;
+    border-radius: 15px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    text-decoration: none;
+    color: #17365D;
+    box-shadow: 0 3px 12px rgba(23,54,93,.035);
     transition: .2s;
 }
 
-.tab:hover {
-    border-color: #d89a43;
-    color: #b77b29;
-}
-
-.tab.active {
-    background: #d9953d;
-    color: white;
-    border-color: #d9953d;
-}
-
-.tab-count {
-    margin-left: 5px;
-    opacity: .8;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 15px;
-}
-
-.material-card {
-    background: white;
-    border: 1px solid #e9edf2;
-    border-radius: 15px;
-    padding: 12px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 3px 12px rgba(23,54,93,.035);
-    transition: transform .2s, box-shadow .2s;
-}
-
-.material-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 9px 22px rgba(23,54,93,.10);
+.theme-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(23,54,93,.11);
+    border-color: #e5b85c;
 }
 
 .cover {
-    height: 145px;
-    border-radius: 10px;
+    height: 150px;
+    border-radius: 11px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    color: white;
     text-align: center;
     padding: 15px;
-    overflow: hidden;
     position: relative;
-    color: white;
+    overflow: hidden;
 }
 
 .cover::before,
 .cover::after {
     content: "";
     position: absolute;
-    border: 1px solid rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.2);
     border-radius: 50%;
 }
 
 .cover::before {
-    width: 150px;
-    height: 150px;
-    right: -55px;
-    top: -70px;
+    width: 170px;
+    height: 170px;
+    right: -65px;
+    top: -85px;
 }
 
 .cover::after {
-    width: 110px;
-    height: 110px;
-    left: -45px;
+    width: 120px;
+    height: 120px;
+    left: -55px;
     bottom: -65px;
 }
 
 .cover-icon {
-    font-size: 35px;
+    font-size: 36px;
     margin-bottom: 8px;
     position: relative;
     z-index: 1;
@@ -211,95 +160,99 @@ header a:hover {
 .cover-label {
     font-size: 10px;
     font-weight: bold;
-    letter-spacing: 1.5px;
+    letter-spacing: 2px;
     position: relative;
     z-index: 1;
-    opacity: .9;
 }
 
 .cover-title {
-    font-size: 15px;
+    font-size: 17px;
     font-weight: bold;
-    margin-top: 5px;
-    line-height: 1.3;
+    margin-top: 7px;
     position: relative;
     z-index: 1;
 }
 
-.cover.worksheet {
-    background: linear-gradient(135deg, #315b87, #17365D);
+.revision-cover {
+    background: linear-gradient(135deg, #d9a34c, #a86d27);
 }
 
-.cover.grammar {
-    background: linear-gradient(135deg, #8b536d, #542d4d);
+.theme1-cover {
+    background: linear-gradient(135deg, #315e8a, #17365D);
 }
 
-.cover.game {
-    background: linear-gradient(135deg, #3c8a83, #205c65);
+.theme2-cover {
+    background: linear-gradient(135deg, #477e9a, #234d6d);
 }
 
-.cover.test {
-    background: linear-gradient(135deg, #d99a42, #a96625);
+.theme3-cover {
+    background: linear-gradient(135deg, #8d6389, #543b6e);
 }
 
-.cover.vocabulary {
-    background: linear-gradient(135deg, #678b56, #355b43);
+.theme4-cover {
+    background: linear-gradient(135deg, #b17b69, #754a47);
+}
+
+.theme5-cover {
+    background: linear-gradient(135deg, #4d8c86, #285d68);
+}
+
+.theme6-cover {
+    background: linear-gradient(135deg, #668c68, #365c4b);
+}
+
+.theme7-cover {
+    background: linear-gradient(135deg, #6892a4, #355d79);
+}
+
+.theme8-cover {
+    background: linear-gradient(135deg, #666b9b, #373d70);
 }
 
 .card-info {
-    padding: 12px 2px 5px;
+    padding: 14px 3px 8px;
     flex: 1;
 }
 
-.card-category {
-    color: #c08736;
+.tag {
+    color: #bd9138;
     font-size: 10px;
     font-weight: bold;
-    margin-bottom: 7px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
 }
 
 .card-info h3 {
-    color: #24364d;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.4;
     margin: 0 0 8px;
+    color: #24364d;
 }
 
 .card-info p {
+    font-size: 12px;
+    line-height: 1.55;
     color: #8290a0;
-    font-size: 11px;
-    line-height: 1.5;
     margin: 0;
 }
 
-.card-button {
+.explore {
     display: block;
     text-align: center;
     background: #d9953d;
     color: white;
     text-decoration: none;
-    border-radius: 11px;
-    padding: 13px 10px;
-    margin-top: 12px;
+    padding: 12px 10px;
+    border-radius: 10px;
     font-size: 11px;
     font-weight: bold;
     letter-spacing: .5px;
+    margin-top: 12px;
     transition: .2s;
 }
 
-.card-button:hover {
+.theme-card:hover .explore {
     background: #bd7d2e;
-}
-
-.empty {
-    grid-column: 1 / -1;
-    background: white;
-    border: 1px solid #e9edf2;
-    border-radius: 13px;
-    padding: 35px 20px;
-    text-align: center;
-    color: #8290a0;
-    font-size: 14px;
 }
 
 footer {
@@ -310,33 +263,33 @@ footer {
     font-size: 12px;
 }
 
-@media (max-width: 1000px) {
-    .cards {
+@media (max-width: 1050px) {
+    .grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
-@media (max-width: 700px) {
-    .container {
-        width: 92%;
+@media (max-width: 720px) {
+    main {
+        width: 91%;
     }
 
-    .cards {
+    .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: 11px;
     }
 
     .cover {
-        height: 125px;
+        height: 130px;
     }
 
-    .tab {
-        padding: 9px 11px;
+    .cover-title {
+        font-size: 15px;
     }
 }
 
-@media (max-width: 420px) {
-    .cards {
+@media (max-width: 430px) {
+    .grid {
         grid-template-columns: 1fr;
     }
 
@@ -351,323 +304,159 @@ footer {
 
 <header>
     <div class="logo">ELT LIBRARY</div>
-    <a id="backLink" href="index.html">← Back to Home</a>
+    <a href="index.html">← Back to Home</a>
 </header>
 
 <section class="hero">
-    <h1>Learning Materials</h1>
-    <p>Discover, learn and improve your English!</p>
+    <h1>Grade 6 – ÇYD Programme</h1>
+    <p>Explore eight themes and develop your English skills!</p>
 </section>
 
-<main class="container">
+<main>
 
-    <div class="breadcrumb">
-        ELT Library &nbsp; › &nbsp; Grade 6 &nbsp; › &nbsp; Learning Materials
+    <div class="section-heading">
+        <h2>Explore the Themes</h2>
+        <p>Choose a section to explore its learning materials.</p>
     </div>
 
-    <div class="unit-heading">
-        <div class="folder-icon">📂</div>
-        <div>
-            <h2 id="unitTitle">Theme 1</h2>
-            <p id="unitDescription">English Learning Materials</p>
-        </div>
+    <div class="grid">
+
+        <a class="theme-card" href="resources.html?grade=6&amp;program=cyd&amp;section=revision-week">
+            <div class="cover revision-cover">
+                <div class="cover-icon">📚</div>
+                <div class="cover-label">REVISION</div>
+                <div class="cover-title">Revision Week</div>
+            </div>
+            <div class="card-info">
+                <div class="tag">REVISION</div>
+                <h3>Revision Week</h3>
+                <p>Review and practise what you have learned.</p>
+            </div>
+            <div class="explore">EXPLORE MATERIALS →</div>
+        </a>
+
+        <a class="theme-card" href="resources.html?grade=6&amp;program=cyd&amp;section=theme-1">
+            <div class="cover theme1-cover">
+                <div class="cover-icon">🏫</div>
+                <div class="cover-label">THEME 01</div>
+                <div class="cover-title">School Life</div>
+            </div>
+            <div class="card-info">
+                <div class="tag">THEME 01</div>
+                <h3>School Life &amp; Education</h3>
+                <p>Explore school life and education.</p>
+            </div>
+            <div class="explore">EXPLORE MATERIALS →</div>
+        </a>
+
+        <a class="theme-card" href="resources.html?grade=6&amp;program=cyd&amp;section=theme-2">
+            <div class="cover theme2-cover">
+                <div class="cover-icon">📖</div>
+                <div class="cover-label">THEME 02</div>
+                <div class="cover-title">Classroom Life</div>
+            </div>
+            <div class="card-info">
+                <div class="tag">THEME 02</div>
+                <h3>Classroom Life &amp; Learning</h3>
+                <p>Discover classroom activities and learning.</p>
+            </div>
+            <div class="explore">EXPLORE MATERIALS →</div>
+        </a>
+
+        <a class="theme-card" href="resources.html?grade=6&amp;program=cyd&amp;section=theme-3">
+            <div class="cover theme3-cover">
+                <div class="cover-icon">🌱</div>
+                <div class="cover-label">THEME 03</div>
+                <div class="cover-title">Personal Life</div>
+            </div>
+            <div class="card-info">
+                <div class="tag">THEME 03</div>
+                <h3>Personal Life &amp; Well-being</h3>
+                <p>Learn about daily routines and well-being.</p>
+            </div>
+            <div class="explore">EXPLORE MATERIALS →</div>
+        </a>
+
+        <a class="theme-card" href="resources.html?grade=6&amp;program=cyd&amp;section=theme-4">
+            <div class="cover theme4-cover">
+                <div class="cover-icon">🏡</div>
+                <div class="cover-label">THEME 04</div>
+                <div class="cover-title">Family Life</div>
+            </div>
+            <div class="card-info">
+                <div class="tag">THEME 04</div>
+                <h3>Family Life &amp; Home</h3>
+                <p>Explore family relationships and home life.</p>
+            </div>
+            <div class="explore">EXPLORE MATERIALS →</div>
+        </a>
+
+        <a class="theme-card" href="resources.html?grade=6&amp;program=cyd&amp;section=theme-5">
+            <div class="cover theme5-cover">
+                <div class="cover-icon">🏙️</div>
+                <div class="cover-label">THEME 05</div>
+                <div class="cover-title">City &amp; Social Life</div>
+            </div>
+            <div class="card-info">
+                <div class="tag">THEME 05</div>
+                <h3>Life in the Neighborhood, City &amp; Social Life</h3>
+                <p>Discover places and social life around you.</p>
+            </div>
+            <div class="explore">EXPLORE MATERIALS →</div>
+        </a>
+
+        <a class="theme-card" href="resources.html?grade=6&amp;program=cyd&amp;section=theme-6">
+            <div class="cover theme6-cover">
+                <div class="cover-icon">🌍</div>
+                <div class="cover-label">THEME 06</div>
+                <div class="cover-title">World &amp; Culture</div>
+            </div>
+            <div class="card-info">
+                <div class="tag">THEME 06</div>
+                <h3>Life in the World &amp; Culture</h3>
+                <p>Explore cultures and life around the world.</p>
+            </div>
+            <div class="explore">EXPLORE MATERIALS →</div>
+        </a>
+
+        <a class="theme-card" href="resources.html?grade=6&amp;program=cyd&amp;section=theme-7">
+            <div class="cover theme7-cover">
+                <div class="cover-icon">🌳</div>
+                <div class="cover-label">THEME 07</div>
+                <div class="cover-title">Nature &amp; Global Problems</div>
+            </div>
+            <div class="card-info">
+                <div class="tag">THEME 07</div>
+                <h3>Life in Nature &amp; Global Problems</h3>
+                <p>Learn about nature and global challenges.</p>
+            </div>
+            <div class="explore">EXPLORE MATERIALS →</div>
+        </a>
+
+        <a class="theme-card" href="resources.html?grade=6&amp;program=cyd&amp;section=theme-8">
+            <div class="cover theme8-cover">
+                <div class="cover-icon">🚀</div>
+                <div class="cover-label">THEME 08</div>
+                <div class="cover-title">Universe &amp; Future</div>
+            </div>
+            <div class="card-info">
+                <div class="tag">THEME 08</div>
+                <h3>Life in the Universe &amp; Future</h3>
+                <p>Discover the universe and the future.</p>
+            </div>
+            <div class="explore">EXPLORE MATERIALS →</div>
+        </a>
+
     </div>
-
-    <nav class="tabs" id="tabs"></nav>
-
-    <section class="cards" id="cards"></section>
-
 </main>
 
 <footer>
-    © <span id="year"></span> ELT Library · Learn English, Explore More.
+    © <span id="year"></span> ELT Library · Grade 6 ÇYD
 </footer>
 
 <script>
-const params = new URLSearchParams(location.search);
-const grade = params.get("grade");
-const program = params.get("program");
-const section = params.get("section");
-
 document.getElementById("year").textContent =
     new Date().getFullYear();
-
-const backLink = document.getElementById("backLink");
-
-if (grade && program) {
-    backLink.href = `grade${grade}-${program}.html`;
-    backLink.textContent =
-        `← Back to Grade ${grade} ${program === "cyd" ? "ÇYD" : program}`;
-}
-
-const theme1 = {
-    title: "Theme 1 School Life & Education",
-    description: "6. Sınıf Çoklu Yabancı Dil • Theme 1",
-    categories: [
-        {
-            name: "Konu Anlatımı",
-            type: "grammar",
-            icon: "📖",
-            files: [
-                "ELT Library Grade 6 Theme 1 Bits of Grammar Worksheets",
-                "ELT Library Grade 6 Theme 1 Grammar Practice Worksheet",
-                "ELT Library Grade 6 Theme 1 Grammar Summary",
-                "ELT Library Grade 6 Theme 1 School Life and Education El Yazmasi Hap Notlar",
-                "ELT Library Grade 6 Theme 1 School Life and Education Grammar Worksheet",
-                "ELT Library Grade 6 Theme 1 School Life Konu Anlatimi"
-            ]
-        },
-        {
-            name: "Test & Quiz",
-            type: "test",
-            icon: "✏️",
-            files: [
-                "ELT Library Grade 6 Theme 1 Assessment Test",
-                "ELT Library Grade 6 Theme 1 Word Quiz"
-            ]
-        },
-        {
-            name: "Çalışma Kağıdı",
-            type: "worksheet",
-            icon: "📝",
-            files: [
-                "ELT Library Grade 6 Theme 1 Worksheet with Answer Key"
-            ]
-        },
-        {
-            name: "Kelime",
-            type: "vocabulary",
-            icon: "🔤",
-            files: [
-                "ELT Library Grade 6 Theme 1 Vocabulary Liste",
-                "ELT Library Grade 6 Theme 1 Vocabulary with Answer Key"
-            ]
-        },
-        {
-            name: "Oyun & Etkinlik",
-            type: "game",
-            icon: "🎯",
-            files: [
-                "ELT Library Grade 6 Theme 1 Reading Comprehension"
-            ]
-        }
-    ]
-};
-
-const theme2 = {
-    title: "Theme 2 Classroom Life & Learning",
-    description: "6. Sınıf Çoklu Yabancı Dil • Theme 2",
-    categories: [
-        {
-            name: "Konu Anlatımı",
-            type: "grammar",
-            icon: "📖",
-            files: [
-                "ELT Library Grade 6 Theme 2 Bits of Grammar Worksheets",
-                "ELT Library Grade 6 Theme 2 Classroom Life Konu Anlatımı",
-                "ELT Library Grade 6 Theme 2 El Yazması Hap Notlar",
-                "ELT Library Grade 6 Theme 2 Grammar Selection and Use"
-            ]
-        },
-        {
-            name: "Test & Quiz",
-            type: "test",
-            icon: "✏️",
-            files: [
-                "ELT Library Grade 6 Theme 1-2 Word Quiz",
-                "ELT Library Grade 6 Theme 2 Classroom Life and Learning Quiz",
-                "ELT Library Grade 6 Theme 2 Kazanim Degerlendirme Testi",
-                "ELT Library Grade 6 Theme 2 WordFlix Test"
-            ]
-        },
-        {
-            name: "Çalışma Kağıdı",
-            type: "worksheet",
-            icon: "📝",
-            files: [
-                "6. sınıf ÇYD İngilizce Theme 2 – Classroom Life & Learning-Revision Worksheet",
-                "6th Grade Unit 2 — Classroom Life & Learning"
-            ]
-        },
-        {
-            name: "Kelime",
-            type: "vocabulary",
-            icon: "🔤",
-            files: [
-                "ELT Library Grade 6 Theme 2 Classroom Life and Learning Kelime Listesi"
-            ]
-        },
-        {
-            name: "Oyun & Etkinlik",
-            type: "game",
-            icon: "🎯",
-            files: []
-        }
-    ]
-};
-
-const selectedTheme =
-    section === "theme-1" ? theme1 :
-    section === "theme-2" ? theme2 : null;
-
-const tabsElement = document.getElementById("tabs");
-const cardsElement = document.getElementById("cards");
-
-const allTabName = "Tüm Dosyalar";
-
-function getAllFiles() {
-    return selectedTheme.categories.flatMap(category =>
-        category.files.map(file => ({
-            file,
-            category: category.name,
-            type: category.type,
-            icon: category.icon
-        }))
-    );
-}
-
-function createCard(item) {
-    const card = document.createElement("article");
-    card.className = "material-card";
-
-    const cover = document.createElement("div");
-    cover.className = `cover ${item.type}`;
-
-    const icon = document.createElement("div");
-    icon.className = "cover-icon";
-    icon.textContent = item.icon;
-
-    const label = document.createElement("div");
-    label.className = "cover-label";
-    label.textContent = "ELT LIBRARY";
-
-    const coverTitle = document.createElement("div");
-    coverTitle.className = "cover-title";
-    coverTitle.textContent = item.category;
-
-    cover.append(icon, label, coverTitle);
-
-    const info = document.createElement("div");
-    info.className = "card-info";
-
-    const category = document.createElement("div");
-    category.className = "card-category";
-    category.textContent = "📚 6. Sınıf Çoklu Yabancı Dil";
-
-    const title = document.createElement("h3");
-    title.textContent = item.file;
-
-    const description = document.createElement("p");
-    description.textContent =
-        `${selectedTheme.title} • ${item.category}`;
-
-    info.append(category, title, description);
-
-    const link = document.createElement("a");
-    link.className = "card-button";
-    link.textContent = "Dosyayı İncele";
-    link.href =
-        "pdfs/grade-6-cyd/" +
-        encodeURIComponent(item.file) +
-        ".pdf";
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-
-    card.append(cover, info, link);
-
-    return card;
-}
-
-function showFiles(filter) {
-    cardsElement.innerHTML = "";
-
-    const files = getAllFiles();
-
-    const filtered = filter === "all"
-        ? files
-        : files.filter(item => item.type === filter);
-
-    if (filtered.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "empty";
-        empty.textContent = "Bu kategoride henüz materyal bulunmuyor.";
-        cardsElement.appendChild(empty);
-        return;
-    }
-
-    filtered.forEach(item => {
-        cardsElement.appendChild(createCard(item));
-    });
-}
-
-function createTabs() {
-    const definitions = [
-        { name: allTabName, type: "all" },
-        { name: "Konu Anlatımı", type: "grammar" },
-        { name: "Test & Quiz", type: "test" },
-        { name: "Çalışma Kağıdı", type: "worksheet" },
-        { name: "Kelime", type: "vocabulary" },
-        { name: "Oyun & Etkinlik", type: "game" }
-    ];
-
-    const allFiles = getAllFiles();
-
-    definitions.forEach(definition => {
-        const count = definition.type === "all"
-            ? allFiles.length
-            : allFiles.filter(item =>
-                item.type === definition.type
-            ).length;
-
-        const button = document.createElement("button");
-        button.className = "tab";
-        button.type = "button";
-
-        const name = document.createElement("span");
-        name.textContent = definition.name;
-
-        const number = document.createElement("span");
-        number.className = "tab-count";
-        number.textContent = count;
-
-        button.append(name, number);
-
-        if (definition.type === "all") {
-            button.classList.add("active");
-        }
-
-        button.addEventListener("click", () => {
-            document.querySelectorAll(".tab").forEach(tab => {
-                tab.classList.remove("active");
-            });
-
-            button.classList.add("active");
-            showFiles(definition.type);
-        });
-
-        tabsElement.appendChild(button);
-    });
-}
-
-if (grade === "6" && program === "cyd" && selectedTheme) {
-    document.getElementById("unitTitle").textContent =
-        selectedTheme.title;
-
-    document.getElementById("unitDescription").textContent =
-        selectedTheme.description;
-
-    createTabs();
-    showFiles("all");
-} else {
-    document.getElementById("unitTitle").textContent =
-        "Materials Coming Soon!";
-
-    document.getElementById("unitDescription").textContent =
-        "New English learning materials will be added soon.";
-
-    cardsElement.innerHTML =
-        '<div class="empty">Materials for this section are coming soon!</div>';
-}
 </script>
 
 </body>
