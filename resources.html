@@ -7,9 +7,7 @@
 <title>ELT Library | Resources</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -197,22 +195,16 @@ footer {
 }
 
 @media (max-width: 650px) {
-    .container {
-        width: 90%;
-    }
+    .container { width: 90%; }
 
-    .hero h1 {
-        font-size: 26px;
-    }
+    .hero h1 { font-size: 26px; }
 
     .resource {
         align-items: stretch;
         flex-direction: column;
     }
 
-    .resource a {
-        text-align: center;
-    }
+    .resource a { text-align: center; }
 
     .category-button {
         font-size: 15px;
@@ -265,7 +257,13 @@ const backLink = document.getElementById("backLink");
 
 if (grade && program) {
     backLink.href = `grade${grade}-${program}.html`;
-    backLink.textContent = `← Back to Grade ${grade} ${program.toUpperCase()}`;
+
+    const programName = program === "cyd"
+        ? "ÇYD"
+        : program.toUpperCase();
+
+    backLink.textContent =
+        `← Back to Grade ${grade} ${programName}`;
 }
 
 const theme1 = {
@@ -379,8 +377,18 @@ function createCategory(category) {
     content.className = "category-content";
 
     button.addEventListener("click", () => {
-        const isOpen = wrapper.classList.toggle("open");
-        button.setAttribute("aria-expanded", String(isOpen));
+        const wasOpen = wrapper.classList.contains("open");
+
+        document.querySelectorAll(".category").forEach(item => {
+            item.classList.remove("open");
+            item.querySelector(".category-button")
+                .setAttribute("aria-expanded", "false");
+        });
+
+        if (!wasOpen) {
+            wrapper.classList.add("open");
+            button.setAttribute("aria-expanded", "true");
+        }
     });
 
     if (category.files.length === 0) {
@@ -399,7 +407,10 @@ function createCategory(category) {
 
         const link = document.createElement("a");
         link.textContent = "PDF'yi Aç";
-        link.href = "pdfs/grade-6-cyd/" + encodeURIComponent(file) + ".pdf";
+        link.href =
+            "pdfs/grade-6-cyd/" +
+            encodeURIComponent(file) +
+            ".pdf";
         link.target = "_blank";
         link.rel = "noopener";
 
@@ -414,9 +425,11 @@ function createCategory(category) {
     return wrapper;
 }
 
-if (isGrade6CYD && (section === "theme-1" || section === "theme-2")) {
+if (isGrade6CYD &&
+    (section === "theme-1" || section === "theme-2")) {
 
-    const selectedTheme = section === "theme-1" ? theme1 : theme2;
+    const selectedTheme =
+        section === "theme-1" ? theme1 : theme2;
 
     document.getElementById("unitHeading").textContent =
         selectedTheme.title;
