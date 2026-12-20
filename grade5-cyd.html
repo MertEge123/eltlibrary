@@ -6,298 +6,253 @@
 <title>5. Sınıf ÇYD | ELT Library</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f4f8ff;
+    color:#142d4e;
 }
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f4f8ff;
-    color: #142d4e;
+.layout{display:flex;min-height:100vh}
+
+.sidebar{
+    width:245px;
+    background:#101f3d;
+    color:white;
+    padding:27px 17px;
+    position:fixed;
+    inset:0 auto 0 0;
+    overflow-y:auto;
 }
 
-.layout {
-    display: flex;
-    min-height: 100vh;
+.brand{
+    display:block;
+    text-decoration:none;
+    color:white;
+    font-size:25px;
+    font-weight:bold;
+    margin:5px 10px 35px;
 }
 
-/* SOL MENÜ */
-.sidebar {
-    width: 245px;
-    background: #101f3d;
-    color: white;
-    padding: 27px 17px;
-    position: fixed;
-    inset: 0 auto 0 0;
-    overflow-y: auto;
+.brand span{color:#4b91ff}
+
+.side-label{
+    font-size:11px;
+    color:#a9bfdc;
+    letter-spacing:1.5px;
+    margin:23px 10px 10px;
 }
 
-.brand {
-    display: block;
-    text-decoration: none;
-    color: white;
-    font-size: 25px;
-    font-weight: bold;
-    margin: 5px 10px 35px;
+.side-links{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
 }
 
-.brand span {
-    color: #4b91ff;
-}
-
-.side-label {
-    font-size: 11px;
-    color: #a9bfdc;
-    letter-spacing: 1.5px;
-    margin: 23px 10px 10px;
-}
-
-.side-links {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.sidebar a.menu {
-    display: block;
-    text-decoration: none;
-    color: #e6efff;
-    padding: 11px 12px;
-    border-radius: 9px;
-    font-size: 13px;
-    transition: .2s;
+.sidebar a.menu{
+    display:block;
+    text-decoration:none;
+    color:#e6efff;
+    padding:11px 12px;
+    border-radius:9px;
+    font-size:13px;
+    transition:.2s;
 }
 
 .sidebar a.menu:hover,
-.sidebar a.active {
-    background: #315fba;
-    color: white;
+.sidebar a.active{
+    background:#315fba;
+    color:white;
 }
 
-/* ANA ALAN */
-.main {
-    margin-left: 245px;
-    width: calc(100% - 245px);
-    padding: 34px 4% 50px;
+.main{
+    margin-left:245px;
+    width:calc(100% - 245px);
+    padding:34px 4% 50px;
 }
 
-.topline {
-    color: #6e819b;
-    font-size: 13px;
-    margin-bottom: 17px;
+.topline{
+    color:#6e819b;
+    font-size:13px;
+    margin-bottom:17px;
 }
 
-.hero {
-    background: white;
-    border: 1px solid #e1eafa;
-    border-radius: 16px;
-    padding: 28px 30px;
-    margin-bottom: 30px;
-    box-shadow: 0 4px 15px #18365d08;
+.hero{
+    background:white;
+    border:1px solid #e1eafa;
+    border-radius:16px;
+    padding:28px 30px;
+    margin-bottom:30px;
+    box-shadow:0 4px 15px #18365d08;
 }
 
-.hero-label {
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1.5px;
-    color: #397be0;
-    margin-bottom: 9px;
+.hero-label{
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:1.5px;
+    color:#397be0;
+    margin-bottom:9px;
 }
 
-h1 {
-    font-size: 31px;
-    color: #142d4e;
-    margin-bottom: 9px;
+h1{
+    font-size:31px;
+    color:#142d4e;
+    margin-bottom:9px;
 }
 
-.subtitle {
-    color: #71829a;
-    line-height: 1.6;
+.subtitle{
+    color:#71829a;
+    line-height:1.6;
 }
 
-.section-title {
-    font-size: 21px;
-    margin: 28px 0 16px;
-    color: #142d4e;
+.section-title{
+    font-size:21px;
+    margin:28px 0 16px;
+    color:#142d4e;
 }
 
-/* TEK SÜTUN KARTLAR */
-.cards {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 15px;
+/* KARTLAR */
+.cards{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:15px;
 }
 
-.card {
-    display: flex;
-    align-items: stretch;
-    min-height: 150px;
-    background: white;
-    border: 1px solid #dce7f7;
-    border-radius: 14px;
-    overflow: hidden;
-    text-decoration: none;
-    color: #142d4e;
-    transition: .2s;
-    box-shadow: 0 4px 14px #17365d0a;
+.card{
+    display:flex;
+    align-items:stretch;
+    min-height:150px;
+    background:white;
+    border:1px solid #dce7f7;
+    border-radius:14px;
+    overflow:hidden;
+    text-decoration:none;
+    color:#142d4e;
+    transition:.2s;
+    box-shadow:0 4px 14px #17365d0a;
 }
 
-.card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 9px 22px #17365d18;
-    border-color: #397be0;
+.card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 9px 22px #17365d18;
+    border-color:#397be0;
 }
 
-.card img {
-    display: block;
-    width: 32%;
-    min-width: 210px;
-    height: 150px;
-    object-fit: cover;
-    background: #e7f0ff;
-
-    /* Görsellerin kırmızı-pembe tonlarını maviye yaklaştırır */
-    filter: hue-rotate(215deg) saturate(.85);
+/* GÖRSELLERİN ORİJİNAL RENKLERİ KORUNUR */
+.card img{
+    display:block;
+    width:32%;
+    min-width:210px;
+    height:150px;
+    object-fit:cover;
+    background:#e7f0ff;
 }
 
-.card-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 20px 25px;
+.card-content{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:20px 25px;
 }
 
-.number {
-    font-size: 11px;
-    font-weight: bold;
-    color: #397be0;
-    letter-spacing: 1.2px;
-    margin-bottom: 8px;
+.number{
+    font-size:11px;
+    font-weight:bold;
+    color:#397be0;
+    letter-spacing:1.2px;
+    margin-bottom:8px;
 }
 
-.card h3 {
-    font-size: 17px;
-    line-height: 1.4;
-    color: #142d4e;
+.card h3{
+    font-size:17px;
+    line-height:1.4;
+    color:#142d4e;
 }
 
-.open {
-    display: inline-block;
-    color: #397be0;
-    font-size: 12px;
-    font-weight: bold;
-    margin-top: 13px;
+.open{
+    display:inline-block;
+    color:#397be0;
+    font-size:12px;
+    font-weight:bold;
+    margin-top:13px;
 }
 
-.revision {
-    border: 2px solid #397be0;
+.revision{border:2px solid #397be0}
+.revision .number{color:#245bb5}
+
+footer{
+    text-align:center;
+    color:#8292a8;
+    font-size:12px;
+    padding:35px 0 5px;
 }
 
-.revision .number {
-    color: #245bb5;
-}
+/* TELEFON VE TABLET */
+@media(max-width:650px){
+    .layout{display:block}
 
-footer {
-    text-align: center;
-    color: #8292a8;
-    font-size: 12px;
-    padding: 35px 0 5px;
-}
-
-/* TABLET VE TELEFON */
-@media(max-width:650px) {
-    .layout {
-        display: block;
+    .sidebar{
+        position:relative;
+        width:100%;
+        padding:17px;
+        overflow:visible;
     }
 
-    .sidebar {
-        position: relative;
-        width: 100%;
-        padding: 17px;
-        overflow: visible;
+    .brand{margin:3px 8px 15px}
+    .side-label{margin-top:15px}
+
+    .side-links{
+        flex-direction:row;
+        flex-wrap:wrap;
     }
 
-    .brand {
-        margin: 3px 8px 15px;
+    .sidebar a.menu{
+        padding:9px 10px;
+        font-size:12px;
     }
 
-    .side-label {
-        margin-top: 15px;
+    .main{
+        margin:0;
+        width:100%;
+        padding:23px 5% 35px;
     }
 
-    .side-links {
-        flex-direction: row;
-        flex-wrap: wrap;
+    .hero{padding:22px}
+    h1{font-size:26px}
+
+    .card{min-height:120px}
+
+    .card img{
+        width:35%;
+        min-width:110px;
+        height:125px;
     }
 
-    .sidebar a.menu {
-        padding: 9px 10px;
-        font-size: 12px;
-    }
-
-    .main {
-        margin: 0;
-        width: 100%;
-        padding: 23px 5% 35px;
-    }
-
-    .hero {
-        padding: 22px;
-    }
-
-    h1 {
-        font-size: 26px;
-    }
-
-    .card {
-        min-height: 120px;
-    }
-
-    .card img {
-        width: 35%;
-        min-width: 110px;
-        height: 125px;
-    }
-
-    .card-content {
-        padding: 13px;
-    }
-
-    .card h3 {
-        font-size: 14px;
-    }
-
-    .open {
-        font-size: 11px;
-    }
+    .card-content{padding:13px}
+    .card h3{font-size:14px}
+    .open{font-size:11px}
 }
 
-@media(max-width:380px) {
-    .card img {
-        min-width: 95px;
-        width: 32%;
+@media(max-width:380px){
+    .card img{
+        min-width:95px;
+        width:32%;
     }
 
-    .card-content {
-        padding: 10px;
-    }
+    .card-content{padding:10px}
 }
 </style>
 </head>
 
 <body>
-
 <div class="layout">
 
 <aside class="sidebar">
-
 <a class="brand" href="index.html">ELT <span>Library</span></a>
 
 <div class="side-label">PLATFORM</div>
-
 <div class="side-links">
 <a class="menu" href="index.html">⌂ Ana Sayfa</a>
 <a class="menu" href="search.html">⌕ Dosya, İçerik ve Oyun Ara</a>
@@ -305,7 +260,6 @@ footer {
 </div>
 
 <div class="side-label">SINIFLAR</div>
-
 <div class="side-links">
 <a class="menu" href="grade5-maarif.html">5. Sınıf Maarif Model</a>
 <a class="menu" href="grade6-maarif.html">6. Sınıf Maarif Model</a>
@@ -316,7 +270,6 @@ footer {
 <a class="menu" href="grade7-cyd.html">7. Sınıf ÇYD</a>
 <a class="menu" href="grade8-cyd.html">8. Sınıf ÇYD</a>
 </div>
-
 </aside>
 
 <main class="main">
@@ -492,6 +445,5 @@ footer {
 
 </main>
 </div>
-
 </body>
 </html>
