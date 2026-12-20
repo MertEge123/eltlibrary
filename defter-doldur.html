@@ -124,7 +124,7 @@ label {
   margin-bottom: 9px;
 }
 
-select, input, textarea {
+select {
   width: 100%;
   border: 1px solid #d9e1eb;
   border-radius: 9px;
@@ -134,24 +134,18 @@ select, input, textarea {
   color: var(--text);
   background: white;
   outline: none;
+  cursor: pointer;
 }
 
-select:focus, input:focus, textarea:focus {
+select:focus {
   border-color: var(--blue);
   box-shadow: 0 0 0 3px #28629a14;
-}
-
-.date-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-top: 20px;
 }
 
 .action-row {
   display: flex;
   justify-content: flex-end;
-  margin-top: 20px;
+  margin-top: 22px;
 }
 
 .primary-button {
@@ -265,7 +259,6 @@ footer {
   }
 
   .selection-grid,
-  .date-grid,
   .content-grid {
     grid-template-columns: 1fr;
   }
@@ -302,6 +295,7 @@ footer {
     <h2 class="section-title">Haftalık Defter Bilgileri</h2>
 
     <div class="selection-grid">
+
       <div>
         <label for="classSelect">Sınıfınızı seçin</label>
         <select id="classSelect">
@@ -323,18 +317,7 @@ footer {
           <option value="">Hafta seçin</option>
         </select>
       </div>
-    </div>
 
-    <div class="date-grid">
-      <div>
-        <label for="startDate">Başlangıç tarihi</label>
-        <input type="date" id="startDate">
-      </div>
-
-      <div>
-        <label for="endDate">Bitiş tarihi</label>
-        <input type="date" id="endDate">
-      </div>
     </div>
 
     <div class="action-row">
@@ -355,6 +338,7 @@ footer {
       <h2 class="section-title">Haftalık Ders İçerikleri</h2>
 
       <div class="content-grid">
+
         <div class="content-box">
           <h3>📚 Konular</h3>
           <p>Bu haftanın konuları daha sonra eklenecek.</p>
@@ -374,6 +358,7 @@ footer {
           <h3>🗣️ Telaffuz ve Okuma</h3>
           <p>Telaffuz ve okuma etkinlikleri daha sonra eklenecek.</p>
         </div>
+
       </div>
     </section>
 
@@ -395,51 +380,70 @@ footer {
 </footer>
 
 <script>
+const weeks = [
+  "14–18 Eylül",
+  "21–25 Eylül",
+  "28 Eylül–2 Ekim",
+  "5–9 Ekim",
+  "12–16 Ekim",
+  "19–23 Ekim",
+  "26–30 Ekim",
+  "2–6 Kasım",
+  "9–13 Kasım",
+  "23–27 Kasım",
+  "30 Kasım–4 Aralık",
+  "7–11 Aralık",
+  "14–18 Aralık",
+  "21–25 Aralık",
+  "28 Aralık–1 Ocak",
+  "4–8 Ocak",
+  "11–15 Ocak",
+  "18–22 Ocak",
+  "8–12 Şubat",
+  "15–19 Şubat",
+  "22–26 Şubat",
+  "1–5 Mart",
+  "15–19 Mart",
+  "22–26 Mart",
+  "29 Mart–2 Nisan",
+  "5–9 Nisan",
+  "12–16 Nisan",
+  "19–23 Nisan",
+  "26–30 Nisan",
+  "3–7 Mayıs",
+  "10–14 Mayıs",
+  "17–21 Mayıs",
+  "24–28 Mayıs",
+  "31 Mayıs–4 Haziran",
+  "7–11 Haziran",
+  "14–18 Haziran",
+  "21–25 Haziran"
+];
+
 const weekSelect = document.getElementById("weekSelect");
 
-for (let i = 1; i <= 20; i++) {
+weeks.forEach((date, index) => {
   const option = document.createElement("option");
-  option.value = i;
-  option.textContent = i + ". Hafta";
+  option.value = index + 1;
+  option.textContent = `${index + 1}. Hafta · ${date}`;
   weekSelect.appendChild(option);
-}
+});
 
 function showWeek() {
   const selectedClass = document.getElementById("classSelect").value;
   const selectedWeek = weekSelect.value;
-  const start = document.getElementById("startDate").value;
-  const end = document.getElementById("endDate").value;
 
   if (!selectedClass || !selectedWeek) {
     alert("Lütfen sınıfınızı ve haftanızı seçin.");
     return;
   }
 
-  if ((start && !end) || (!start && end)) {
-    alert("Lütfen başlangıç ve bitiş tarihlerini birlikte seçin.");
-    return;
-  }
-
-  if (start && end && end < start) {
-    alert("Bitiş tarihi başlangıç tarihinden önce olamaz.");
-    return;
-  }
+  const date = weeks[Number(selectedWeek) - 1];
 
   document.getElementById("weekHeading").textContent =
     selectedClass + " · " + selectedWeek + ". Hafta";
 
-  let dateText = "Tarih aralığı henüz seçilmedi.";
-
-  if (start && end) {
-    const formatDate = value => {
-      const parts = value.split("-");
-      return parts[2] + "." + parts[1] + "." + parts[0];
-    };
-
-    dateText = formatDate(start) + " – " + formatDate(end);
-  }
-
-  document.getElementById("weekDetails").textContent = dateText;
+  document.getElementById("weekDetails").textContent = date;
 
   const content = document.getElementById("weekContent");
   content.classList.remove("hidden");
