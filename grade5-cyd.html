@@ -7,51 +7,55 @@
 <title>5. Sınıf ÇYD | ELT Library</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f3f7fc;color:#17365d}
+body{font-family:Arial,Helvetica,sans-serif;background:#f4f8ff;color:#142d4e}
 .layout{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#102d50;color:white;padding:28px 18px;position:fixed;inset:0 auto 0 0;overflow-y:auto}
-.brand{display:block;text-decoration:none;color:#fff;font-size:25px;font-weight:bold;margin:5px 10px 35px}
-.brand span{color:#65a9ed}
-.side-label{font-size:11px;color:#91aac5;letter-spacing:1.5px;margin:24px 10px 10px}
-.sidebar a.menu{display:block;text-decoration:none;color:#e5eef8;padding:12px 13px;border-radius:9px;margin:5px 0;font-size:14px}
-.sidebar a.menu:hover,.sidebar a.active{background:#244d78;color:white}
-.main{margin-left:245px;width:calc(100% - 245px);padding:35px 4% 55px}
-.topline{color:#64809d;font-size:13px;margin-bottom:22px}
-h1{font-size:32px;margin-bottom:9px}
-.subtitle{color:#71839a;margin-bottom:30px}
-.section-title{font-size:21px;margin:28px 0 16px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-.card{background:white;border:1px solid #e0e9f3;border-radius:15px;overflow:hidden;text-decoration:none;color:#17365d;transition:.2s;box-shadow:0 4px 14px #17365d0a}
-.card:hover{transform:translateY(-4px);box-shadow:0 9px 22px #17365d18;border-color:#8ab7e7}
-.art{height:125px;display:flex;align-items:center;justify-content:center;font-size:58px;background:linear-gradient(135deg,#dcecff,#b8d8f7)}
-.card:nth-child(3n+2) .art{background:linear-gradient(135deg,#e5efff,#c8dcf5)}
-.card:nth-child(3n) .art{background:linear-gradient(135deg,#e4f2fa,#c5e3ef)}
-.card-content{padding:17px}
-.number{font-size:11px;font-weight:bold;color:#5486b8;letter-spacing:1.2px;margin-bottom:7px}
+.sidebar{width:245px;background:#101f3d;color:white;padding:27px 17px;position:fixed;inset:0 auto 0 0;overflow-y:auto}
+.brand{display:block;text-decoration:none;color:white;font-size:25px;font-weight:bold;margin:5px 10px 35px}
+.brand span{color:#4b91ff}
+.side-label{font-size:11px;color:#a9bfdc;letter-spacing:1.5px;margin:23px 10px 10px}
+.side-links{display:flex;flex-direction:column;gap:5px}
+.sidebar a.menu{display:block;text-decoration:none;color:#e6efff;padding:11px 12px;border-radius:9px;font-size:13px;transition:.2s}
+.sidebar a.menu:hover,.sidebar a.active{background:#315fba;color:white}
+.main{margin-left:245px;width:calc(100% - 245px);padding:34px 4% 50px}
+.topline{color:#6e819b;font-size:13px;margin-bottom:17px}
+.hero{background:#fff;border:1px solid #e1eafa;border-radius:16px;padding:28px 30px;margin-bottom:30px;box-shadow:0 4px 15px #18365d08}
+.hero-label{font-size:11px;font-weight:bold;letter-spacing:1.5px;color:#397be0;margin-bottom:9px}
+h1{font-size:31px;color:#142d4e;margin-bottom:9px}
+.subtitle{color:#71829a;line-height:1.6}
+.section-title{font-size:21px;margin:28px 0 16px;color:#142d4e}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:white;border:1px solid #e0e9f5;border-radius:14px;overflow:hidden;text-decoration:none;color:#142d4e;transition:transform .2s,box-shadow .2s,border-color .2s;box-shadow:0 4px 14px #17365d0a}
+.card:hover{transform:translateY(-4px);box-shadow:0 9px 22px #17365d18;border-color:#4b91ff}
+.card img{display:block;width:100%;height:155px;object-fit:cover;background:#e7f0ff}
+.card-content{padding:16px 17px 18px}
+.number{font-size:11px;font-weight:bold;color:#397be0;letter-spacing:1.2px;margin-bottom:7px}
 .card h3{font-size:16px;line-height:1.4}
-.open{display:block;color:#397bb8;font-size:12px;font-weight:bold;margin-top:13px}
-.revision .art{background:linear-gradient(135deg,#d5e9ff,#8ebce9)}
-footer{text-align:center;color:#8192a6;font-size:12px;padding:35px 0 5px}
-@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.open{display:block;color:#397be0;font-size:12px;font-weight:bold;margin-top:13px}
+.revision{border:2px solid #397be0}
+.revision .number{color:#245bb5}
+footer{text-align:center;color:#8292a8;font-size:12px;padding:35px 0 5px}
+@media(max-width:950px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){
 .layout{display:block}
 .sidebar{position:relative;width:100%;padding:17px;overflow:visible}
-.brand{margin:3px 8px 14px}
-.side-label{margin-top:14px}
-.side-links{display:flex;flex-wrap:wrap;gap:5px}
-.sidebar a.menu{padding:9px 10px;margin:0;font-size:12px}
-.main{margin:0;width:100%;padding:27px 5% 40px}
+.brand{margin:3px 8px 15px}
+.side-label{margin-top:15px}
+.side-links{display:flex;flex-direction:row;flex-wrap:wrap}
+.sidebar a.menu{padding:9px 10px;font-size:12px}
+.main{margin:0;width:100%;padding:23px 5% 35px}
+.hero{padding:22px}
 h1{font-size:26px}
 .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.art{height:100px;font-size:43px}
+.card img{height:115px}
 .card-content{padding:12px}
 .card h3{font-size:14px}
 }
-@media(max-width:390px){.cards{grid-template-columns:1fr}}
+@media(max-width:390px){.cards{grid-template-columns:1fr}.card img{height:160px}}
 </style>
 </head>
 <body>
 <div class="layout">
+
 <aside class="sidebar">
 <a class="brand" href="index.html">ELT <span>Library</span></a>
 <div class="side-label">PLATFORM</div>
@@ -75,61 +79,102 @@ h1{font-size:26px}
 
 <main class="main">
 <div class="topline">ELT Library / 5. Sınıf / Çoklu Yabancı Dil</div>
+
+<section class="hero">
+<div class="hero-label">ENGLISH LEARNING MATERIALS</div>
 <h1>5. Sınıf ÇYD</h1>
 <p class="subtitle">Temaları keşfet, kaynaklara kolayca ulaş ve İngilizceni geliştir.</p>
+</section>
 
 <h2 class="section-title">📘 Üniteler ve Temalar</h2>
+
 <div class="cards">
+
 <a class="card revision" href="resources.html?grade=5&amp;program=cyd&amp;section=revision-week">
-<div class="art">📚</div><div class="card-content"><div class="number">REVISION</div><h3>Revision Week</h3><span class="open">Kaynakları Gör →</span></div></a>
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071841_191webp.webp" alt="Revision">
+<div class="card-content"><div class="number">REVISION</div><h3>Revision Week</h3><span class="open">Kaynakları Gör →</span></div>
+</a>
 
 <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-1">
-<div class="art">🏫</div><div class="card-content"><div class="number">THEME 01</div><h3>School Life</h3><span class="open">Kaynakları Gör →</span></div></a>
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071747_181webp.webp" alt="School Life">
+<div class="card-content"><div class="number">THEME 01</div><h3>School Life</h3><span class="open">Kaynakları Gör →</span></div>
+</a>
 
 <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-2">
-<div class="art">✏️</div><div class="card-content"><div class="number">THEME 02</div><h3>Classroom Life</h3><span class="open">Kaynakları Gör →</span></div></a>
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071743_180webp.webp" alt="Classroom Life">
+<div class="card-content"><div class="number">THEME 02</div><h3>Classroom Life</h3><span class="open">Kaynakları Gör →</span></div>
+</a>
 
 <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-3">
-<div class="art">🙋</div><div class="card-content"><div class="number">THEME 03</div><h3>Personal Life</h3><span class="open">Kaynakları Gör →</span></div></a>
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071739_179webp.webp" alt="Personal Life">
+<div class="card-content"><div class="number">THEME 03</div><h3>Personal Life</h3><span class="open">Kaynakları Gör →</span></div>
+</a>
 
 <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-4">
-<div class="art">👨‍👩‍👧</div><div class="card-content"><div class="number">THEME 04</div><h3>Family Life</h3><span class="open">Kaynakları Gör →</span></div></a>
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071735_178webp.webp" alt="Family Life">
+<div class="card-content"><div class="number">THEME 04</div><h3>Family Life</h3><span class="open">Kaynakları Gör →</span></div>
+</a>
 
 <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-5">
-<div class="art">🏙️</div><div class="card-content"><div class="number">THEME 05</div><h3>Life in the Neighbourhood &amp; City</h3><span class="open">Kaynakları Gör →</span></div></a>
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071731_177webp.webp" alt="Life in the Neighbourhood and City">
+<div class="card-content"><div class="number">THEME 05</div><h3>Life in the Neighbourhood &amp; City</h3><span class="open">Kaynakları Gör →</span></div>
+</a>
 
 <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-6">
-<div class="art">🌍</div><div class="card-content"><div class="number">THEME 06</div><h3>Life in the World</h3><span class="open">Kaynakları Gör →</span></div></a>
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071700_176webp.webp" alt="Life in the World">
+<div class="card-content"><div class="number">THEME 06</div><h3>Life in the World</h3><span class="open">Kaynakları Gör →</span></div>
+</a>
 
 <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-7">
-<div class="art">🌳</div><div class="card-content"><div class="number">THEME 07</div><h3>Life in Nature</h3><span class="open">Kaynakları Gör →</span></div></a>
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071696_175webp.webp" alt="Life in Nature">
+<div class="card-content"><div class="number">THEME 07</div><h3>Life in Nature</h3><span class="open">Kaynakları Gör →</span></div>
+</a>
 
 <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-8">
-<div class="art">🚀</div><div class="card-content"><div class="number">THEME 08</div><h3>Life in the Universe</h3><span class="open">Kaynakları Gör →</span></div></a>
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071692_174webp.webp" alt="Life in the Universe">
+<div class="card-content"><div class="number">THEME 08</div><h3>Life in the Universe</h3><span class="open">Kaynakları Gör →</span></div>
+</a>
 
 <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-9">
-<div class="art">📖</div><div class="card-content"><div class="number">THEME 09</div><h3>School Life &amp; Education</h3><span class="open">Kaynakları Gör →</span></div></a>
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071688_173webp.webp" alt="School Life and Education">
+<div class="card-content"><div class="number">THEME 09</div><h3>School Life &amp; Education</h3><span class="open">Kaynakları Gör →</span></div>
+</a>
 
 <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-10">
-<div class="art">📝</div><div class="card-content"><div class="number">THEME 10</div><h3>Classroom Life &amp; Learning</h3><span class="open">Kaynakları Gör →</span></div></a>
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071685_172webp.webp" alt="Classroom Life and Learning">
+<div class="card-content"><div class="number">THEME 10</div><h3>Classroom Life &amp; Learning</h3><span class="open">Kaynakları Gör →</span></div>
+</a>
 
 <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-11">
-<div class="art">💚</div><div class="card-content"><div class="number">THEME 11</div><h3>Personal Life &amp; Well-being</h3><span class="open">Kaynakları Gör →</span></div></a>
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071681_171webp.webp" alt="Personal Life and Well-being">
+<div class="card-content"><div class="number">THEME 11</div><h3>Personal Life &amp; Well-being</h3><span class="open">Kaynakları Gör →</span></div>
+</a>
 
 <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-12">
-<div class="art">🏠</div><div class="card-content"><div class="number">THEME 12</div><h3>Family Life &amp; Home</h3><span class="open">Kaynakları Gör →</span></div></a>
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071650_170webp.webp" alt="Family Life and Home">
+<div class="card-content"><div class="number">THEME 12</div><h3>Family Life &amp; Home</h3><span class="open">Kaynakları Gör →</span></div>
+</a>
 
 <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-13">
-<div class="art">🚦</div><div class="card-content"><div class="number">THEME 13</div><h3>Life in the Neighbourhood, City &amp; Social Life</h3><span class="open">Kaynakları Gör →</span></div></a>
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071646_169webp.webp" alt="Neighbourhood, City and Social Life">
+<div class="card-content"><div class="number">THEME 13</div><h3>Life in the Neighbourhood, City &amp; Social Life</h3><span class="open">Kaynakları Gör →</span></div>
+</a>
 
 <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-14">
-<div class="art">🎭</div><div class="card-content"><div class="number">THEME 14</div><h3>Life in the World &amp; Culture</h3><span class="open">Kaynakları Gör →</span></div></a>
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071642_168webp.webp" alt="Life in the World and Culture">
+<div class="card-content"><div class="number">THEME 14</div><h3>Life in the World &amp; Culture</h3><span class="open">Kaynakları Gör →</span></div>
+</a>
 
 <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-15">
-<div class="art">🌿</div><div class="card-content"><div class="number">THEME 15</div><h3>Life in Nature</h3><span class="open">Kaynakları Gör →</span></div></a>
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071637_167webp.webp" alt="Life in Nature">
+<div class="card-content"><div class="number">THEME 15</div><h3>Life in Nature</h3><span class="open">Kaynakları Gör →</span></div>
+</a>
 
 <a class="card" href="resources.html?grade=5&amp;program=cyd&amp;section=theme-16">
-<div class="art">🌌</div><div class="card-content"><div class="number">THEME 16</div><h3>Life in the Universe &amp; Future</h3><span class="open">Kaynakları Gör →</span></div></a>
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071634_166webp.webp" alt="Life in the Universe and Future">
+<div class="card-content"><div class="number">THEME 16</div><h3>Life in the Universe &amp; Future</h3><span class="open">Kaynakları Gör →</span></div>
+</a>
+
 </div>
 <footer>ELT Library © 2026 · English Learning Resources</footer>
 </main>
