@@ -8,7 +8,6 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
 :root{
   --navy:#172f50;
   --blue:#294f78;
@@ -19,18 +18,15 @@
   --muted:#8793a2;
   --line:#e7ebf0;
 }
-
 body{
   font-family:"Segoe UI",Arial,sans-serif;
   background:var(--bg);
   color:var(--text);
   min-height:100vh;
 }
-
 a{text-decoration:none;color:inherit}
-
 .topbar{
-  height:70px;
+  min-height:70px;
   background:#fff;
   border-bottom:1px solid var(--line);
   display:flex;
@@ -38,38 +34,27 @@ a{text-decoration:none;color:inherit}
   justify-content:space-between;
   padding:0 6%;
 }
-
 .brand{
   color:var(--navy);
   font-size:23px;
   font-weight:800;
   letter-spacing:-.7px;
 }
-
 .brand span{color:var(--gold)}
-
 .home-link{
   color:#647184;
   font-size:12px;
   font-weight:700;
   padding:10px 15px;
   border-radius:8px;
-  transition:.2s;
 }
-
-.home-link:hover{
-  background:#f3f5f8;
-  color:var(--navy);
-}
-
+.home-link:hover{background:#f3f5f8;color:var(--navy)}
 main{
   max-width:1120px;
   margin:0 auto;
   padding:45px 25px 65px;
 }
-
 .intro{margin-bottom:28px}
-
 .intro-label{
   color:var(--gold);
   font-size:10px;
@@ -77,20 +62,17 @@ main{
   letter-spacing:2px;
   margin-bottom:10px;
 }
-
 h1{
   color:var(--navy);
   font-size:30px;
   font-weight:800;
   margin-bottom:9px;
 }
-
 .intro p{
   color:var(--muted);
   font-size:13px;
   line-height:1.7;
 }
-
 .search-panel{
   background:#fff;
   border:1px solid var(--line);
@@ -99,12 +81,7 @@ h1{
   margin-bottom:24px;
   box-shadow:0 5px 20px #172f5007;
 }
-
-.search-box{
-  position:relative;
-  margin-bottom:17px;
-}
-
+.search-box{position:relative;margin-bottom:17px}
 .search-box input{
   width:100%;
   height:53px;
@@ -113,16 +90,13 @@ h1{
   padding:0 17px 0 48px;
   outline:none;
   color:var(--navy);
-  font-size:13px;
+  font-size:14px;
   font-family:inherit;
-  transition:.2s;
 }
-
 .search-box input:focus{
   border-color:var(--gold);
   box-shadow:0 0 0 3px #c99b5218;
 }
-
 .search-icon{
   position:absolute;
   left:17px;
@@ -130,13 +104,11 @@ h1{
   font-size:21px;
   color:var(--gold);
 }
-
 .filters{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:13px;
 }
-
 .filter-group label{
   display:block;
   color:#7d8998;
@@ -145,24 +117,19 @@ h1{
   margin-bottom:7px;
   letter-spacing:.5px;
 }
-
 .filter-group select{
   width:100%;
-  height:43px;
+  min-height:45px;
   border:1px solid #e1e6ed;
   border-radius:8px;
   background:#fff;
   color:#42536a;
   padding:0 12px;
   font-family:inherit;
-  font-size:12px;
+  font-size:13px;
   outline:none;
 }
-
-.filter-group select:focus{
-  border-color:var(--gold);
-}
-
+.filter-group select:focus{border-color:var(--gold)}
 .results-top{
   display:flex;
   align-items:center;
@@ -170,24 +137,13 @@ h1{
   gap:12px;
   margin:28px 0 14px;
 }
-
 .results-top h2{
   color:var(--navy);
   font-size:17px;
   font-weight:800;
 }
-
-.result-count{
-  color:var(--muted);
-  font-size:11px;
-}
-
-.results{
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-
+.result-count{color:var(--muted);font-size:11px}
+.results{display:flex;flex-direction:column;gap:10px}
 .file-card{
   background:#fff;
   border:1px solid var(--line);
@@ -198,13 +154,11 @@ h1{
   gap:14px;
   transition:.2s;
 }
-
 .file-card:hover{
   border-color:#d8bd91;
   transform:translateY(-2px);
   box-shadow:0 6px 18px #172f500b;
 }
-
 .file-icon{
   width:43px;
   height:43px;
@@ -216,12 +170,7 @@ h1{
   font-size:19px;
   flex-shrink:0;
 }
-
-.file-info{
-  flex:1;
-  min-width:0;
-}
-
+.file-info{flex:1;min-width:0}
 .file-info h3{
   color:var(--navy);
   font-size:13px;
@@ -230,14 +179,7 @@ h1{
   margin-bottom:6px;
   overflow-wrap:anywhere;
 }
-
-.file-meta{
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:7px;
-}
-
+.file-meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
 .tag{
   background:#edf2f7;
   color:#53667e;
@@ -246,12 +188,7 @@ h1{
   font-size:9px;
   font-weight:700;
 }
-
-.tag.category{
-  background:#f8f1e5;
-  color:#98713a;
-}
-
+.tag.category{background:#f8f1e5;color:#98713a}
 .open-link{
   color:var(--blue);
   font-size:11px;
@@ -260,15 +197,12 @@ h1{
   padding:9px 12px;
   border:1px solid #e2e8ef;
   border-radius:7px;
-  transition:.2s;
 }
-
 .open-link:hover{
   background:var(--navy);
   color:#fff;
   border-color:var(--navy);
 }
-
 .empty{
   background:#fff;
   border:1px dashed #d8dee7;
@@ -277,25 +211,9 @@ h1{
   text-align:center;
   display:none;
 }
-
-.empty-icon{
-  font-size:27px;
-  color:var(--gold);
-  margin-bottom:10px;
-}
-
-.empty h3{
-  color:var(--navy);
-  font-size:15px;
-  margin-bottom:7px;
-}
-
-.empty p{
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.7;
-}
-
+.empty-icon{font-size:27px;color:var(--gold);margin-bottom:10px}
+.empty h3{color:var(--navy);font-size:15px;margin-bottom:7px}
+.empty p{color:var(--muted);font-size:12px;line-height:1.7}
 .footer{
   background:var(--navy);
   color:#dce5ef;
@@ -303,9 +221,8 @@ h1{
   padding:19px;
   font-size:10px;
 }
-
 @media(max-width:600px){
-  .topbar{height:62px;padding:0 17px}
+  .topbar{min-height:62px;padding:0 17px}
   .brand{font-size:20px}
   .home-link{font-size:11px;padding:9px}
   main{padding:30px 14px 45px}
@@ -313,9 +230,9 @@ h1{
   .intro p{font-size:12px}
   .search-panel{padding:15px}
   .filters{grid-template-columns:1fr;gap:12px}
-  .file-card{padding:13px 11px;gap:10px}
+  .file-card{padding:14px 11px;gap:10px}
   .file-icon{width:37px;height:37px;font-size:17px}
-  .file-info h3{font-size:11px}
+  .file-info h3{font-size:12px}
   .open-link{font-size:10px;padding:8px}
   .results-top h2{font-size:15px}
 }
@@ -330,7 +247,6 @@ h1{
 </header>
 
 <main>
-
   <section class="intro">
     <div class="intro-label">ELT LIBRARY SEARCH</div>
     <h1>Dosya, İçerik ve Oyun Ara</h1>
@@ -338,7 +254,6 @@ h1{
   </section>
 
   <section class="search-panel">
-
     <div class="search-box">
       <span class="search-icon">⌕</span>
       <input
@@ -350,12 +265,18 @@ h1{
     </div>
 
     <div class="filters">
-
       <div class="filter-group">
         <label for="classFilter">SINIF / PROGRAM</label>
         <select id="classFilter">
-          <option value="all">Tüm sınıflar</option>
+          <option value="all">Tüm sınıflar ve programlar</option>
+          <option value="5-maarif">5. Sınıf Maarif Model</option>
+          <option value="6-maarif">6. Sınıf Maarif Model</option>
+          <option value="7-english">7. Sınıf İngilizce</option>
+          <option value="8-english">8. Sınıf İngilizce</option>
+          <option value="5-cyd">5. Sınıf Çoklu Yabancı Dil</option>
           <option value="6-cyd">6. Sınıf Çoklu Yabancı Dil</option>
+          <option value="7-cyd">7. Sınıf Çoklu Yabancı Dil</option>
+          <option value="8-cyd">8. Sınıf Çoklu Yabancı Dil</option>
         </select>
       </div>
 
@@ -370,7 +291,6 @@ h1{
           <option value="Vocabulary">Vocabulary</option>
         </select>
       </div>
-
     </div>
   </section>
 
@@ -383,10 +303,9 @@ h1{
 
   <section class="empty" id="empty">
     <div class="empty-icon">⌕</div>
-    <h3>Aradığın içerik bulunamadı.</h3>
-    <p>Farklı bir kelime deneyebilir veya içerik türü filtresini değiştirebilirsin.</p>
+    <h3 id="emptyTitle">Aradığın içerik bulunamadı.</h3>
+    <p id="emptyMessage">Farklı bir kelime deneyebilir veya filtreleri değiştirebilirsin.</p>
   </section>
-
 </main>
 
 <footer class="footer">
@@ -398,149 +317,128 @@ const files = [
   {
     title:"ELT Library Grade 6 Theme 1 Assessment Test",
     file:"ELT Library Grade 6 Theme 1 Assessment Test.pdf",
-    category:"Test & Quiz",
-    theme:"Theme 1"
+    category:"Test & Quiz",theme:"Theme 1",classId:"6-cyd"
   },
   {
     title:"ELT Library Grade 6 Theme 1 Bits of Grammar Worksheets",
     file:"ELT Library Grade 6 Theme 1 Bits of Grammar Worksheets.pdf",
-    category:"Konu Anlatımı",
-    theme:"Theme 1"
+    category:"Konu Anlatımı",theme:"Theme 1",classId:"6-cyd"
   },
   {
     title:"ELT Library Grade 6 Theme 1 Grammar Practice Worksheet",
     file:"ELT Library Grade 6 Theme 1 Grammar Practice Worksheet.pdf",
-    category:"Çalışma Kağıdı",
-    theme:"Theme 1"
+    category:"Çalışma Kağıdı",theme:"Theme 1",classId:"6-cyd"
   },
   {
     title:"ELT Library Grade 6 Theme 1 Grammar Summary",
     file:"ELT Library Grade 6 Theme 1 Grammar Summary.pdf",
-    category:"Konu Anlatımı",
-    theme:"Theme 1"
+    category:"Konu Anlatımı",theme:"Theme 1",classId:"6-cyd"
   },
   {
     title:"ELT Library Grade 6 Theme 1 Reading Comprehension",
     file:"ELT Library Grade 6 Theme 1 Reading Comprehension.pdf",
-    category:"Oyun & Etkinlik",
-    theme:"Theme 1"
+    category:"Oyun & Etkinlik",theme:"Theme 1",classId:"6-cyd"
   },
   {
-    title:"ELT Library Grade 6 Theme 1 School Life Konu Anlatimi",
+    title:"ELT Library Grade 6 Theme 1 School Life Konu Anlatımı",
     file:"ELT Library Grade 6 Theme 1 School Life Konu Anlatimi.pdf",
-    category:"Konu Anlatımı",
-    theme:"Theme 1"
+    category:"Konu Anlatımı",theme:"Theme 1",classId:"6-cyd"
   },
   {
-    title:"ELT Library Grade 6 Theme 1 School Life and Education El Yazmasi Hap Notlar",
+    title:"ELT Library Grade 6 Theme 1 School Life and Education El Yazması Hap Notlar",
     file:"ELT Library Grade 6 Theme 1 School Life and Education El Yazmasi Hap Notlar.pdf",
-    category:"Konu Anlatımı",
-    theme:"Theme 1"
+    category:"Konu Anlatımı",theme:"Theme 1",classId:"6-cyd"
   },
   {
     title:"ELT Library Grade 6 Theme 1 School Life and Education Grammar Worksheet",
     file:"ELT Library Grade 6 Theme 1 School Life and Education Grammar Worksheet.pdf",
-    category:"Çalışma Kağıdı",
-    theme:"Theme 1"
+    category:"Çalışma Kağıdı",theme:"Theme 1",classId:"6-cyd"
   },
   {
     title:"ELT Library Grade 6 Theme 1 Vocabulary Liste",
     file:"ELT Library Grade 6 Theme 1 Vocabulary Liste.pdf",
-    category:"Vocabulary",
-    theme:"Theme 1"
+    category:"Vocabulary",theme:"Theme 1",classId:"6-cyd"
   },
   {
     title:"ELT Library Grade 6 Theme 1 Vocabulary with Answer Key",
     file:"ELT Library Grade 6 Theme 1 Vocabulary with Answer Key.pdf",
-    category:"Vocabulary",
-    theme:"Theme 1"
+    category:"Vocabulary",theme:"Theme 1",classId:"6-cyd"
   },
   {
     title:"ELT Library Grade 6 Theme 1 Word Quiz",
     file:"ELT Library Grade 6 Theme 1 Word Quiz.pdf",
-    category:"Test & Quiz",
-    theme:"Theme 1"
+    category:"Test & Quiz",theme:"Theme 1",classId:"6-cyd"
   },
   {
     title:"ELT Library Grade 6 Theme 1 Worksheet with Answer Key",
     file:"ELT Library Grade 6 Theme 1 Worksheet with Answer Key.pdf",
-    category:"Çalışma Kağıdı",
-    theme:"Theme 1"
+    category:"Çalışma Kağıdı",theme:"Theme 1",classId:"6-cyd"
   },
   {
     title:"ELT Library Grade 6 Theme 1-2 Word Quiz",
     file:"ELT Library Grade 6 Theme 1-2 Word Quiz.pdf",
-    category:"Test & Quiz",
-    theme:"Theme 1–2"
+    category:"Test & Quiz",theme:"Theme 1–2",classId:"6-cyd"
   },
   {
     title:"ELT Library Grade 6 Theme 2 Bits of Grammar Worksheets",
     file:"ELT Library Grade 6 Theme 2 Bits of Grammar Worksheets.pdf",
-    category:"Konu Anlatımı",
-    theme:"Theme 2"
+    category:"Konu Anlatımı",theme:"Theme 2",classId:"6-cyd"
   },
   {
     title:"ELT Library Grade 6 Theme 2 Classroom Life Konu Anlatımı",
     file:"ELT Library Grade 6 Theme 2 Classroom Life Konu Anlatımı.pdf",
-    category:"Konu Anlatımı",
-    theme:"Theme 2"
+    category:"Konu Anlatımı",theme:"Theme 2",classId:"6-cyd"
   },
   {
     title:"ELT Library Grade 6 Theme 2 Classroom Life and Learning Kelime Listesi",
     file:"ELT Library Grade 6 Theme 2 Classroom Life and Learning Kelime Listesi.pdf",
-    category:"Vocabulary",
-    theme:"Theme 2"
+    category:"Vocabulary",theme:"Theme 2",classId:"6-cyd"
   },
   {
     title:"ELT Library Grade 6 Theme 2 Classroom Life and Learning Quiz",
     file:"ELT Library Grade 6 Theme 2 Classroom Life and Learning Quiz.pdf",
-    category:"Test & Quiz",
-    theme:"Theme 2"
+    category:"Test & Quiz",theme:"Theme 2",classId:"6-cyd"
   },
   {
     title:"ELT Library Grade 6 Theme 2 El Yazması Hap Notlar",
     file:"ELT Library Grade 6 Theme 2 El Yazması Hap Notlar.pdf",
-    category:"Konu Anlatımı",
-    theme:"Theme 2"
+    category:"Konu Anlatımı",theme:"Theme 2",classId:"6-cyd"
   },
   {
     title:"ELT Library Grade 6 Theme 2 Grammar Selection and Use",
     file:"ELT Library Grade 6 Theme 2 Grammar Selection and Use.pdf",
-    category:"Konu Anlatımı",
-    theme:"Theme 2"
+    category:"Konu Anlatımı",theme:"Theme 2",classId:"6-cyd"
   },
   {
-    title:"ELT Library Grade 6 Theme 2 Kazanim Degerlendirme Testi",
+    title:"ELT Library Grade 6 Theme 2 Kazanım Değerlendirme Testi",
     file:"ELT Library Grade 6 Theme 2 Kazanim Degerlendirme Testi.pdf",
-    category:"Test & Quiz",
-    theme:"Theme 2"
+    category:"Test & Quiz",theme:"Theme 2",classId:"6-cyd"
   },
   {
-    title:"6. sınıf ÇYD İngilizce Theme 2 – Classroom Life & Learning-Revision Worksheet",
+    title:"6. Sınıf ÇYD İngilizce Theme 2 – Classroom Life & Learning Revision Worksheet",
     file:"6. sınıf ÇYD İngilizce Theme 2 – Classroom Life & Learning-Revision Worksheet.pdf",
-    category:"Çalışma Kağıdı",
-    theme:"Theme 2"
+    category:"Çalışma Kağıdı",theme:"Theme 2",classId:"6-cyd"
   },
   {
     title:"6th Grade Unit 2 — Classroom Life & Learning",
     file:"6th Grade Unit 2 — Classroom Life & Learning.pdf",
-    category:"Çalışma Kağıdı",
-    theme:"Theme 2"
+    category:"Çalışma Kağıdı",theme:"Theme 2",classId:"6-cyd"
   },
   {
     title:"ELT Library Grade 6 Theme 2 WordFlix Test",
     file:"ELT Library Grade 6 Theme 2 WordFlix Test.pdf",
-    category:"Test & Quiz",
-    theme:"Theme 2"
+    category:"Test & Quiz",theme:"Theme 2",classId:"6-cyd"
   }
 ];
 
-const searchInput = document.getElementById("searchInput");
-const categoryFilter = document.getElementById("categoryFilter");
-const classFilter = document.getElementById("classFilter");
-const results = document.getElementById("results");
-const resultCount = document.getElementById("resultCount");
-const empty = document.getElementById("empty");
+const searchInput=document.getElementById("searchInput");
+const categoryFilter=document.getElementById("categoryFilter");
+const classFilter=document.getElementById("classFilter");
+const results=document.getElementById("results");
+const resultCount=document.getElementById("resultCount");
+const empty=document.getElementById("empty");
+const emptyTitle=document.getElementById("emptyTitle");
+const emptyMessage=document.getElementById("emptyMessage");
 
 function normalize(value){
   return String(value)
@@ -555,79 +453,85 @@ function normalize(value){
 }
 
 function renderResults(){
-  const query = normalize(searchInput.value);
-  const category = categoryFilter.value;
-  const selectedClass = classFilter.value;
+  const query=normalize(searchInput.value);
+  const category=categoryFilter.value;
+  const selectedClass=classFilter.value;
 
-  const filtered = files.filter(item => {
-    const searchable = normalize(
-      item.title + " " + item.category + " " + item.theme +
-      " 6. sınıf çoklu yabancı dil
-    ");
+  const filtered=files.filter(item=>{
+    const searchable=normalize(
+      item.title+" "+item.category+" "+item.theme+
+      " 6. sinif coklu yabanci dil"
+    );
 
-    const words = query.split(" ").filter(Boolean);
-    const matchesSearch = words.every(word => searchable.includes(word));
-    const matchesCategory = category === "all" || item.category === category;
-    const matchesClass = selectedClass === "all" || selectedClass === "6-cyd";
+    const words=query.split(" ").filter(Boolean);
+    const matchesSearch=words.every(word=>searchable.includes(word));
+    const matchesCategory=category==="all"||item.category===category;
+    const matchesClass=selectedClass==="all"||item.classId===selectedClass;
 
-    return matchesSearch && matchesCategory && matchesClass;
+    return matchesSearch&&matchesCategory&&matchesClass;
   });
 
-  results.innerHTML = "";
+  results.innerHTML="";
 
-  filtered.forEach(item => {
-    const card = document.createElement("article");
-    card.className = "file-card";
+  filtered.forEach(item=>{
+    const card=document.createElement("article");
+    card.className="file-card";
 
-    const icon = document.createElement("div");
-    icon.className = "file-icon";
-    icon.textContent = "▤";
+    const icon=document.createElement("div");
+    icon.className="file-icon";
+    icon.textContent="▤";
 
-    const info = document.createElement("div");
-    info.className = "file-info";
+    const info=document.createElement("div");
+    info.className="file-info";
 
-    const title = document.createElement("h3");
-    title.textContent = item.title.replace(/^ELT Library /,"");
+    const title=document.createElement("h3");
+    title.textContent=item.title.replace(/^ELT Library /,"");
 
-    const meta = document.createElement("div");
-    meta.className = "file-meta";
+    const meta=document.createElement("div");
+    meta.className="file-meta";
 
-    const themeTag = document.createElement("span");
-    themeTag.className = "tag";
-    themeTag.textContent = item.theme;
+    const themeTag=document.createElement("span");
+    themeTag.className="tag";
+    themeTag.textContent=item.theme;
 
-    const categoryTag = document.createElement("span");
-    categoryTag.className = "tag category";
-    categoryTag.textContent = item.category;
+    const categoryTag=document.createElement("span");
+    categoryTag.className="tag category";
+    categoryTag.textContent=item.category;
 
     meta.append(themeTag,categoryTag);
     info.append(title,meta);
 
-    const link = document.createElement("a");
-    link.className = "open-link";
-    link.textContent = "PDF'yi Aç ↗";
-    link.href = "pdfs/grade-6-cyd/" + encodeURIComponent(item.file);
-    link.target = "_blank";
-    link.rel = "noopener";
+    const link=document.createElement("a");
+    link.className="open-link";
+    link.textContent="PDF'yi Aç ↗";
+    link.href="pdfs/grade-6-cyd/"+encodeURIComponent(item.file);
+    link.target="_blank";
+    link.rel="noopener";
 
     card.append(icon,info,link);
     results.appendChild(card);
   });
 
-  resultCount.textContent = filtered.length + " içerik";
+  resultCount.textContent=filtered.length+" içerik";
+  results.style.display=filtered.length?"flex":"none";
+  empty.style.display=filtered.length?"none":"block";
 
-  empty.style.display = filtered.length ? "none" : "block";
-  results.style.display = filtered.length ? "flex" : "none";
+  if(!filtered.length&&selectedClass!=="all"&&selectedClass!=="6-cyd"){
+    emptyTitle.textContent="Bu program için henüz içerik eklenmedi.";
+    emptyMessage.textContent="Bu sınıfa ait dosyalar ELT Library'ye eklendiğinde burada görünecek.";
+  }else{
+    emptyTitle.textContent="Aradığın içerik bulunamadı.";
+    emptyMessage.textContent="Farklı bir kelime deneyebilir veya içerik türü filtresini değiştirebilirsin.";
+  }
 }
 
 searchInput.addEventListener("input",renderResults);
 categoryFilter.addEventListener("change",renderResults);
 classFilter.addEventListener("change",renderResults);
 
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent=new Date().getFullYear();
 
 renderResults();
 </script>
-
 </body>
 </html>
