@@ -1,0 +1,866 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giriş Yap | ELT Library</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --navy:#142d4e;
+  --blue:#28558b;
+  --bright:#397fe0;
+  --bg:#f3f7fc;
+  --line:#e0e8f2;
+  --muted:#8291a5;
+}
+
+body{
+  min-height:100vh;
+  font-family:"Segoe UI",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--navy);
+}
+
+a{text-decoration:none}
+
+.navbar{
+  height:70px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+  background:white;
+  border-bottom:1px solid var(--line);
+}
+
+.logo{
+  font-size:24px;
+  font-weight:850;
+  color:var(--navy);
+  letter-spacing:-1px;
+}
+
+.logo span{color:var(--bright)}
+
+.home-link{
+  color:var(--blue);
+  font-size:13px;
+  font-weight:700;
+}
+
+.layout{
+  min-height:calc(100vh - 70px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:35px 16px;
+}
+
+.container{
+  width:100%;
+  max-width:490px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:34px;
+  box-shadow:0 12px 40px #142d4e0b;
+}
+
+.brand-small{
+  text-align:center;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  color:var(--bright);
+  margin-bottom:12px;
+}
+
+h1{
+  text-align:center;
+  font-size:27px;
+  margin-bottom:9px;
+}
+
+.subtitle{
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin-bottom:25px;
+}
+
+.tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:#f0f4fa;
+  padding:5px;
+  border-radius:10px;
+  margin-bottom:24px;
+}
+
+.tab{
+  border:0;
+  padding:11px;
+  background:transparent;
+  color:#718198;
+  font-weight:700;
+  font-size:13px;
+  border-radius:7px;
+  cursor:pointer;
+}
+
+.tab.active{
+  background:white;
+  color:var(--navy);
+  box-shadow:0 2px 7px #142d4e12;
+}
+
+.field{margin-bottom:15px}
+
+label{
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:7px;
+  color:#405570;
+}
+
+input,select,textarea{
+  width:100%;
+  border:1px solid #dce5f0;
+  border-radius:9px;
+  padding:13px 14px;
+  font-size:14px;
+  font-family:inherit;
+  background:white;
+  outline:none;
+  color:var(--navy);
+}
+
+input:focus,select:focus,textarea:focus{
+  border-color:var(--bright);
+  box-shadow:0 0 0 3px #397fe018;
+}
+
+textarea{
+  min-height:85px;
+  resize:vertical;
+}
+
+.primary{
+  width:100%;
+  border:0;
+  border-radius:9px;
+  padding:14px;
+  background:var(--navy);
+  color:white;
+  font-weight:750;
+  font-size:14px;
+  cursor:pointer;
+  transition:.2s;
+  margin-top:5px;
+}
+
+.primary:hover{background:var(--blue)}
+.primary:disabled{opacity:.55;cursor:not-allowed}
+
+.switch-text{
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:19px;
+}
+
+.switch-text button{
+  border:0;
+  background:none;
+  color:var(--bright);
+  font-weight:800;
+  cursor:pointer;
+}
+
+.message{
+  display:none;
+  padding:12px 13px;
+  border-radius:9px;
+  font-size:12px;
+  line-height:1.6;
+  margin-bottom:17px;
+  overflow-wrap:anywhere;
+}
+
+.message.show{display:block}
+.message.info{background:#edf4ff;color:#28558b}
+.message.success{background:#eaf8ef;color:#23723d}
+.message.error{background:#fff0ef;color:#a3322b}
+
+.hidden{display:none!important}
+
+.divider{
+  height:1px;
+  background:var(--line);
+  margin:23px 0;
+}
+
+.forgot{
+  display:block;
+  text-align:right;
+  margin-top:-5px;
+  margin-bottom:15px;
+  color:var(--bright);
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  background:none;
+  border:0;
+  width:100%;
+}
+
+.panel{
+  padding:18px;
+  border:1px solid var(--line);
+  background:#f8faff;
+  border-radius:12px;
+  margin-top:17px;
+}
+
+.panel h3{
+  font-size:15px;
+  margin-bottom:8px;
+}
+
+.panel p{
+  color:#718198;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.status{
+  display:inline-block;
+  margin:10px 0;
+  padding:6px 10px;
+  border-radius:20px;
+  background:#eaf1fd;
+  color:#28558b;
+  font-size:11px;
+  font-weight:800;
+}
+
+.secondary{
+  width:100%;
+  margin-top:12px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:12px;
+  background:white;
+  color:var(--navy);
+  font-weight:700;
+  cursor:pointer;
+}
+
+.footer{
+  text-align:center;
+  color:#94a1b2;
+  font-size:11px;
+  padding:0 15px 25px;
+}
+
+@media(max-width:520px){
+  .container{padding:25px 19px}
+  .navbar{padding:0 18px}
+  .logo{font-size:21px}
+  h1{font-size:24px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a class="logo" href="index.html">ELT <span>Library</span></a>
+  <a class="home-link" href="index.html">← Ana Sayfa</a>
+</header>
+
+<main class="layout">
+
+<section class="container">
+
+<div class="brand-small">ENGLISH LEARNING PLATFORM</div>
+
+<h1 id="pageTitle">Hoş Geldin!</h1>
+<p class="subtitle" id="pageSubtitle">
+ELT Library hesabına giriş yap veya ücretsiz üye ol.
+</p>
+
+<div id="message" class="message"></div>
+
+<div id="authArea">
+
+<div class="tabs">
+  <button class="tab active" id="loginTab" type="button">Giriş Yap</button>
+  <button class="tab" id="registerTab" type="button">Üye Ol</button>
+</div>
+
+<!-- GİRİŞ -->
+<form id="loginForm">
+
+<div class="field">
+<label for="loginEmail">E-posta adresi</label>
+<input id="loginEmail" type="email" required autocomplete="email" placeholder="ornek@email.com">
+</div>
+
+<div class="field">
+<label for="loginPassword">Şifre</label>
+<input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Şifren">
+</div>
+
+<button class="forgot" id="forgotButton" type="button">Şifremi unuttum</button>
+
+<button class="primary" type="submit">Giriş Yap</button>
+
+<p class="switch-text">
+Henüz hesabın yok mu?
+<button type="button" id="goRegister">Üye Ol</button>
+</p>
+
+</form>
+
+<!-- KAYIT -->
+<form id="registerForm" class="hidden">
+
+<div class="field">
+<label for="fullName">Ad ve soyad</label>
+<input id="fullName" type="text" required maxlength="100" autocomplete="name" placeholder="Adın ve soyadın">
+</div>
+
+<div class="field">
+<label for="registerEmail">E-posta adresi</label>
+<input id="registerEmail" type="email" required autocomplete="email" placeholder="ornek@email.com">
+</div>
+
+<div class="field">
+<label for="registerPassword">Şifre</label>
+<input id="registerPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="En az 8 karakter">
+</div>
+
+<div class="field">
+<label for="accountChoice">Hesap türü</label>
+<select id="accountChoice">
+<option value="student">Öğrenci hesabı</option>
+<option value="teacher">Öğretmen başvurusu</option>
+</select>
+</div>
+
+<p style="font-size:11px;color:#8291a5;line-height:1.6;margin-bottom:16px">
+Öğretmen başvuruları yönetici tarafından incelenir.
+Onaylanana kadar öğretmen özellikleri açılmaz.
+</p>
+
+<button class="primary" type="submit">Hesap Oluştur</button>
+
+<p class="switch-text">
+Zaten hesabın var mı?
+<button type="button" id="goLogin">Giriş Yap</button>
+</p>
+
+</form>
+</div>
+
+<!-- ŞİFRE YENİLEME -->
+<form id="recoveryForm" class="hidden">
+
+<div class="field">
+<label for="newPassword">Yeni şifren</label>
+<input id="newPassword" type="password" minlength="8" required placeholder="En az 8 karakter">
+</div>
+
+<button class="primary" type="submit">Şifremi Güncelle</button>
+</form>
+
+<!-- OTURUM AÇILDIKTAN SONRA -->
+<section id="dashboard" class="hidden">
+<div class="panel" id="profilePanel"></div>
+<div id="applicationArea"></div>
+<button class="secondary" id="logoutButton" type="button">Çıkış Yap</button>
+</section>
+
+</section>
+</main>
+
+<footer class="footer">
+ELT Library © 2026 · Learn English, Explore More.
+</footer>
+
+<script>
+/* =====================================
+   ELT LIBRARY SUPABASE AYARLARI
+   ===================================== */
+
+const SUPABASE_URL = "BURAYA_PROJECT_URL";
+const SUPABASE_PUBLISHABLE_KEY = "BURAYA_PUBLISHABLE_KEY";
+
+const SITE_URL = "https://mertege123.github.io/eltlibrary/";
+
+const configured =
+  SUPABASE_URL.startsWith("https://") &&
+  SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_");
+
+let client = null;
+let currentUser = null;
+let currentProfile = null;
+
+const $ = id => document.getElementById(id);
+
+function showMessage(message,type="info"){
+  const box=$("message");
+  box.textContent=message;
+  box.className="message show "+type;
+}
+
+function clearMessage(){
+  $("message").className="message";
+  $("message").textContent="";
+}
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function setBusy(form,busy){
+  const button=form.querySelector("button[type='submit']");
+  if(!button)return;
+  button.disabled=busy;
+  button.dataset.original ??= button.textContent;
+  button.textContent=busy?"İşlem yapılıyor...":button.dataset.original;
+}
+
+function showTab(tab){
+  clearMessage();
+  const login=tab==="login";
+  $("loginForm").classList.toggle("hidden",!login);
+  $("registerForm").classList.toggle("hidden",login);
+  $("loginTab").classList.toggle("active",login);
+  $("registerTab").classList.toggle("active",!login);
+  $("pageTitle").textContent=login?"Hoş Geldin!":"ELT Library'ye Katıl";
+  $("pageSubtitle").textContent=login
+    ?"Hesabına giriş yaparak kaynaklarına ulaş."
+    :"Ücretsiz hesabını oluştur.";
+}
+
+$("loginTab").onclick=()=>showTab("login");
+$("registerTab").onclick=()=>showTab("register");
+$("goRegister").onclick=()=>showTab("register");
+$("goLogin").onclick=()=>showTab("login");
+
+/* KAYIT */
+$("registerForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  clearMessage();
+
+  if(!client)return showMessage("Supabase bağlantı bilgileri eksik.","error");
+
+  const form=event.currentTarget;
+  setBusy(form,true);
+
+  try{
+    const fullName=$("fullName").value.trim();
+    const email=$("registerEmail").value.trim();
+    const password=$("registerPassword").value;
+    const requestedRole=$("accountChoice").value;
+
+    if(fullName.length<2){
+      throw new Error("Lütfen adını ve soyadını yaz.");
+    }
+
+    if(password.length<8){
+      throw new Error("Şifre en az 8 karakter olmalı.");
+    }
+
+    const {data,error}=await client.auth.signUp({
+      email,
+      password,
+      options:{
+        data:{
+          full_name:fullName,
+          requested_role:requestedRole
+        },
+        emailRedirectTo:SITE_URL+"auth.html"
+      }
+    });
+
+    if(error)throw error;
+
+    if(data.session){
+      showMessage(
+        "Hesabın oluşturuldu. E-posta doğrulamasını tamamlayıp devam edebilirsin.",
+        "success"
+      );
+      await loadDashboard(data.user);
+    }else{
+      showMessage(
+        "Kayıt başlatıldı! E-posta adresine gelen doğrulama bağlantısına tıkla. Ardından bu sayfaya dönüp giriş yap.",
+        "success"
+      );
+      form.reset();
+      showTab("login");
+    }
+
+  }catch(error){
+    showMessage(error.message||"Kayıt sırasında bir hata oluştu.","error");
+  }finally{
+    setBusy(form,false);
+  }
+});
+
+/* GİRİŞ */
+$("loginForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  clearMessage();
+
+  if(!client)return showMessage("Supabase bağlantı bilgileri eksik.","error");
+
+  const form=event.currentTarget;
+  setBusy(form,true);
+
+  try{
+    const {data,error}=await client.auth.signInWithPassword({
+      email:$("loginEmail").value.trim(),
+      password:$("loginPassword").value
+    });
+
+    if(error)throw error;
+
+    await loadDashboard(data.user);
+
+  }catch(error){
+    showMessage(error.message||"Giriş yapılamadı.","error");
+  }finally{
+    setBusy(form,false);
+  }
+});
+
+/* ŞİFREMİ UNUTTUM */
+$("forgotButton").onclick=async()=>{
+  clearMessage();
+
+  if(!client)return showMessage("Önce Supabase bağlantısını tamamlamalıyız.","error");
+
+  const email=$("loginEmail").value.trim();
+
+  if(!email){
+    return showMessage("Önce e-posta adresini yaz.","error");
+  }
+
+  try{
+    const {error}=await client.auth.resetPasswordForEmail(email,{
+      redirectTo:SITE_URL+"auth.html"
+    });
+
+    if(error)throw error;
+
+    showMessage("Şifre yenileme bağlantısı e-posta adresine gönderildi.","success");
+
+  }catch(error){
+    showMessage(error.message,"error");
+  }
+};
+
+/* YENİ ŞİFRE */
+$("recoveryForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const form=event.currentTarget;
+  setBusy(form,true);
+
+  try{
+    const {error}=await client.auth.updateUser({
+      password:$("newPassword").value
+    });
+
+    if(error)throw error;
+
+    form.classList.add("hidden");
+    showMessage("Şifren başarıyla güncellendi.","success");
+    await loadDashboard(currentUser);
+
+  }catch(error){
+    showMessage(error.message,"error");
+  }finally{
+    setBusy(form,false);
+  }
+});
+
+/* ÖĞRETMEN BAŞVURUSU */
+async function submitTeacherApplication(event){
+  event.preventDefault();
+
+  const form=event.currentTarget;
+  setBusy(form,true);
+
+  try{
+    const school=$("applicationSchool").value.trim();
+    const branch=$("applicationBranch").value.trim();
+    const experience=$("applicationExperience").value.trim();
+    const note=$("applicationNote").value.trim();
+
+    if(!school||!branch){
+      throw new Error("Okul ve branş bilgilerini doldur.");
+    }
+
+    const {error}=await client
+      .from("teacher_applications")
+      .insert({
+        user_id:currentUser.id,
+        school_name:school,
+        branch:branch,
+        experience:experience||null,
+        application_note:note||null
+      });
+
+    if(error)throw error;
+
+    showMessage("Öğretmen başvurun alındı! Yönetici onayı bekleniyor.","success");
+    await loadDashboard(currentUser);
+
+  }catch(error){
+    showMessage(error.message||"Başvuru gönderilemedi.","error");
+  }finally{
+    setBusy(form,false);
+  }
+}
+
+/* HESAP PANELİ */
+async function loadDashboard(user){
+  if(!user)return;
+
+  currentUser=user;
+  clearMessage();
+
+  const {data:profile,error}=await client
+    .from("profiles")
+    .select("full_name,email,account_type,teacher_status,school_name,branch")
+    .eq("id",user.id)
+    .single();
+
+  if(error){
+    showMessage(
+      "Profil bilgisi alınamadı. E-posta doğrulamasını kontrol et. Hata: "+error.message,
+      "error"
+    );
+    return;
+  }
+
+  currentProfile=profile;
+
+  $("authArea").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("recoveryForm").classList.add("hidden");
+
+  $("pageTitle").textContent="Hesabım";
+  $("pageSubtitle").textContent="ELT Library kişisel hesabın.";
+
+  const name=escapeHTML(profile.full_name);
+  const email=escapeHTML(profile.email||user.email);
+  const role=profile.account_type;
+  const status=profile.teacher_status;
+
+  let roleText="Öğrenci hesabı";
+  if(role==="teacher")roleText="Öğretmen hesabı";
+  if(role==="admin")roleText="Yönetici hesabı";
+
+  $("profilePanel").innerHTML=`
+    <h3>Merhaba, ${name}!</h3>
+    <p>${email}</p>
+    <span class="status">${roleText}</span>
+  `;
+
+  const area=$("applicationArea");
+  area.innerHTML="";
+
+  if(role==="admin"){
+    area.innerHTML=`
+      <div class="panel">
+        <h3>Yönetici hesabı</h3>
+        <p>Yönetici yetkilerin aktif. Yönetici panelini bir sonraki aşamada ekleyeceğiz.</p>
+      </div>`;
+    return;
+  }
+
+  if(role==="teacher" && status==="approved"){
+    area.innerHTML=`
+      <div class="panel">
+        <h3>Öğretmen hesabın onaylandı!</h3>
+        <p>Öğretmen özelliklerin aktif.</p>
+        <a class="primary" style="display:block;text-align:center;margin-top:15px"
+           href="defter-doldur.html">Defter Doldur'a Git →</a>
+      </div>`;
+    return;
+  }
+
+  if(status==="pending"){
+    area.innerHTML=`
+      <div class="panel">
+        <h3>Öğretmen başvurun inceleniyor</h3>
+        <span class="status">ONAY BEKLİYOR</span>
+        <p>Başvurun yönetici tarafından değerlendirilecek. Onaylanana kadar öğrenci kaynaklarını kullanabilirsin.</p>
+      </div>`;
+    return;
+  }
+
+  if(status==="rejected"){
+    area.innerHTML=`
+      <div class="panel">
+        <h3>Başvuru sonucu</h3>
+        <span class="status">BAŞVURU ONAYLANMADI</span>
+        <p>Öğretmen özelliklerin etkinleştirilmedi. Bilgilerinle ilgili sorular için ELT Library yöneticisiyle iletişime geçebilirsin.</p>
+      </div>`;
+    return;
+  }
+
+  let existing=null;
+  const {data:application,error:applicationError}=await client
+    .from("teacher_applications")
+    .select("status")
+    .eq("user_id",user.id)
+    .maybeSingle();
+
+  if(!applicationError)existing=application;
+
+  if(existing){
+    area.innerHTML=`
+      <div class="panel">
+        <h3>Öğretmen başvurun</h3>
+        <span class="status">${escapeHTML(existing.status)}</span>
+        <p>Başvurun sistemde kayıtlı.</p>
+      </div>`;
+    return;
+  }
+
+  area.innerHTML=`
+    <div class="panel">
+      <h3>Öğretmen misin?</h3>
+      <p>Öğretmen özelliklerini kullanmak için başvuru yapabilirsin. Bilgilerin yönetici tarafından kontrol edilir.</p>
+      <button class="primary" id="showApplication" type="button">
+        Öğretmen Başvurusu Yap
+      </button>
+
+      <form id="applicationForm" class="hidden" style="margin-top:18px">
+        <div class="field">
+          <label for="applicationSchool">Okul adı</label>
+          <input id="applicationSchool" required maxlength="150" placeholder="Görev yaptığın okul">
+        </div>
+        <div class="field">
+          <label for="applicationBranch">Branş</label>
+          <input id="applicationBranch" required maxlength="100" placeholder="Örneğin: İngilizce">
+        </div>
+        <div class="field">
+          <label for="applicationExperience">Mesleki deneyim (isteğe bağlı)</label>
+          <input id="applicationExperience" maxlength="150" placeholder="Örneğin: 5 yıl">
+        </div>
+        <div class="field">
+          <label for="applicationNote">Ek bilgi (isteğe bağlı)</label>
+          <textarea id="applicationNote" maxlength="1000" placeholder="Başvurunla ilgili eklemek istediğin bilgiler"></textarea>
+        </div>
+        <button class="primary" type="submit">Başvuruyu Gönder</button>
+      </form>
+    </div>`;
+
+  $("showApplication").onclick=()=>{
+    $("applicationForm").classList.remove("hidden");
+    $("showApplication").classList.add("hidden");
+  };
+
+  $("applicationForm").addEventListener("submit",submitTeacherApplication);
+}
+
+/* ÇIKIŞ */
+$("logoutButton").onclick=async()=>{
+  const {error}=await client.auth.signOut();
+
+  if(error){
+    showMessage(error.message,"error");
+    return;
+  }
+
+  currentUser=null;
+  currentProfile=null;
+
+  $("dashboard").classList.add("hidden");
+  $("authArea").classList.remove("hidden");
+  $("recoveryForm").classList.add("hidden");
+
+  $("pageTitle").textContent="Hoş Geldin!";
+  $("pageSubtitle").textContent="ELT Library hesabına giriş yap veya ücretsiz üye ol.";
+
+  showTab("login");
+  showMessage("Güvenli çıkış yapıldı.","success");
+};
+
+/* BAŞLAT */
+async function startApp(){
+  if(!configured){
+    showMessage(
+      "Bağlantı bilgileri henüz eklenmedi. Kodun en altındaki Supabase ayarlarına Project URL ve Publishable key bilgilerini yerleştir.",
+      "error"
+    );
+    return;
+  }
+
+  const {createClient}=window.supabase;
+
+  client=createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY,
+    {
+      auth:{
+        persistSession:true,
+        autoRefreshToken:true,
+        detectSessionInUrl:true
+      }
+    }
+  );
+
+  client.auth.onAuthStateChange(async(event,session)=>{
+    if(event==="PASSWORD_RECOVERY"){
+      $("authArea").classList.add("hidden");
+      $("dashboard").classList.add("hidden");
+      $("recoveryForm").classList.remove("hidden");
+      $("pageTitle").textContent="Yeni Şifre Oluştur";
+      $("pageSubtitle").textContent="Hesabın için yeni bir şifre belirle.";
+      return;
+    }
+
+    if(session?.user){
+      await loadDashboard(session.user);
+    }
+  });
+
+  const {data,error}=await client.auth.getSession();
+
+  if(error){
+    showMessage(error.message,"error");
+    return;
+  }
+
+  if(data.session?.user){
+    await loadDashboard(data.session.user);
+  }
+}
+
+startApp();
+</script>
+
+</body>
+</html>
