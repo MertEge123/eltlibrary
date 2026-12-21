@@ -1,270 +1,374 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grade 7 - ÇYD Programme | ELT Library</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7. Sınıf ÇYD | ELT Library</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f4f8ff;
+    color:#142d4e;
+}
+
+.layout{display:flex;min-height:100vh}
+
+.sidebar{
+    width:245px;
+    background:#101f3d;
+    color:white;
+    padding:27px 17px;
+    position:fixed;
+    inset:0 auto 0 0;
+    overflow-y:auto;
+}
+
+.brand{
+    display:block;
+    text-decoration:none;
+    color:white;
+    font-size:25px;
+    font-weight:bold;
+    margin:5px 10px 35px;
+}
+
+.brand span{color:#4b91ff}
+
+.side-label{
+    font-size:11px;
+    color:#a9bfdc;
+    letter-spacing:1.5px;
+    margin:23px 10px 10px;
+}
+
+.side-links{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.sidebar a.menu{
+    display:block;
+    text-decoration:none;
+    color:#e6efff;
+    padding:11px 12px;
+    border-radius:9px;
+    font-size:13px;
+    transition:.2s;
+}
+
+.sidebar a.menu:hover,
+.sidebar a.active{
+    background:#315fba;
+    color:white;
+}
+
+.main{
+    margin-left:245px;
+    width:calc(100% - 245px);
+    padding:34px 4% 50px;
+}
+
+.topline{
+    color:#6e819b;
+    font-size:13px;
+    margin-bottom:17px;
+}
+
+.hero{
+    background:white;
+    border:1px solid #e1eafa;
+    border-radius:16px;
+    padding:28px 30px;
+    margin-bottom:30px;
+    box-shadow:0 4px 15px #18365d08;
+}
+
+.hero-label{
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:1.5px;
+    color:#397be0;
+    margin-bottom:9px;
+}
+
+h1{
+    font-size:31px;
+    color:#142d4e;
+    margin-bottom:9px;
+}
+
+.subtitle{
+    color:#71829a;
+    line-height:1.6;
+}
+
+.section-title{
+    font-size:21px;
+    margin:28px 0 16px;
+    color:#142d4e;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:15px;
+}
+
+.card{
+    display:flex;
+    align-items:stretch;
+    min-height:150px;
+    background:white;
+    border:1px solid #dce7f7;
+    border-radius:14px;
+    overflow:hidden;
+    text-decoration:none;
+    color:#142d4e;
+    transition:.2s;
+    box-shadow:0 4px 14px #17365d0a;
+}
+
+.card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 9px 22px #17365d18;
+    border-color:#397be0;
+}
+
+.card img{
+    display:block;
+    width:32%;
+    min-width:210px;
+    height:150px;
+    object-fit:cover;
+    background:#e7f0ff;
+}
+
+.card-content{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:20px 25px;
+}
+
+.number{
+    font-size:11px;
+    font-weight:bold;
+    color:#397be0;
+    letter-spacing:1.2px;
+    margin-bottom:8px;
+}
+
+.card h3{
+    font-size:17px;
+    line-height:1.4;
+    color:#142d4e;
+}
+
+.open{
+    display:inline-block;
+    color:#397be0;
+    font-size:12px;
+    font-weight:bold;
+    margin-top:13px;
+}
+
+.revision{border:2px solid #397be0}
+.revision .number{color:#245bb5}
+
+footer{
+    text-align:center;
+    color:#8292a8;
+    font-size:12px;
+    padding:35px 0 5px;
+}
+
+@media(max-width:650px){
+    .layout{display:block}
+
+    .sidebar{
+        position:relative;
+        width:100%;
+        padding:17px;
+        overflow:visible;
     }
 
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f4f7fb;
-      color: #17365D;
-      line-height: 1.6;
+    .brand{margin:3px 8px 15px}
+    .side-label{margin-top:15px}
+
+    .side-links{
+        flex-direction:row;
+        flex-wrap:wrap;
     }
 
-    header {
-      background: #17365D;
-      color: #ffffff;
-      padding: 20px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
+    .sidebar a.menu{
+        padding:9px 10px;
+        font-size:12px;
     }
 
-    .logo {
-      font-size: 23px;
-      font-weight: bold;
-      letter-spacing: 1px;
+    .main{
+        margin:0;
+        width:100%;
+        padding:23px 5% 35px;
     }
 
-    header a {
-      color: #ffffff;
-      text-decoration: none;
-      border: 1px solid rgba(255,255,255,0.55);
-      padding: 8px 16px;
-      border-radius: 7px;
-      font-size: 14px;
+    .hero{padding:22px}
+    h1{font-size:26px}
+
+    .card{min-height:120px}
+
+    .card img{
+        width:35%;
+        min-width:110px;
+        height:125px;
     }
 
-    header a:hover {
-      background: #ffffff;
-      color: #17365D;
+    .card-content{padding:13px}
+    .card h3{font-size:14px}
+    .open{font-size:11px}
+}
+
+@media(max-width:380px){
+    .card img{
+        min-width:95px;
+        width:32%;
     }
 
-    .hero {
-      background: #DCEAF7;
-      padding: 55px 7%;
-      text-align: center;
-    }
-
-    .hero h1 {
-      font-size: 34px;
-      margin-bottom: 10px;
-    }
-
-    .hero p {
-      color: #52677f;
-      font-size: 16px;
-    }
-
-    main {
-      max-width: 1150px;
-      margin: 0 auto;
-      padding: 40px 7%;
-    }
-
-    .section-title {
-      font-size: 23px;
-      margin-bottom: 22px;
-    }
-
-    .theme-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .theme-card {
-      display: block;
-      background: #ffffff;
-      border: 1px solid #e1e8f0;
-      border-radius: 12px;
-      padding: 23px;
-      text-decoration: none;
-      color: #17365D;
-      transition: transform 0.2s, box-shadow 0.2s;
-      min-height: 145px;
-    }
-
-    .theme-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 22px rgba(23, 54, 93, 0.10);
-    }
-
-    .theme-number {
-      display: inline-block;
-      background: #DCEAF7;
-      color: #17365D;
-      padding: 4px 11px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: bold;
-      margin-bottom: 12px;
-    }
-
-    .theme-card h3 {
-      font-size: 19px;
-      margin-bottom: 8px;
-    }
-
-    .explore {
-      color: #a47b28;
-      font-size: 14px;
-      font-weight: bold;
-    }
-
-    .revision-card {
-      display: block;
-      background: #ffffff;
-      border: 1px solid #E5B85C;
-      border-left: 5px solid #E5B85C;
-      border-radius: 12px;
-      padding: 20px 23px;
-      margin-bottom: 30px;
-      text-decoration: none;
-      color: #17365D;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .revision-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(23, 54, 93, 0.09);
-    }
-
-    .revision-card h3 {
-      font-size: 19px;
-      margin-bottom: 5px;
-    }
-
-    .revision-card p {
-      color: #64748b;
-      font-size: 14px;
-    }
-
-    footer {
-      background: #17365D;
-      color: #ffffff;
-      text-align: center;
-      padding: 22px;
-      margin-top: 35px;
-      font-size: 13px;
-    }
-
-    @media (max-width: 650px) {
-      .theme-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero h1 {
-        font-size: 27px;
-      }
-
-      main {
-        padding: 30px 6%;
-      }
-    }
-  </style>
+    .card-content{padding:10px}
+}
+</style>
 </head>
 
 <body>
+<div class="layout">
 
-  <header>
-    <div class="logo">ELT LIBRARY</div>
-    <a href="index.html">← Back to Home</a>
-  </header>
+<aside class="sidebar">
+<a class="brand" href="index.html">ELT <span>Library</span></a>
 
-  <section class="hero">
-    <h1>Grade 7 – ÇYD Programme</h1>
-    <p>Select a theme to explore its learning topics and materials.</p>
-  </section>
+<div class="side-label">PLATFORM</div>
+<div class="side-links">
+<a class="menu" href="index.html">⌂ Ana Sayfa</a>
+<a class="menu" href="search.html">⌕ Dosya, İçerik ve Oyun Ara</a>
+<a class="menu" href="defter-doldur.html">▤ Defter Doldur</a>
+</div>
 
-  <main>
+<div class="side-label">SINIFLAR</div>
+<div class="side-links">
+<a class="menu" href="grade5-maarif.html">5. Sınıf Maarif Model</a>
+<a class="menu" href="grade6-maarif.html">6. Sınıf Maarif Model</a>
+<a class="menu" href="grade7-english.html">7. Sınıf İngilizce</a>
+<a class="menu" href="grade8-english.html">8. Sınıf İngilizce</a>
+<a class="menu" href="grade5-cyd.html">5. Sınıf ÇYD</a>
+<a class="menu" href="grade6-cyd.html">6. Sınıf ÇYD</a>
+<a class="menu active" href="grade7-cyd.html">7. Sınıf ÇYD</a>
+<a class="menu" href="grade8-cyd.html">8. Sınıf ÇYD</a>
+</div>
+</aside>
 
-    <h2 class="section-title">Revision</h2>
+<main class="main">
 
-    <a class="revision-card"
-       href="resources.html?grade=7&amp;program=cyd&amp;section=revision-week">
-      <h3>Revision Weeks</h3>
-      <p>Review and practise previously learned English.</p>
-      <span class="explore">Explore Resources →</span>
-    </a>
+<div class="topline">ELT Library / 7. Sınıf / Çoklu Yabancı Dil</div>
 
-    <h2 class="section-title">Themes</h2>
+<section class="hero">
+<div class="hero-label">ENGLISH LEARNING MATERIALS</div>
+<h1>7. Sınıf ÇYD</h1>
+<p class="subtitle">Temaları keşfet, kaynaklara kolayca ulaş ve İngilizceni geliştir.</p>
+</section>
 
-    <div class="theme-grid">
+<h2 class="section-title">📘 Üniteler ve Temalar</h2>
 
-      <a class="theme-card"
-         href="resources.html?grade=7&amp;program=cyd&amp;section=theme-1">
-        <span class="theme-number">THEME 1</span>
-        <h3>School Life &amp; Education</h3>
-        <span class="explore">Explore Theme →</span>
-      </a>
+<div class="cards">
 
-      <a class="theme-card"
-         href="resources.html?grade=7&amp;program=cyd&amp;section=theme-2">
-        <span class="theme-number">THEME 2</span>
-        <h3>Classroom Life &amp; Learning</h3>
-        <span class="explore">Explore Theme →</span>
-      </a>
+<a class="card revision" href="resources.html?grade=7&amp;program=cyd&amp;section=revision-week">
+<img src="https://ortaokulingilizce.com/storage/file_category/1796072199_251webp.webp" alt="Revision Week">
+<div class="card-content">
+<div class="number">REVISION</div>
+<h3>Revision Weeks</h3>
+<span class="open">Kaynakları Gör →</span>
+</div>
+</a>
 
-      <a class="theme-card"
-         href="resources.html?grade=7&amp;program=cyd&amp;section=theme-3">
-        <span class="theme-number">THEME 3</span>
-        <h3>Personal Life &amp; Well Being</h3>
-        <span class="explore">Explore Theme →</span>
-      </a>
+<a class="card" href="resources.html?grade=7&amp;program=cyd&amp;section=theme-1">
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071905_207webp.webp" alt="School Life and Education">
+<div class="card-content">
+<div class="number">THEME 01</div>
+<h3>School Life &amp; Education</h3>
+<span class="open">Kaynakları Gör →</span>
+</div>
+</a>
 
-      <a class="theme-card"
-         href="resources.html?grade=7&amp;program=cyd&amp;section=theme-4">
-        <span class="theme-number">THEME 4</span>
-        <h3>Family Life &amp; Home</h3>
-        <span class="explore">Explore Theme →</span>
-      </a>
+<a class="card" href="resources.html?grade=7&amp;program=cyd&amp;section=theme-2">
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071901_206webp.webp" alt="Classroom Life and Learning">
+<div class="card-content">
+<div class="number">THEME 02</div>
+<h3>Classroom Life &amp; Learning</h3>
+<span class="open">Kaynakları Gör →</span>
+</div>
+</a>
 
-      <a class="theme-card"
-         href="resources.html?grade=7&amp;program=cyd&amp;section=theme-5">
-        <span class="theme-number">THEME 5</span>
-        <h3>Life in the Neighbourhood &amp; City &amp; Social Life</h3>
-        <span class="explore">Explore Theme →</span>
-      </a>
+<a class="card" href="resources.html?grade=7&amp;program=cyd&amp;section=theme-3">
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071849_200webp.webp" alt="Personal Life and Well-being">
+<div class="card-content">
+<div class="number">THEME 03</div>
+<h3>Personal Life &amp; Well-being</h3>
+<span class="open">Kaynakları Gör →</span>
+</div>
+</a>
 
-      <a class="theme-card"
-         href="resources.html?grade=7&amp;program=cyd&amp;section=theme-6">
-        <span class="theme-number">THEME 6</span>
-        <h3>Life in the World &amp; Culture</h3>
-        <span class="explore">Explore Theme →</span>
-      </a>
+<a class="card" href="resources.html?grade=7&amp;program=cyd&amp;section=theme-4">
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071897_205webp.webp" alt="Family Life and Home">
+<div class="card-content">
+<div class="number">THEME 04</div>
+<h3>Family Life &amp; Home</h3>
+<span class="open">Kaynakları Gör →</span>
+</div>
+</a>
 
-      <a class="theme-card"
-         href="resources.html?grade=7&amp;program=cyd&amp;section=theme-7">
-        <span class="theme-number">THEME 7</span>
-        <h3>Life in Nature &amp; Global Problems</h3>
-        <span class="explore">Explore Theme →</span>
-      </a>
+<a class="card" href="resources.html?grade=7&amp;program=cyd&amp;section=theme-5">
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071893_204webp.webp" alt="Life in the Neighborhood, City and Social Life">
+<div class="card-content">
+<div class="number">THEME 05</div>
+<h3>Life in the Neighbourhood &amp; City &amp; Social Life</h3>
+<span class="open">Kaynakları Gör →</span>
+</div>
+</a>
 
-      <a class="theme-card"
-         href="resources.html?grade=7&amp;program=cyd&amp;section=theme-8">
-        <span class="theme-number">THEME 8</span>
-        <h3>Life in the Universe &amp; Future</h3>
-        <span class="explore">Explore Theme →</span>
-      </a>
+<a class="card" href="resources.html?grade=7&amp;program=cyd&amp;section=theme-6">
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071889_203webp.webp" alt="Life in the World and Culture">
+<div class="card-content">
+<div class="number">THEME 06</div>
+<h3>Life in the World &amp; Culture</h3>
+<span class="open">Kaynakları Gör →</span>
+</div>
+</a>
 
-    </div>
-  </main>
+<a class="card" href="resources.html?grade=7&amp;program=cyd&amp;section=theme-7">
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071886_202webp.webp" alt="Life in Nature and Global Problems">
+<div class="card-content">
+<div class="number">THEME 07</div>
+<h3>Life in Nature &amp; Global Problems</h3>
+<span class="open">Kaynakları Gör →</span>
+</div>
+</a>
 
-  <footer>
-    © 2026 ELT Library | English Learning Resources
-  </footer>
+<a class="card" href="resources.html?grade=7&amp;program=cyd&amp;section=theme-8">
+<img src="https://ortaokulingilizce.com/storage/file_category/1796071853_201webp.webp" alt="Life in the Universe and Future">
+<div class="card-content">
+<div class="number">THEME 08</div>
+<h3>Life in the Universe &amp; Future</h3>
+<span class="open">Kaynakları Gör →</span>
+</div>
+</a>
 
+</div>
+
+<footer>ELT Library © 2026 · English Learning Resources</footer>
+
+</main>
+</div>
 </body>
 </html>
