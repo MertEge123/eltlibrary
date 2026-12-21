@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELT Library | Admin Paneli</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fb;color:#172f50;font-family:Arial,sans-serif}
+header{background:#172f50;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h2{margin:0;font-size:20px}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 15px;font-weight:bold}
+.logout{background:white;color:#172f50}
+main{max-width:1100px;margin:30px auto;padding:0 18px}
+h1{font-size:25px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}
+.card,.section{background:white;padding:20px;border-radius:13px;box-shadow:0 3px 15px #172f5010}
+.card small{color:#66758a}
+.card strong{display:block;font-size:27px;margin-top:8px}
+.section{margin-top:20px;overflow-x:auto}
+.section h2{font-size:19px;margin-top:0}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #e7edf4;font-size:13px}
+th{color:#65758a}
+.approve{background:#e1f5e9;color:#167342;margin:2px}
+.reject{background:#fde8e8;color:#a52b2b;margin:2px}
+.status{font-weight:bold}
+.muted{color:#77869a}
+.message{padding:14px;background:#fff3d9;border-radius:8px;margin:15px 0}
+@media(max-width:650px){
+ header{padding:16px}
+ header h2{font-size:16px}
+ .cards{grid-template-columns:1fr}
+ main{margin:20px auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h2>ELT LIBRARY · ADMIN</h2>
+  <button class="logout" id="logoutBtn">Çıkış Yap</button>
+</header>
+
+<main>
+  <h1>Yönetim Paneli</h1>
+  <p class="muted" id="welcome">Hesap kontrol ediliyor...</p>
+  <div id="message"></div>
+
+  <div class="cards">
+    <div class="card">
+      <small>Toplam Üye</small>
+      <strong id="memberCount">—</strong>
+    </div>
+    <div class="card">
+      <small>Öğretmen</small>
+      <strong id="teacherCount">—</strong>
+    </div>
+    <div class="card">
+      <small>Bekleyen Başvuru</small>
+      <strong id="pendingCount">—</strong>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>Öğretmen Başvuruları</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Okul</th>
+          <th>Branş</th>
+          <th>Deneyim</th>
+          <th>Durum</th>
+          <th>İşlem</th>
+        </tr>
+      </thead>
+      <tbody id="applications">
+        <tr><td colspan="5">Yükleniyor...</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>Kayıtlı Üyeler</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Ad Soyad</th>
+          <th>E-posta</th>
+          <th>Hesap Türü</th>
+          <th>Öğretmen Durumu</th>
+        </tr>
+      </thead>
+      <tbody id="members">
+        <tr><td colspan="4">Yükleniyor...</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+const SUPABASE_URL = "https://einxuvohcmewesdzuufp.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_AZ6E04kpJmu2fuNio9iHQw_iwDzPn9O";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+function safe(value){
+  return String(value ?? "—").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function showMessage(text){
+  $("message").innerHTML = `<div class="message">${safe(text)}</div>`;
+}
+
+async function start(){
+  const {data:{session},error} = await db.auth.getSession();
+
+  if(error || !session){
+    location.href = "auth.html";
+    return;
+  }
+
+  const {data:profile,error:profileError} = await db
+    .from("profiles")
+    .select("full_name,email,account_type")
+    .eq("id",session.user.id)
+    .single();
+
+  if(profileError || !profile || profile.account_type !== "admin"){
+    document.querySelector("main").innerHTML =
+      "<h1>Erişim reddedildi</h1><p>Bu sayfayı yalnızca yöneticiler açabilir.</p><a href='index.html'>Ana sayfaya dön</a>";
+    return;
+  }
+
+  $("welcome").textContent =
+    "Hoş geldin, " + (profile.full_name || profile.email || "Yönetici");
+
+  await loadData();
+}
+
+async function loadData(){
+  const [membersResult,applicationsResult] = await Promise.all([
+    db.from("profiles")
+      .select("id,full_name,email,account_type,teacher_status"),
+    db.from("teacher_applications")
+      .select("id,user_id,school_name,branch,experience,status")
+      .order("created_at",{ascending:false})
+  ]);
+
+  if(membersResult.error){
+    showMessage("Üye listesi alınamadı: " + membersResult.error.message);
+    return;
+  }
+
+  if(applicationsResult.error){
+    showMessage("Başvurular alınamadı: " + applicationsResult.error.message);
+    return;
+  }
+
+  const members = membersResult.data || [];
+  const applications = applicationsResult.data || [];
+
+  $("memberCount").textContent = members.length;
+  $("teacherCount").textContent =
+    members.filter(m => m.account_type === "teacher").length;
+  $("pendingCount").textContent =
+    applications.filter(a => a.status === "pending").length;
+
+  $("members").innerHTML = members.map(m => `
+    <tr>
+      <td>${safe(m.full_name)}</td>
+      <td>${safe(m.email)}</td>
+      <td>${safe(m.account_type)}</td>
+      <td>${safe(m.teacher_status)}</td>
+    </tr>
+  `).join("") || '<tr><td colspan="4">Henüz üye yok.</td></tr>';
+
+  $("applications").innerHTML = applications.map(a => `
+    <tr>
+      <td>${safe(a.school_name)}</td>
+      <td>${safe(a.branch)}</td>
+      <td>${safe(a.experience)}</td>
+      <td class="status">${safe(a.status)}</td>
+      <td>
+        ${a.status === "pending" ? `
+          <button class="approve" data-id="${safe(a.id)}" data-status="approved">Onayla</button>
+          <button class="reject" data-id="${safe(a.id)}" data-status="rejected">Reddet</button>
+        ` : "İşlem tamamlandı"}
+      </td>
+    </tr>
+  `).join("") || '<tr><td colspan="5">Henüz başvuru yok.</td></tr>';
+}
+
+$("applications").addEventListener("click",async event=>{
+  const button = event.target.closest("button[data-id]");
+  if(!button) return;
+
+  const id = button.dataset.id;
+  const status = button.dataset.status;
+  const action = status === "approved" ? "onaylamak" : "reddetmek";
+
+  if(!confirm("Bu öğretmen başvurusunu " + action + " istediğine emin misin?")) return;
+
+  button.disabled = true;
+
+  const {error} = await db.rpc("admin_review_teacher_application",{
+    p_application_id:id,
+    p_status:status
+  });
+
+  if(error){
+    showMessage("İşlem başarısız: " + error.message);
+    button.disabled = false;
+    return;
+  }
+
+  showMessage("Başvuru işlemi tamamlandı.");
+  await loadData();
+});
+
+$("logoutBtn").addEventListener("click",async()=>{
+  await db.auth.signOut();
+  location.href = "auth.html";
+});
+
+start();
+</script>
+</body>
+</html>
