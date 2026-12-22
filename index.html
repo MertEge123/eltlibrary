@@ -170,73 +170,78 @@ a{text-decoration:none;color:inherit}
   font-weight:600;
 }
 
-.topbar-right{.topbar-actions{
-  display:flex;
-  align-items:center;
-  gap:9px;
-}
 
-.topbar-actions{
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-.auth-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-width:115px;
-  height:40px;
-  padding:0 18px;
-  border-radius:9px;
-  font-size:12px;
-  font-weight:750;
-  text-decoration:none;
-  white-space:nowrap;
-  transition:all .2s ease;
-}
-
-.auth-login{
-  color:#172f50;
-  background:#ffffff;
-  border:1.5px solid #172f50;
-}
-
-.auth-signup{
-  color:#ffffff;
-  background:#172f50;
-  border:1.5px solid #172f50;
-}
-
-.auth-btn:hover{
-  transform:translateY(-2px);
-  box-shadow:0 5px 13px #172f5020;
-}
-
-@media(max-width:650px){
-  .topbar-actions{gap:6px}
-  .auth-btn{
-    min-width:0;
-    height:35px;
-    padding:0 10px;
-    font-size:10px;
-  }
-}
-}
+.topbar-right{
   color:var(--navy);
   font-size:10px;
   font-weight:800;
   letter-spacing:1px;
 }
 
-.content{
-  width:100%;
-  max-width:1400px;
-  margin:0 auto;
-  padding:48px 45px 65px;
-  flex:1;
+.topbar-actions{
+  display:flex;
+  align-items:center;
+  gap:12px;
 }
+
+.auth-btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:125px;
+  height:43px;
+  padding:0 22px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:750;
+  letter-spacing:.2px;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:all .25s ease;
+}
+
+.auth-login{
+  color:#172f50;
+  background:#fff;
+  border:1.5px solid #dce3ec;
+}
+
+.auth-signup{
+  color:#fff;
+  background:linear-gradient(135deg,#294f78,#172f50);
+  border:1.5px solid #172f50;
+  box-shadow:0 4px 10px #172f5020;
+}
+
+.auth-login:hover{
+  border-color:#c99b52;
+  background:#faf8f3;
+  transform:translateY(-2px);
+  box-shadow:0 5px 13px #172f5012;
+}
+
+.auth-signup:hover{
+  background:linear-gradient(135deg,#345f8c,#203d61);
+  transform:translateY(-2px);
+  box-shadow:0 7px 16px #172f5030;
+}
+
+.auth-btn:active{
+  transform:translateY(0);
+}
+
+@media(max-width:650px){
+  .topbar-actions{gap:6px}
+
+  .auth-btn{
+    min-width:0;
+    height:36px;
+    padding:0 11px;
+    font-size:10px;
+    border-radius:8px;
+  }
+
 
 /* WELCOME */
 .welcome{
