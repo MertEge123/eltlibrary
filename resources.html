@@ -50,12 +50,13 @@ header{height:65px;background:white;border-bottom:1px solid var(--line);display:
 .file-category{color:#b77b29;font-size:9px;font-weight:800;letter-spacing:.6px;margin-bottom:4px}
 .file-name{color:#293b50;font-size:12px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
 .file-description{margin-top:4px;color:#929baa;font-size:10px}
-.file-action{flex-shrink:0;display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:7px;background:#fff5e8;color:#a96f27;text-decoration:none;font-size:10px;font-weight:800}
+.file-action{flex-shrink:0;display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:7px;background:#fff5e8;color:#a96f27;text-decoration:none;font-size:10px;font-weight:800;border:0;cursor:pointer}
 .file-action:hover{background:var(--gold);color:white}
+.file-action:disabled{opacity:.6;cursor:wait}
 .empty{background:white;border:1px dashed #d9e0e8;border-radius:11px;padding:35px 18px;text-align:center;color:#8994a3;font-size:12px}
 footer{background:var(--navy);color:#dce7f3;padding:19px;text-align:center;font-size:10px}
 
-/* Giriş uyarı penceresi */
+/* LOGIN MODAL */
 .login-overlay{
   display:none;
   position:fixed;
@@ -173,7 +174,6 @@ header{padding:0 14px}.header-links{gap:10px}.header-links a{font-size:10px}
   <section class="file-list" id="cards"></section>
 </main>
 
-<!-- Giriş yapmayan ziyaretçiler için uyarı -->
 <div class="login-overlay" id="loginOverlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
   <div class="login-box">
     <button class="login-close" id="closeLogin" aria-label="Kapat">×</button>
@@ -189,12 +189,17 @@ header{padding:0 14px}.header-links{gap:10px}.header-links a{font-size:10px}
 
 <footer>© <span id="year"></span> ELT Library · Learn English, Explore More.</footer>
 
-<!-- Supabase bağlantısı -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+/* SUPABASE SETTINGS */
 const SUPABASE_URL="https://einxuvohcmewesdzuufp.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_AZ6E04kpJmu2fuNio9iHQw_iwDzPn9O";
+
+/* PRIVATE STORAGE SETTINGS */
+const STORAGE_BUCKET="elt-library-pdfs";
+const STORAGE_FOLDER="grade-6-cyd";
+const SIGNED_URL_SECONDS=60;
 
 const db=window.supabase.createClient(
   SUPABASE_URL,
@@ -226,6 +231,7 @@ document.addEventListener("keydown",function(event){
   if(event.key==="Escape")hideLoginPrompt();
 });
 
+/* THEME DATA */
 const themes={
 "theme-1":{
 title:"Theme 1 – School Life & Education",
@@ -319,6 +325,63 @@ if(!selected){
     })));
   }
 
+  /* SECURE PDF OPENING */
+  async function openSecurePDF(button,fileName){
+    let newTab=null;
+
+    try{
+      button.disabled=true;
+      button.textContent="Kontrol ediliyor...";
+
+      /* Check signed-in user */
+      const {data:sessionData,error:sessionError}=await db.auth.getSession();
+
+      if(sessionError)throw sessionError;
+
+      if(!sessionData.session){
+        showLoginPrompt();
+        return;
+      }
+
+      /* Exact object path inside the private bucket */
+      const objectPath=STORAGE_FOLDER+"/"+fileName+".pdf";
+
+      /* Create a temporary signed URL */
+      const {data:signedData,error:signedError}=await db.storage
+        .from(STORAGE_BUCKET)
+        .createSignedUrl(objectPath,SIGNED_URL_SECONDS);
+
+      if(signedError)throw signedError;
+
+      if(!signedData || !signedData.signedUrl){
+        throw new Error("Güvenli PDF bağlantısı oluşturulamadı.");
+      }
+
+      /* Open the signed URL only after successful checks */
+      newTab=window.open(signedData.signedUrl,"_blank");
+
+      if(!newTab){
+        window.location.href=signedData.signedUrl;
+      }
+
+    }catch(error){
+      console.error("PDF erişim hatası:",error);
+
+      if(newTab && !newTab.closed){
+        newTab.close();
+      }
+
+      alert(
+        "PDF açılamadı. Dosyanın Supabase Storage içindeki konumunu ve adını kontrol et.\n\n"+
+        "Hata: "+(error.message||"Bilinmeyen hata")
+      );
+
+    }finally{
+      button.disabled=false;
+      button.textContent="PDF'yi Aç ↗";
+    }
+  }
+
   function createFile(item){
     const row=document.createElement("article");
     row.className="file-item";
@@ -344,44 +407,16 @@ if(!selected){
 
     details.append(category,name,description);
 
-    const link=document.createElement("a");
-    link.className="file-action";
-    link.textContent="PDF'yi Aç ↗";
-    link.href="pdfs/grade-6-cyd/"+encodeURIComponent(item.file)+".pdf";
-    link.target="_blank";
-    link.rel="noopener noreferrer";
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="file-action";
+    button.textContent="PDF'yi Aç ↗";
 
-    // PDF açılmadan önce Supabase oturumunu kontrol et
-    link.addEventListener("click",async function(event){
-      event.preventDefault();
-
-      // Yeni sekmeyi tıklama anında açarak tarayıcının
-      // açılır pencere engeline takılmasını önle.
-      const newTab=window.open("about:blank","_blank");
-
-      try{
-        const {data,error}=await db.auth.getSession();
-
-        if(error)throw error;
-
-        if(data.session){
-          if(newTab){
-            newTab.location.href=link.href;
-          }else{
-            window.location.href=link.href;
-          }
-        }else{
-          if(newTab)newTab.close();
-          showLoginPrompt();
-        }
-      }catch(error){
-        if(newTab)newTab.close();
-        console.error("Oturum kontrolü yapılamadı:",error);
-        alert("Giriş kontrolü şu anda yapılamadı. Lütfen internet bağlantını kontrol edip tekrar dene.");
-      }
+    button.addEventListener("click",function(){
+      openSecurePDF(button,item.file);
     });
 
-    row.append(icon,details,link);
+    row.append(icon,details,button);
     return row;
   }
 
