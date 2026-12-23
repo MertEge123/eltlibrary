@@ -720,10 +720,70 @@ a{
 
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 document.getElementById("year").textContent =
   new Date().getFullYear();
-</script>
 
-</body>
-</html>
+const SUPABASE_URL = "https://einxuvohcmewesdzuufp.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_AZ6E04kpJmu2fuNio9iHQw_iwDzPn9O";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const authButtons = document.getElementById("authButtons");
+
+function showAccountButton() {
+  authButtons.innerHTML = `
+    <a href="auth.html"
+       class="auth-btn auth-signup">
+       Hesabım
+    </a>
+  `;
+}
+
+function showLoginButtons() {
+  authButtons.innerHTML = `
+    <a href="auth.html"
+       class="auth-btn auth-login">
+       Üye Girişi
+    </a>
+
+    <a href="auth.html"
+       class="auth-btn auth-signup">
+       Üye Ol
+    </a>
+  `;
+}
+
+async function checkLogin() {
+  const { data, error } = await client.auth.getSession();
+
+  if (error) {
+    console.error("Oturum kontrolü:", error.message);
+    showLoginButtons();
+    return;
+  }
+
+  if (data.session) {
+    showAccountButton();
+  } else {
+    showLoginButtons();
+  }
+}
+
+client.auth.onAuthStateChange((event, session) => {
+  if (session) {
+    showAccountButton();
+  } else {
+    showLoginButtons();
+  }
+});
+
+checkLogin();
+</script>
