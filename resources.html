@@ -4,477 +4,867 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ELT Library | Learning Materials</title>
+<title>Learning Resources | ELT Library</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--navy:#17365d;--blue:#315d89;--gold:#d9a34d;--bg:#f5f7fa;--text:#26384d;--muted:#8994a3;--line:#e8edf2}
-body{font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
-header{height:65px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;gap:12px}
-.brand{font-size:17px;font-weight:900;color:var(--navy);letter-spacing:.4px;text-decoration:none}
-.brand span{background:#f2bd59;padding:6px 8px;border-radius:5px;margin-right:5px}
-.header-links{display:flex;gap:18px}
-.header-links a{font-size:11px;font-weight:700;color:#657286;text-decoration:none}
-.header-links a:hover{color:#b77b29}
-.hero{background:linear-gradient(120deg,#17365d,#315d89);color:white;padding:35px 6%}
-.hero-inner{max-width:1200px;margin:auto}
-.back{display:inline-block;color:#dce7f3;text-decoration:none;font-size:11px;margin-bottom:18px}
-.hero h1{font-size:25px;margin-bottom:8px}
-.hero p{font-size:12px;color:#dce7f3;line-height:1.6}
-.content{max-width:1200px;margin:auto;padding:30px 28px 55px}
-.page-heading{display:flex;align-items:center;gap:13px;margin-bottom:23px}
-.folder{width:42px;height:42px;display:grid;place-items:center;background:#fff0dc;border-radius:11px;font-size:20px}
-.page-heading h2{font-size:20px;color:#1e3046}
-.page-heading p{font-size:11px;color:var(--muted);margin-top:5px}
-.category-area{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;margin-bottom:25px}
-.category-title{font-size:11px;color:#7e8a99;font-weight:800;letter-spacing:.7px;margin-bottom:13px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px}
-.tab{display:flex;align-items:center;gap:8px;background:#f7f8fa;border:1px solid #e9edf2;border-radius:8px;padding:10px 13px;color:#566579;font:700 11px "Segoe UI",Arial,sans-serif;cursor:pointer;transition:.2s}
-.tab:hover{border-color:#e2b36f;color:#a66d24}
-.tab.active{background:var(--navy);border-color:var(--navy);color:white}
-.count{min-width:19px;height:19px;display:grid;place-items:center;border-radius:5px;background:#e9edf2;color:#637186;font-size:9px}
-.tab.active .count{background:#ffffff25;color:white}
-.section-heading{display:flex;justify-content:space-between;align-items:end;margin:25px 0 13px}
-.section-heading h2{font-size:16px;color:var(--navy)}
-.section-heading p{font-size:11px;color:var(--muted);margin-top:5px}
-.file-list{display:flex;flex-direction:column;gap:9px}
-.file-item{display:flex;align-items:center;gap:13px;background:white;border:1px solid var(--line);border-radius:10px;padding:13px 15px;transition:.2s}
-.file-item:hover{border-color:#e3bd83;transform:translateY(-1px);box-shadow:0 5px 15px #17365d0b}
-.file-icon{width:39px;height:43px;flex-shrink:0;display:grid;place-items:center;border-radius:8px;background:#fff1e8;color:#c66d43;font-size:19px}
-.file-icon.grammar{background:#eaf1fb;color:#315d89}
-.file-icon.test{background:#fff2df;color:#c18431}
-.file-icon.worksheet{background:#f3eafa;color:#84599a}
-.file-icon.vocabulary{background:#e8f5ed;color:#47835e}
-.file-icon.game{background:#e7f3f4;color:#397e83}
-.file-details{flex:1;min-width:0}
-.file-category{color:#b77b29;font-size:9px;font-weight:800;letter-spacing:.6px;margin-bottom:4px}
-.file-name{color:#293b50;font-size:12px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
-.file-description{margin-top:4px;color:#929baa;font-size:10px}
-.file-action{flex-shrink:0;display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:7px;background:#fff5e8;color:#a96f27;text-decoration:none;font-size:10px;font-weight:800;border:0;cursor:pointer}
-.file-action:hover{background:var(--gold);color:white}
-.file-action:disabled{opacity:.6;cursor:wait}
-.empty{background:white;border:1px dashed #d9e0e8;border-radius:11px;padding:35px 18px;text-align:center;color:#8994a3;font-size:12px}
-footer{background:var(--navy);color:#dce7f3;padding:19px;text-align:center;font-size:10px}
 
-/* LOGIN MODAL */
-.login-overlay{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:9999;
-  background:#101f3dcc;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
-}
-.login-overlay.show{display:flex}
-.login-box{
-  width:100%;
-  max-width:410px;
-  background:white;
-  border-radius:16px;
-  padding:30px 25px;
-  text-align:center;
-  box-shadow:0 15px 50px #0003;
-  position:relative;
-}
-.login-symbol{
-  width:58px;
-  height:58px;
-  display:grid;
-  place-items:center;
-  margin:0 auto 17px;
-  border-radius:15px;
-  background:#edf3fb;
-  color:var(--navy);
-  font-size:27px;
-}
-.login-box h2{font-size:21px;color:var(--navy);margin-bottom:10px}
-.login-box p{font-size:12px;line-height:1.7;color:#7d8998;margin-bottom:22px}
-.login-buttons{display:flex;flex-direction:column;gap:10px}
-.login-buttons a{
-  display:block;
-  padding:13px;
-  border-radius:9px;
-  text-decoration:none;
-  font-size:12px;
-  font-weight:800;
-}
-.login-primary{background:var(--navy);color:white}
-.login-secondary{background:#f1f4f8;color:var(--navy)}
-.login-close{
-  position:absolute;
-  top:12px;
-  right:15px;
-  border:0;
-  background:none;
-  color:#7d8998;
-  font-size:24px;
-  cursor:pointer;
+:root{
+    --navy:#172f50;
+    --blue:#294f78;
+    --light:#f4f6fa;
+    --border:#e1e8f2;
+    --muted:#71829a;
 }
 
-@media(max-width:600px){
-header{padding:0 14px}.header-links{gap:10px}.header-links a{font-size:10px}
-.hero{padding:28px 18px}.hero h1{font-size:21px}
-.content{padding:20px 13px 40px}
-.page-heading h2{font-size:17px}
-.category-area{padding:13px}
-.tabs{gap:6px}.tab{padding:9px 10px;font-size:10px}
-.file-item{padding:11px 10px;gap:9px}
-.file-icon{width:34px;height:38px}
-.file-name{font-size:11px}
-.file-action{padding:8px 9px;font-size:9px}
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--light);
+    color:var(--navy);
 }
+
+.layout{display:flex;min-height:100vh}
+
+.sidebar{
+    width:245px;
+    background:#101f3d;
+    color:white;
+    padding:27px 17px;
+    position:fixed;
+    inset:0 auto 0 0;
+    overflow-y:auto;
+}
+
+.brand{
+    display:block;
+    text-decoration:none;
+    color:white;
+    font-size:25px;
+    font-weight:bold;
+    margin:5px 10px 35px;
+}
+
+.brand span{color:#4b91ff}
+
+.side-label{
+    font-size:11px;
+    color:#a9bfdc;
+    letter-spacing:1.5px;
+    margin:23px 10px 10px;
+}
+
+.side-links{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.sidebar a.menu{
+    display:block;
+    text-decoration:none;
+    color:#e6efff;
+    padding:11px 12px;
+    border-radius:9px;
+    font-size:13px;
+    transition:.2s;
+}
+
+.sidebar a.menu:hover{
+    background:#315fba;
+    color:white;
+}
+
+.main{
+    margin-left:245px;
+    width:calc(100% - 245px);
+    padding:34px 4% 50px;
+}
+
+.topline{
+    color:#6e819b;
+    font-size:13px;
+    margin-bottom:17px;
+}
+
+.hero{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:28px 30px;
+    margin-bottom:27px;
+    box-shadow:0 4px 15px #18365d08;
+}
+
+.hero-label{
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:1.5px;
+    color:#397be0;
+    margin-bottom:9px;
+}
+
+h1{
+    font-size:29px;
+    color:var(--navy);
+    margin-bottom:9px;
+}
+
+.subtitle{
+    color:var(--muted);
+    line-height:1.6;
+    font-size:14px;
+}
+
+.back-link{
+    display:inline-block;
+    margin-top:17px;
+    color:#397be0;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.section-title{
+    font-size:20px;
+    margin:27px 0 15px;
+}
+
+.category-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-bottom:22px;
+}
+
+.category-button{
+    border:1px solid #d9e4f2;
+    background:white;
+    color:#38516f;
+    padding:11px 16px;
+    border-radius:9px;
+    font-size:13px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.category-button:hover,
+.category-button.active{
+    background:#244f86;
+    color:white;
+    border-color:#244f86;
+}
+
+.files{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:13px;
+}
+
+.file-card{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:17px;
+    min-height:90px;
+    transition:.2s;
+}
+
+.file-card:hover{
+    border-color:#397be0;
+    transform:translateY(-2px);
+    box-shadow:0 6px 17px #17365d10;
+}
+
+.file-icon{
+    width:43px;
+    height:43px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#edf4ff;
+    color:#397be0;
+    border-radius:10px;
+    font-size:21px;
+}
+
+.file-info{flex:1;min-width:0}
+
+.file-name{
+    font-size:13px;
+    line-height:1.5;
+    font-weight:bold;
+    color:var(--navy);
+    overflow-wrap:anywhere;
+}
+
+.file-type{
+    font-size:11px;
+    color:#8190a5;
+    margin-top:5px;
+}
+
+.open-file{
+    border:0;
+    background:#edf4ff;
+    color:#2864b5;
+    border-radius:8px;
+    padding:9px 11px;
+    font-size:12px;
+    font-weight:bold;
+    cursor:pointer;
+    flex-shrink:0;
+}
+
+.open-file:hover{
+    background:#dceaff;
+}
+
+.empty-state{
+    background:white;
+    border:1px dashed #cbd9eb;
+    border-radius:13px;
+    padding:35px 22px;
+    text-align:center;
+    color:var(--muted);
+    line-height:1.7;
+}
+
+.empty-icon{
+    font-size:31px;
+    margin-bottom:10px;
+}
+
+.empty-state h3{
+    color:var(--navy);
+    font-size:17px;
+    margin-bottom:8px;
+}
+
+footer{
+    text-align:center;
+    color:#8292a8;
+    font-size:12px;
+    padding:40px 0 5px;
+}
+
+/* GİRİŞ MODALI */
+
+.modal-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#07152dcc;
+    z-index:1000;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal-overlay.show{display:flex}
+
+.modal{
+    background:white;
+    width:100%;
+    max-width:420px;
+    padding:30px;
+    border-radius:16px;
+    text-align:center;
+    box-shadow:0 15px 50px #0003;
+}
+
+.modal-icon{
+    font-size:36px;
+    margin-bottom:13px;
+}
+
+.modal h2{
+    font-size:21px;
+    margin-bottom:10px;
+}
+
+.modal p{
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:22px;
+}
+
+.modal-actions{
+    display:flex;
+    gap:10px;
+}
+
+.modal-actions a,
+.modal-actions button{
+    flex:1;
+    padding:12px;
+    border-radius:9px;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.login-button{
+    background:#244f86;
+    color:white;
+    border:1px solid #244f86;
+}
+
+.close-button{
+    background:white;
+    color:#52657d;
+    border:1px solid #d9e2ee;
+}
+
+@media(max-width:850px){
+    .files{grid-template-columns:1fr}
+}
+
+@media(max-width:650px){
+    .layout{display:block}
+
+    .sidebar{
+        position:relative;
+        width:100%;
+        padding:17px;
+        overflow:visible;
+    }
+
+    .brand{margin:3px 8px 15px}
+    .side-label{margin-top:15px}
+
+    .side-links{
+        flex-direction:row;
+        flex-wrap:wrap;
+    }
+
+    .sidebar a.menu{
+        padding:9px 10px;
+        font-size:12px;
+    }
+
+    .main{
+        margin:0;
+        width:100%;
+        padding:23px 5% 35px;
+    }
+
+    .hero{padding:22px}
+    h1{font-size:25px}
+
+    .category-list{gap:7px}
+    .category-button{
+        padding:10px 12px;
+        font-size:12px;
+    }
+
+    .file-card{padding:13px}
+    .file-name{font-size:12px}
+}
+
 @media(max-width:380px){
-.file-action{font-size:0;gap:0}
-.file-action::after{content:"↗";font-size:14px}
+    .open-file{padding:8px;font-size:11px}
+    .file-card{gap:9px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <a class="brand" href="index.html"><span>ELT</span>LIBRARY</a>
-  <nav class="header-links">
-    <a href="index.html">⌂ Ana Sayfa</a>
-    <a href="grade6-cyd.html">← Sınıf Sayfası</a>
-  </nav>
-</header>
+<div class="layout">
 
-<section class="hero">
-  <div class="hero-inner">
-    <a class="back" href="grade6-cyd.html">← Grade 6 – ÇYD Programme</a>
-    <h1 id="heroTitle">Learning Materials</h1>
-    <p>Explore your learning materials, improve your English and practise your skills.</p>
-  </div>
-</section>
+<aside class="sidebar">
+    <a class="brand" href="index.html">ELT <span>Library</span></a>
 
-<main class="content">
-  <div class="page-heading">
-    <div class="folder">📂</div>
-    <div>
-      <h2 id="pageTitle">Learning Materials</h2>
-      <p>Choose a category and explore the available resources.</p>
+    <div class="side-label">PLATFORM</div>
+    <div class="side-links">
+        <a class="menu" href="index.html">⌂ Ana Sayfa</a>
+        <a class="menu" href="search.html">⌕ Dosya, İçerik ve Oyun Ara</a>
+        <a class="menu" href="defter-doldur.html">▤ Defter Doldur</a>
     </div>
-  </div>
 
-  <section class="category-area">
-    <h3 class="category-title">MATERYAL KATEGORİLERİ</h3>
-    <nav class="tabs" id="tabs"></nav>
-  </section>
-
-  <div class="section-heading">
-    <div>
-      <h2 id="listTitle">Tüm Materyaller</h2>
-      <p id="listDescription">Bu bölüme ait öğrenme kaynakları.</p>
+    <div class="side-label">SINIFLAR</div>
+    <div class="side-links">
+        <a class="menu" href="grade5-maarif.html">5. Sınıf Maarif Model</a>
+        <a class="menu" href="grade6-maarif.html">6. Sınıf Maarif Model</a>
+        <a class="menu" href="grade7-english.html">7. Sınıf İngilizce</a>
+        <a class="menu" href="grade8-english.html">8. Sınıf İngilizce</a>
+        <a class="menu" href="grade5-cyd.html">5. Sınıf ÇYD</a>
+        <a class="menu" href="grade6-cyd.html">6. Sınıf ÇYD</a>
+        <a class="menu" href="grade7-cyd.html">7. Sınıf ÇYD</a>
+        <a class="menu" href="grade8-cyd.html">8. Sınıf ÇYD</a>
     </div>
-  </div>
+</aside>
 
-  <section class="file-list" id="cards"></section>
+<main class="main">
+
+    <div class="topline" id="breadcrumb">ELT Library / Resources</div>
+
+    <section class="hero">
+        <div class="hero-label">ENGLISH LEARNING MATERIALS</div>
+        <h1 id="pageTitle">Learning Resources</h1>
+        <p class="subtitle" id="pageSubtitle">
+            Choose a category and explore your learning materials.
+        </p>
+        <a class="back-link" id="backLink" href="index.html">← Sınıf sayfasına dön</a>
+    </section>
+
+    <h2 class="section-title">📚 Kaynak Kategorileri</h2>
+
+    <div class="category-list" id="categoryList"></div>
+
+    <h2 class="section-title" id="fileHeading">Dosyalar</h2>
+
+    <div class="files" id="fileList"></div>
+
+    <footer>ELT Library © 2026 · English Learning Resources</footer>
+
 </main>
-
-<div class="login-overlay" id="loginOverlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-  <div class="login-box">
-    <button class="login-close" id="closeLogin" aria-label="Kapat">×</button>
-    <div class="login-symbol">🔒</div>
-    <h2 id="loginTitle">Üyelik Gerekli</h2>
-    <p>Bu materyali açabilmek için ELT Library hesabınla giriş yapmalısın. Henüz hesabın yoksa ücretsiz üye olabilirsin.</p>
-    <div class="login-buttons">
-      <a class="login-primary" href="auth.html">Giriş Yap</a>
-      <a class="login-secondary" href="auth.html">Üye Ol</a>
-    </div>
-  </div>
 </div>
 
-<footer>© <span id="year"></span> ELT Library · Learn English, Explore More.</footer>
+<!-- GİRİŞ MODALI -->
+<div class="modal-overlay" id="loginModal">
+    <div class="modal">
+        <div class="modal-icon">🔐</div>
+        <h2>Üyelik Gerekli</h2>
+        <p>
+            Bu PDF dosyasını açabilmek için ELT Library hesabına
+            giriş yapmalısın.
+        </p>
+        <div class="modal-actions">
+            <a class="login-button" href="auth.html">Giriş Yap</a>
+            <button class="close-button" id="closeModal">Kapat</button>
+        </div>
+    </div>
+</div>
 
+<!-- SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-/* SUPABASE SETTINGS */
-const SUPABASE_URL="https://einxuvohcmewesdzuufp.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_AZ6E04kpJmu2fuNio9iHQw_iwDzPn9O";
+/* SUPABASE AYARLARI */
 
-/* PRIVATE STORAGE SETTINGS */
-const STORAGE_BUCKET="elt-library-pdfs";
-const STORAGE_FOLDER="grade-6-cyd";
-const SIGNED_URL_SECONDS=60;
+const SUPABASE_URL =
+"https://einxuvohcmewesdzuufp.supabase.co";
 
-const db=window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_AZ6E04kpJmu2fuNio9iHQw_iwDzPn9O";
+
+const STORAGE_BUCKET = "elt-library-pdfs";
+const SIGNED_URL_SECONDS = 60;
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
 );
 
-const params=new URLSearchParams(location.search);
-const section=params.get("section")||"theme-1";
 
-document.getElementById("year").textContent=new Date().getFullYear();
+/* URL BİLGİLERİ */
 
-const overlay=document.getElementById("loginOverlay");
+const params = new URLSearchParams(window.location.search);
 
-function showLoginPrompt(){
-  overlay.classList.add("show");
-}
+const grade = params.get("grade");
+const program = params.get("program");
+const section = params.get("section") || "theme-1";
 
-function hideLoginPrompt(){
-  overlay.classList.remove("show");
-}
+const allowedGrades = ["5","6","7","8"];
 
-document.getElementById("closeLogin").addEventListener("click",hideLoginPrompt);
+const validGrade =
+    allowedGrades.includes(grade) &&
+    program === "cyd";
 
-overlay.addEventListener("click",function(event){
-  if(event.target===overlay)hideLoginPrompt();
-});
+const gradeNumber = validGrade ? grade : "6";
 
-document.addEventListener("keydown",function(event){
-  if(event.key==="Escape")hideLoginPrompt();
-});
+const classPage = "grade" + gradeNumber + "-cyd.html";
 
-/* THEME DATA */
-const themes={
-"theme-1":{
-title:"Theme 1 – School Life & Education",
-categories:[
-{name:"Konu Anlatımı",type:"grammar",icon:"📖",files:[
-"ELT Library Grade 6 Theme 1 Bits of Grammar Worksheets",
-"ELT Library Grade 6 Theme 1 Grammar Practice Worksheet",
-"ELT Library Grade 6 Theme 1 Grammar Summary",
-"ELT Library Grade 6 Theme 1 School Life and Education El Yazmasi Hap Notlar",
-"ELT Library Grade 6 Theme 1 School Life and Education Grammar Worksheet",
-"ELT Library Grade 6 Theme 1 School Life Konu Anlatimi"
-]},
-{name:"Çalışma Kağıdı",type:"worksheet",icon:"📝",files:[
-"ELT Library Grade 6 Theme 1 Worksheet with Answer Key"
-]},
-{name:"Test & Quiz",type:"test",icon:"✏️",files:[
-"ELT Library Grade 6 Theme 1 Assessment Test",
-"ELT Library Grade 6 Theme 1 Word Quiz"
-]},
-{name:"Vocabulary",type:"vocabulary",icon:"🔤",files:[
-"ELT Library Grade 6 Theme 1 Vocabulary Liste",
-"ELT Library Grade 6 Theme 1 Vocabulary with Answer Key"
-]},
-{name:"Oyun & Etkinlik",type:"game",icon:"🎯",files:[
-"ELT Library Grade 6 Theme 1 Reading Comprehension"
-]}
-]},
-"theme-2":{
-title:"Theme 2 – Classroom Life & Learning",
-categories:[
-{name:"Konu Anlatımı",type:"grammar",icon:"📖",files:[
-"ELT Library Grade 6 Theme 2 Bits of Grammar Worksheets",
-"ELT Library Grade 6 Theme 2 Classroom Life Konu Anlatımı",
-"ELT Library Grade 6 Theme 2 El Yazması Hap Notlar",
-"ELT Library Grade 6 Theme 2 Grammar Selection and Use"
-]},
-{name:"Çalışma Kağıdı",type:"worksheet",icon:"📝",files:[
-"6. sınıf ÇYD İngilizce Theme 2 – Classroom Life & Learning-Revision Worksheet",
-"6th Grade Unit 2 — Classroom Life & Learning"
-]},
-{name:"Test & Quiz",type:"test",icon:"✏️",files:[
-"ELT Library Grade 6 Theme 1-2 Word Quiz",
-"ELT Library Grade 6 Theme 2 Classroom Life and Learning Quiz",
-"ELT Library Grade 6 Theme 2 Kazanim Degerlendirme Testi",
-"ELT Library Grade 6 Theme 2 WordFlix Test"
-]},
-{name:"Vocabulary",type:"vocabulary",icon:"🔤",files:[
-"ELT Library Grade 6 Theme 2 Classroom Life and Learning Kelime Listesi"
-]},
-{name:"Oyun & Etkinlik",type:"game",icon:"🎯",files:[]}
-]},
-"revision-week":{
-title:"Revision Week",
-categories:[
-{name:"Konu Anlatımı",type:"grammar",icon:"📖",files:[]},
-{name:"Çalışma Kağıdı",type:"worksheet",icon:"📝",files:[]},
-{name:"Test & Quiz",type:"test",icon:"✏️",files:[]},
-{name:"Vocabulary",type:"vocabulary",icon:"🔤",files:[]},
-{name:"Oyun & Etkinlik",type:"game",icon:"🎯",files:[]}
-]}
+
+/* TEMA BAŞLIKLARI */
+
+const themeTitles = {
+    "5": {
+        "theme-1":"School Life",
+        "theme-2":"Classroom Life",
+        "theme-3":"Personal Life",
+        "theme-4":"Family Life",
+        "theme-5":"Life in the Neighbourhood & City",
+        "theme-6":"Life in the World",
+        "theme-7":"Life in Nature",
+        "theme-8":"Life in the Universe",
+        "theme-9":"School Life & Education",
+        "theme-10":"Classroom Life & Learning",
+        "theme-11":"Personal Life & Well-being",
+        "theme-12":"Family Life & Home",
+        "theme-13":"Life in the Neighbourhood, City & Social Life",
+        "theme-14":"Life in the World & Culture",
+        "theme-15":"Life in Nature",
+        "theme-16":"Life in the Universe & Future"
+    },
+
+    "6": {
+        "theme-1":"School Life & Education",
+        "theme-2":"Classroom Life & Learning",
+        "theme-3":"Personal Life & Well-being",
+        "theme-4":"Family Life & Home",
+        "theme-5":"Life in the Neighborhood, City & Social Life",
+        "theme-6":"Life in the World & Culture",
+        "theme-7":"Life in Nature & Global Problems",
+        "theme-8":"Life in the Universe & Future"
+    },
+
+    "7": {
+        "theme-1":"School Life & Education",
+        "theme-2":"Classroom Life & Learning",
+        "theme-3":"Personal Life & Well-being",
+        "theme-4":"Family Life & Home",
+        "theme-5":"Life in the Neighbourhood & City & Social Life",
+        "theme-6":"Life in the World & Culture",
+        "theme-7":"Life in Nature & Global Problems",
+        "theme-8":"Life in the Universe & Future"
+    },
+
+    "8": {
+        "theme-1":"School Life & Education",
+        "theme-2":"Classroom Life & Learning",
+        "theme-3":"Personal Life & Well-being",
+        "theme-4":"Family Life & Home",
+        "theme-5":"Life in the Neighbourhood, City & Social Life",
+        "theme-6":"Life in the World & Culture",
+        "theme-7":"Life in Nature & Global Problems",
+        "theme-8":"Life in the Universe & Future"
+    }
 };
 
-const selected=themes[section];
-const tabs=document.getElementById("tabs");
-const cards=document.getElementById("cards");
 
-const definitions=[
-{name:"Tüm Dosyalar",type:"all"},
-{name:"Konu Anlatımı",type:"grammar"},
-{name:"Çalışma Kağıdı",type:"worksheet"},
-{name:"Test & Quiz",type:"test"},
-{name:"Vocabulary",type:"vocabulary"},
-{name:"Oyun & Etkinlik",type:"game"}
+/* KATEGORİLER */
+
+const categories = [
+    "Çalışma Kağıdı",
+    "Konu Anlatımı",
+    "Oyun & Etkinlik",
+    "Test & Quiz",
+    "Vocabulary"
 ];
 
-if(!selected){
-  document.getElementById("heroTitle").textContent="Section not found";
-  document.getElementById("pageTitle").textContent="Bu bölüm bulunamadı";
-  cards.innerHTML='<div class="empty">Seçilen bölüm bulunamadı. Lütfen sınıf sayfasına geri dön.</div>';
-}else{
-  document.title="ELT Library | "+selected.title;
-  document.getElementById("heroTitle").textContent=selected.title;
-  document.getElementById("pageTitle").textContent=selected.title;
 
-  function allFiles(){
-    return selected.categories.flatMap(category=>category.files.map(file=>({
-      file,
-      category:category.name,
-      type:category.type,
-      icon:category.icon
-    })));
-  }
+/* SADECE 6. SINIFIN MEVCUT DOSYALARI */
 
-  /* SECURE PDF OPENING */
-  async function openSecurePDF(button,fileName){
-    let newTab=null;
+const grade6Resources = {
 
-    try{
-      button.disabled=true;
-      button.textContent="Kontrol ediliyor...";
+    "theme-1": {
+        "Konu Anlatımı": [
+            "ELT Library Grade 6 Theme 1 Bits of Grammar Worksheets",
+            "ELT Library Grade 6 Theme 1 Grammar Practice Worksheet",
+            "ELT Library Grade 6 Theme 1 Grammar Summary",
+            "ELT Library Grade 6 Theme 1 School Life and Education El Yazmasi Hap Notlar",
+            "ELT Library Grade 6 Theme 1 School Life and Education Grammar Worksheet",
+            "ELT Library Grade 6 Theme 1 School Life Konu Anlatimi"
+        ],
 
-      /* Check signed-in user */
-      const {data:sessionData,error:sessionError}=await db.auth.getSession();
+        "Çalışma Kağıdı": [
+            "ELT Library Grade 6 Theme 1 Worksheet with Answer Key"
+        ],
 
-      if(sessionError)throw sessionError;
+        "Oyun & Etkinlik": [
+            "ELT Library Grade 6 Theme 1 Reading Comprehension"
+        ],
 
-      if(!sessionData.session){
-        showLoginPrompt();
-        return;
-      }
+        "Test & Quiz": [
+            "ELT Library Grade 6 Theme 1 Assessment Test",
+            "ELT Library Grade 6 Theme 1 Word Quiz"
+        ],
 
-      /* Exact object path inside the private bucket */
-      const objectPath=STORAGE_FOLDER+"/"+fileName+".pdf";
+        "Vocabulary": [
+            "ELT Library Grade 6 Theme 1 Vocabulary Liste",
+            "ELT Library Grade 6 Theme 1 Vocabulary with Answer Key"
+        ]
+    },
 
-      /* Create a temporary signed URL */
-      const {data:signedData,error:signedError}=await db.storage
-        .from(STORAGE_BUCKET)
-        .createSignedUrl(objectPath,SIGNED_URL_SECONDS);
+    "theme-2": {
+        "Konu Anlatımı": [
+            "ELT Library Grade 6 Theme 2 Bits of Grammar Worksheets",
+            "ELT Library Grade 6 Theme 2 Classroom Life Konu Anlatimi",
+            "ELT Library Grade 6 Theme 2 El Yazması Hap Notlar",
+            "ELT Library Grade 6 Theme 2 Grammar Selection and Use"
+        ],
 
-      if(signedError)throw signedError;
+        "Çalışma Kağıdı": [
+            "6. sınıf ÇYD İngilizce Theme 2 – Classroom Life & Learning-Revision Worksheet",
+            "6th Grade Unit 2 — Classroom Life & Learning"
+        ],
 
-      if(!signedData || !signedData.signedUrl){
-        throw new Error("Güvenli PDF bağlantısı oluşturulamadı.");
-      }
+        "Oyun & Etkinlik": [],
 
-      /* Open the signed URL only after successful checks */
-      newTab=window.open(signedData.signedUrl,"_blank");
+        "Test & Quiz": [
+            "ELT Library Grade 6 Theme 1-2 Word Quiz",
+            "ELT Library Grade 6 Theme 2 Classroom Life and Learning Quiz",
+            "ELT Library Grade 6 Theme 2 Kazanim Degerlendirme Testi",
+            "ELT Library Grade 6 Theme 2 WordFlix Test"
+        ],
 
-      if(!newTab){
-        window.location.href=signedData.signedUrl;
-      }
+        "Vocabulary": [
+            "ELT Library Grade 6 Theme 2 Classroom Life and Learning Kelime Listesi"
+        ]
+    },
 
-    }catch(error){
-      console.error("PDF erişim hatası:",error);
-
-      if(newTab && !newTab.closed){
-        newTab.close();
-      }
-
-      alert(
-        "PDF açılamadı. Dosyanın Supabase Storage içindeki konumunu ve adını kontrol et.\n\n"+
-        "Hata: "+(error.message||"Bilinmeyen hata")
-      );
-
-    }finally{
-      button.disabled=false;
-      button.textContent="PDF'yi Aç ↗";
+    "revision-week": {
+        "Çalışma Kağıdı": [],
+        "Konu Anlatımı": [],
+        "Oyun & Etkinlik": [],
+        "Test & Quiz": [],
+        "Vocabulary": []
     }
-  }
+};
 
-  function createFile(item){
-    const row=document.createElement("article");
-    row.className="file-item";
 
-    const icon=document.createElement("div");
-    icon.className="file-icon "+item.type;
-    icon.textContent=item.icon;
+/* SAYFA BİLGİLERİNİ OLUŞTUR */
 
-    const details=document.createElement("div");
-    details.className="file-details";
+const pageTitle = document.getElementById("pageTitle");
+const pageSubtitle = document.getElementById("pageSubtitle");
+const breadcrumb = document.getElementById("breadcrumb");
+const backLink = document.getElementById("backLink");
 
-    const category=document.createElement("div");
-    category.className="file-category";
-    category.textContent=item.category;
+const sectionTitle =
+    section === "revision-week"
+    ? "Revision Weeks"
+    : (themeTitles[gradeNumber] || {})[section];
 
-    const name=document.createElement("div");
-    name.className="file-name";
-    name.textContent=item.file;
+if (!validGrade || (!sectionTitle && section !== "revision-week")) {
+    pageTitle.textContent = "Sayfa Bulunamadı";
+    pageSubtitle.textContent =
+        "Bu sınıf veya tema bağlantısı geçerli değil.";
+    breadcrumb.textContent = "ELT Library / Hata";
+    backLink.href = "index.html";
+} else {
+    pageTitle.textContent =
+        gradeNumber + ". Sınıf ÇYD · " + sectionTitle;
 
-    const description=document.createElement("div");
-    description.className="file-description";
-    description.textContent="6. Sınıf ÇYD · "+selected.title;
+    pageSubtitle.textContent =
+        "Temaya ait çalışma kağıtlarını, konu anlatımlarını, etkinlikleri ve testleri keşfet.";
 
-    details.append(category,name,description);
+    breadcrumb.textContent =
+        "ELT Library / " + gradeNumber + ". Sınıf ÇYD / " + sectionTitle;
 
-    const button=document.createElement("button");
-    button.type="button";
-    button.className="file-action";
-    button.textContent="PDF'yi Aç ↗";
-
-    button.addEventListener("click",function(){
-      openSecurePDF(button,item.file);
-    });
-
-    row.append(icon,details,button);
-    return row;
-  }
-
-  function showFiles(filter){
-    cards.innerHTML="";
-
-    const files=allFiles();
-    const filtered=filter==="all"
-      ?files
-      :files.filter(item=>item.type===filter);
-
-    const definition=definitions.find(item=>item.type===filter);
-
-    document.getElementById("listTitle").textContent=definition.name;
-    document.getElementById("listDescription").textContent=filtered.length+" materyal listeleniyor.";
-
-    if(!filtered.length){
-      const empty=document.createElement("div");
-      empty.className="empty";
-      empty.textContent="Bu kategoride henüz materyal bulunmuyor.";
-      cards.appendChild(empty);
-      return;
-    }
-
-    filtered.forEach(item=>cards.appendChild(createFile(item)));
-  }
-
-  definitions.forEach(definition=>{
-    const count=definition.type==="all"
-      ?allFiles().length
-      :allFiles().filter(item=>item.type===definition.type).length;
-
-    const button=document.createElement("button");
-    button.type="button";
-    button.className="tab";
-
-    if(definition.type==="all")button.classList.add("active");
-
-    const label=document.createElement("span");
-    label.textContent=definition.name;
-
-    const number=document.createElement("span");
-    number.className="count";
-    number.textContent=count;
-
-    button.append(label,number);
-
-    button.addEventListener("click",()=>{
-      document.querySelectorAll(".tab").forEach(tab=>tab.classList.remove("active"));
-      button.classList.add("active");
-      showFiles(definition.type);
-    });
-
-    tabs.appendChild(button);
-  });
-
-  showFiles("all");
+    backLink.href = classPage;
 }
+
+
+/* KAYNAKLARI SINIFA GÖRE SEÇ */
+
+function getResources() {
+    if (gradeNumber === "6") {
+        return grade6Resources[section] || null;
+    }
+
+    return null;
+}
+
+const currentResources = validGrade ? getResources() : null;
+
+
+/* KATEGORİLERİ GÖSTER */
+
+const categoryList = document.getElementById("categoryList");
+const fileList = document.getElementById("fileList");
+const fileHeading = document.getElementById("fileHeading");
+
+let activeCategory = "Çalışma Kağıdı";
+
+function renderCategories() {
+    categoryList.innerHTML = "";
+
+    categories.forEach(category => {
+        const button = document.createElement("button");
+
+        button.className =
+            "category-button" +
+            (activeCategory === category ? " active" : "");
+
+        button.textContent = category;
+
+        button.addEventListener("click", () => {
+            activeCategory = category;
+            renderCategories();
+            renderFiles();
+        });
+
+        categoryList.appendChild(button);
+    });
+}
+
+
+/* DOSYALARI GÖSTER */
+
+function renderFiles() {
+    fileList.innerHTML = "";
+    fileHeading.textContent = activeCategory;
+
+    if (!validGrade || !sectionTitle) {
+        fileList.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">⚠️</div>
+                <h3>Sayfa bulunamadı</h3>
+                Bu bağlantı geçerli bir sınıf veya tema içermiyor.
+            </div>
+        `;
+        return;
+    }
+
+    if (!currentResources) {
+        fileList.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">📂</div>
+                <h3>Henüz kaynak eklenmedi</h3>
+                ${gradeNumber}. sınıf için henüz kaynak dosyası yüklenmemiş.
+                Kaynaklar eklendiğinde burada görüntülenecek.
+            </div>
+        `;
+        return;
+    }
+
+    const files = currentResources[activeCategory] || [];
+
+    if (files.length === 0) {
+        fileList.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">📭</div>
+                <h3>Henüz dosya bulunmuyor</h3>
+                Bu kategoride şu anda görüntülenecek bir kaynak yok.
+            </div>
+        `;
+        return;
+    }
+
+    files.forEach(fileName => {
+        const card = document.createElement("div");
+        card.className = "file-card";
+
+        const icon = document.createElement("div");
+        icon.className = "file-icon";
+        icon.textContent = "📄";
+
+        const info = document.createElement("div");
+        info.className = "file-info";
+
+        const name = document.createElement("div");
+        name.className = "file-name";
+        name.textContent = fileName;
+
+        const type = document.createElement("div");
+        type.className = "file-type";
+        type.textContent = "PDF · " + activeCategory;
+
+        info.appendChild(name);
+        info.appendChild(type);
+
+        const button = document.createElement("button");
+        button.className = "open-file";
+        button.textContent = "Aç ↗";
+
+        button.addEventListener("click", () => {
+            openPDF(fileName);
+        });
+
+        card.appendChild(icon);
+        card.appendChild(info);
+        card.appendChild(button);
+
+        fileList.appendChild(card);
+    });
+}
+
+
+/* GİRİŞ MODALI */
+
+const loginModal = document.getElementById("loginModal");
+
+document.getElementById("closeModal").addEventListener("click", () => {
+    loginModal.classList.remove("show");
+});
+
+loginModal.addEventListener("click", event => {
+    if (event.target === loginModal) {
+        loginModal.classList.remove("show");
+    }
+});
+
+
+/* GÜVENLİ PDF AÇMA */
+
+async function openPDF(fileName) {
+
+    /* Diğer sınıflar için 6. sınıf klasörünü kullanma. */
+    if (gradeNumber !== "6") {
+        return;
+    }
+
+    let newTab = null;
+
+    try {
+        const { data, error } = await db.auth.getSession();
+
+        if (error) {
+            throw error;
+        }
+
+        if (!data.session) {
+            loginModal.classList.add("show");
+            return;
+        }
+
+        /*
+          Yeni sekmeyi kullanıcı tıklaması sırasında aç.
+          Böylece tarayıcının açılır pencere engeline takılma
+          ihtimali azaltılır.
+        */
+        newTab = window.open("about:blank", "_blank");
+
+        if (!newTab) {
+            alert("Tarayıcın yeni sekme açılmasını engelledi. Lütfen açılır pencerelere izin ver.");
+            return;
+        }
+
+        const objectPath = "grade-6-cyd/" + fileName + ".pdf";
+
+        const { data: signedData, error: signedError } =
+            await db.storage
+                .from(STORAGE_BUCKET)
+                .createSignedUrl(objectPath, SIGNED_URL_SECONDS);
+
+        if (signedError) {
+            throw signedError;
+        }
+
+        if (!signedData || !signedData.signedUrl) {
+            throw new Error("Güvenli PDF bağlantısı oluşturulamadı.");
+        }
+
+        newTab.location.href = signedData.signedUrl;
+
+    } catch (error) {
+        console.error("PDF açma hatası:", error);
+
+        if (newTab && !newTab.closed) {
+            newTab.close();
+        }
+
+        alert(
+            "PDF açılırken bir hata oluştu. Dosyanın Supabase Storage klasöründe bulunduğunu ve dosya adının doğru olduğunu kontrol et."
+        );
+    }
+}
+
+
+/* İLK YÜKLEME */
+
+renderCategories();
+renderFiles();
+
 </script>
 
 </body>
