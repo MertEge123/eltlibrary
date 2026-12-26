@@ -7,11 +7,7 @@
 <title>ELT Library | English Learning Resources</title>
 
 <style>
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
 :root{
   --navy:#172f50;
@@ -30,10 +26,7 @@ body{
   color:var(--text);
 }
 
-a{
-  text-decoration:none;
-  color:inherit;
-}
+a{text-decoration:none;color:inherit}
 
 /* SIDEBAR */
 .sidebar{
@@ -179,14 +172,14 @@ a{
   font-weight:600;
 }
 
+/* AUTH BUTTONS */
 .topbar-actions{
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:10px;
 }
 
 .auth-btn{
-  position:relative;
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -197,7 +190,6 @@ a{
   font-size:12px;
   font-weight:750;
   letter-spacing:.2px;
-  text-decoration:none;
   white-space:nowrap;
   transition:all .25s ease;
 }
@@ -219,18 +211,165 @@ a{
   border-color:#c99b52;
   background:#faf8f3;
   transform:translateY(-2px);
-  box-shadow:0 5px 13px #172f5012;
 }
 
 .auth-signup:hover{
   background:linear-gradient(135deg,#345f8c,#203d61);
   transform:translateY(-2px);
-  box-shadow:0 7px 16px #172f5030;
 }
 
-.auth-btn:active{
-  transform:translateY(0);
+/* TOP ICONS */
+.top-icon{
+  position:relative;
+  width:39px;
+  height:39px;
+  display:grid;
+  place-items:center;
+  border:1px solid #edf0f4;
+  border-radius:10px;
+  color:#53657a;
+  background:#fff;
+  font-size:19px;
+  transition:.2s;
 }
+
+.top-icon:hover{
+  background:#f5f7fa;
+  color:var(--navy);
+  border-color:#d8bd91;
+}
+
+/* ACCOUNT */
+.account-wrapper{
+  position:relative;
+}
+
+.account-trigger{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  padding:3px;
+}
+
+.account-avatar{
+  width:39px;
+  height:39px;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  background:#294f78;
+  color:white;
+  font-size:17px;
+  font-weight:800;
+  flex-shrink:0;
+}
+
+.account-chevron{
+  color:#8290a0;
+  font-size:19px;
+}
+
+.account-dropdown{
+  display:none;
+  position:absolute;
+  right:0;
+  top:51px;
+  width:300px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  box-shadow:0 12px 35px #172f5020;
+  z-index:50;
+  overflow:hidden;
+}
+
+.account-dropdown.open{display:block}
+
+.account-user{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:17px;
+}
+
+.account-avatar-large{
+  width:43px;
+  height:43px;
+}
+
+.account-user strong{
+  display:block;
+  color:var(--navy);
+  font-size:13px;
+}
+
+.account-user small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:4px;
+  overflow-wrap:anywhere;
+}
+
+.account-status{
+  display:flex;
+  justify-content:space-between;
+  padding:13px 17px;
+  background:#f7f8fa;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.account-status small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-bottom:5px;
+}
+
+.account-status strong{
+  color:var(--navy);
+  font-size:11px;
+}
+
+.account-menu{padding:7px 0}
+
+.account-menu a{
+  display:block;
+  padding:11px 17px;
+  color:#536174;
+  font-size:12px;
+  font-weight:600;
+  transition:.2s;
+}
+
+.account-menu a:hover{
+  background:#f5f6f8;
+  color:var(--navy);
+}
+
+.account-menu .delete-account{color:#c34d4d}
+
+.account-logout{
+  display:block;
+  width:100%;
+  padding:14px 17px;
+  text-align:left;
+  border:0;
+  border-top:1px solid var(--line);
+  background:white;
+  color:#c34d4d;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.account-logout:hover{background:#fff5f5}
+
+.hidden{display:none!important}
 
 /* CONTENT */
 .content{
@@ -351,10 +490,7 @@ a{
   font-weight:800;
 }
 
-.class-info{
-  flex:1;
-  min-width:0;
-}
+.class-info{flex:1;min-width:0}
 
 .class-info h3{
   color:var(--navy);
@@ -387,93 +523,32 @@ a{
 
 /* TABLET */
 @media(max-width:900px){
-  .sidebar{
-    width:220px;
-    padding:23px 13px;
-  }
-
-  .main{
-    margin-left:220px;
-  }
-
-  .content{
-    padding:35px 25px;
-  }
-
-  .topbar{
-    padding:10px 25px;
-  }
+  .sidebar{width:220px;padding:23px 13px}
+  .main{margin-left:220px}
+  .content{padding:35px 25px}
+  .topbar{padding:10px 25px}
 }
 
 /* MOBILE */
 @media(max-width:650px){
-  .sidebar{
-    width:66px;
-    padding:18px 7px;
-  }
-
-  .brand{
-    padding:5px 0 20px;
-    text-align:center;
-  }
-
-  .brand-small{
-    display:none;
-  }
-
-  .brand-name{
-    font-size:0;
-  }
-
+  .sidebar{width:66px;padding:18px 7px}
+  .brand{padding:5px 0 20px;text-align:center}
+  .brand-small{display:none}
+  .brand-name{font-size:0}
   .brand-name:after{
     content:"ELT";
     font-size:17px;
     color:var(--navy);
   }
-
-  .brand-line{
-    margin:10px auto 0;
-    width:23px;
-  }
-
-  .menu-title,
-  .menu-text{
-    display:none;
-  }
-
-  .menu a,
-  .grade-link{
-    justify-content:center;
-    padding:11px 3px;
-  }
-
-  .menu-icon{
-    font-size:19px;
-  }
-
-  .grade-number{
-    width:30px;
-    height:30px;
-  }
-
-  .main{
-    margin-left:66px;
-  }
-
-  .topbar{
-    min-height:58px;
-    padding:9px 10px;
-    gap:5px;
-  }
-
-  .topbar-label{
-    font-size:9px;
-  }
-
-  .topbar-actions{
-    gap:6px;
-  }
-
+  .brand-line{margin:10px auto 0;width:23px}
+  .menu-title,.menu-text{display:none}
+  .menu a,.grade-link{justify-content:center;padding:11px 3px}
+  .menu-icon{font-size:19px}
+  .grade-number{width:30px;height:30px}
+  .main{margin-left:66px}
+  .topbar{min-height:58px;padding:9px 10px;gap:5px}
+  .topbar-label{font-size:9px}
+  .topbar-actions{gap:5px}
   .auth-btn{
     min-width:0;
     height:36px;
@@ -481,54 +556,22 @@ a{
     font-size:10px;
     border-radius:8px;
   }
-
-  .content{
-    padding:23px 13px 38px;
+  .top-icon{width:32px;height:34px;font-size:16px}
+  .account-avatar{width:33px;height:33px}
+  .account-dropdown{
+    width:min(290px,calc(100vw - 85px));
   }
-
-  .welcome{
-    padding:29px 22px;
-    margin-bottom:30px;
-  }
-
-  .welcome h1{
-    font-size:22px;
-  }
-
-  .welcome p{
-    font-size:11px;
-  }
-
-  .welcome:after{
-    right:-150px;
-  }
-
-  .section-heading h2{
-    font-size:16px;
-  }
-
-  .section-heading span{
-    font-size:8px;
-  }
-
-  .class-grid{
-    grid-template-columns:1fr;
-    gap:10px;
-  }
-
-  .class-card{
-    min-height:79px;
-    padding:13px;
-  }
-
-  .class-number{
-    width:41px;
-    height:41px;
-  }
-
-  .class-info h3{
-    font-size:12px;
-  }
+  .content{padding:23px 13px 38px}
+  .welcome{padding:29px 22px;margin-bottom:30px}
+  .welcome h1{font-size:22px}
+  .welcome p{font-size:11px}
+  .welcome:after{right:-150px}
+  .section-heading h2{font-size:16px}
+  .section-heading span{font-size:8px}
+  .class-grid{grid-template-columns:1fr;gap:10px}
+  .class-card{min-height:79px;padding:13px}
+  .class-number{width:41px;height:41px}
+  .class-info h3{font-size:12px}
 }
 </style>
 </head>
@@ -539,7 +582,7 @@ a{
 
   <div class="brand">
     <div class="brand-small">ENGLISH LEARNING PLATFORM</div>
-    <a class="brand-name" href="index.html" style="text-decoration:none">ELT Library</a>
+    <a class="brand-name" href="index.html">ELT Library</a>
     <div class="brand-line"></div>
   </div>
 
@@ -560,7 +603,6 @@ a{
   <div class="menu-title">ELT LIBRARY</div>
 
   <div class="grade-list">
-
     <a class="grade-link" href="grade5-maarif.html">
       <span class="grade-number">5</span>
       <span class="menu-text">5. Sınıf Maarif Model</span>
@@ -600,7 +642,6 @@ a{
       <span class="grade-number">8</span>
       <span class="menu-text">8. Sınıf Çoklu Yabancı Dil</span>
     </a>
-
   </div>
 </aside>
 
@@ -609,10 +650,83 @@ a{
   <header class="topbar">
     <span class="topbar-label">English Learning Resources</span>
 
-  <div class="topbar-actions" id="authButtons">
-  <a href="auth.html" class="auth-btn auth-login">Üye Girişi</a>
-  <a href="auth.html" class="auth-btn auth-signup">Üye Ol</a>
-</div>
+    <!-- Giriş yapmamış kullanıcı -->
+    <div class="topbar-actions" id="loggedOutActions">
+      <a href="auth.html" class="auth-btn auth-login">Üye Girişi</a>
+      <a href="auth.html" class="auth-btn auth-signup">Üye Ol</a>
+    </div>
+
+    <!-- Giriş yapmış kullanıcı -->
+    <div class="topbar-actions hidden" id="loggedInActions">
+
+      <a href="auth.html?section=login-code"
+         class="top-icon" title="Tek kullanımlık giriş kodu">⌁</a>
+
+      <a href="auth.html?section=messages"
+         class="top-icon" title="Mesajlar">✉</a>
+
+      <a href="auth.html?section=notifications"
+         class="top-icon" title="Bildirimler">♧</a>
+
+      <a href="auth.html?section=support"
+         class="top-icon" title="Destek merkezi">☏</a>
+
+      <div class="account-wrapper" id="accountWrapper">
+
+        <button class="account-trigger" id="accountTrigger"
+                type="button" aria-label="Hesap menüsünü aç">
+
+          <span class="account-avatar" id="accountInitial">?</span>
+          <span class="account-chevron">⌄</span>
+        </button>
+
+        <div class="account-dropdown" id="accountDropdown">
+
+          <div class="account-user">
+            <span class="account-avatar account-avatar-large"
+                  id="dropdownInitial">?</span>
+
+            <div>
+              <strong id="dropdownName">Hesabım</strong>
+              <small id="dropdownEmail">Kullanıcı bilgileri</small>
+            </div>
+          </div>
+
+          <div class="account-status">
+            <div>
+              <small>Üyelik türü</small>
+              <strong id="accountType">Üye</strong>
+            </div>
+
+            <div>
+              <small>Hesap durumu</small>
+              <strong>Aktif</strong>
+            </div>
+          </div>
+
+          <div class="account-menu">
+            <a href="auth.html?section=profile">▣ Profil Bilgilerim</a>
+            <a href="auth.html?section=favorites">♥ Favorilerim</a>
+            <a href="auth.html?section=downloads">◉ İndirdiklerim</a>
+            <a href="auth.html?section=password">⚿ Parola Değiştir</a>
+
+            <a href="auth.html?section=students"
+               id="studentsMenu" class="hidden">♟ Öğrencilerim</a>
+
+            <a href="auth.html?section=school">▤ Okul Bilgilerim</a>
+            <a href="auth.html?section=support">☏ Destek Taleplerim</a>
+            <a href="auth.html?section=delete"
+               class="delete-account">♙ Hesabımı Sil</a>
+          </div>
+
+          <button type="button" class="account-logout"
+                  id="accountLogout">
+            ↪ Çıkış Yap
+          </button>
+
+        </div>
+      </div>
+    </div>
   </header>
 
   <main class="content">
@@ -726,7 +840,8 @@ a{
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
-const SUPABASE_URL = "https://einxuvohcmewesdzuufp.supabase.co";
+const SUPABASE_URL =
+  "https://einxuvohcmewesdzuufp.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY =
   "sb_publishable_AZ6E04kpJmu2fuNio9iHQw_iwDzPn9O";
@@ -736,54 +851,138 @@ const client = window.supabase.createClient(
   SUPABASE_PUBLISHABLE_KEY
 );
 
-const authButtons = document.getElementById("authButtons");
+const loggedOutActions =
+  document.getElementById("loggedOutActions");
 
-function showAccountButton() {
-  authButtons.innerHTML = `
-    <a href="auth.html"
-       class="auth-btn auth-signup">
-       Hesabım
-    </a>
-  `;
+const loggedInActions =
+  document.getElementById("loggedInActions");
+
+const accountTrigger =
+  document.getElementById("accountTrigger");
+
+const accountDropdown =
+  document.getElementById("accountDropdown");
+
+const accountWrapper =
+  document.getElementById("accountWrapper");
+
+function showLoggedOut(){
+  loggedOutActions.classList.remove("hidden");
+  loggedInActions.classList.add("hidden");
 }
 
-function showLoginButtons() {
-  authButtons.innerHTML = `
-    <a href="auth.html"
-       class="auth-btn auth-login">
-       Üye Girişi
-    </a>
-
-    <a href="auth.html"
-       class="auth-btn auth-signup">
-       Üye Ol
-    </a>
-  `;
+function showLoggedIn(){
+  loggedOutActions.classList.add("hidden");
+  loggedInActions.classList.remove("hidden");
 }
 
-async function checkLogin() {
-  const { data, error } = await client.auth.getSession();
+accountTrigger.addEventListener("click",function(){
+  accountDropdown.classList.toggle("open");
+});
 
-  if (error) {
-    console.error("Oturum kontrolü:", error.message);
-    showLoginButtons();
-    return;
-  }
-
-  if (data.session) {
-    showAccountButton();
-  } else {
-    showLoginButtons();
-  }
-}
-
-client.auth.onAuthStateChange((event, session) => {
-  if (session) {
-    showAccountButton();
-  } else {
-    showLoginButtons();
+document.addEventListener("click",function(event){
+  if(!accountWrapper.contains(event.target)){
+    accountDropdown.classList.remove("open");
   }
 });
 
-checkLogin();
+async function loadAccount(session){
+  if(!session){
+    showLoggedOut();
+    return;
+  }
+
+  showLoggedIn();
+
+  const user = session.user;
+
+  const {data:profile,error} = await client
+    .from("profiles")
+    .select("full_name,email,account_type,teacher_status,school_name,branch")
+    .eq("id",user.id)
+    .single();
+
+  if(error){
+    console.error("Profil bilgileri alınamadı:",error.message);
+  }
+
+  const name =
+    profile?.full_name ||
+    user.user_metadata?.full_name ||
+    "Kullanıcı";
+
+  const email =
+    profile?.email ||
+    user.email ||
+    "";
+
+  const accountType =
+    profile?.account_type ||
+    user.user_metadata?.requested_role ||
+    "student";
+
+  const initial =
+    name.trim().charAt(0).toLocaleUpperCase("tr-TR") || "?";
+
+  document.getElementById("accountInitial").textContent = initial;
+  document.getElementById("dropdownInitial").textContent = initial;
+  document.getElementById("dropdownName").textContent = name;
+  document.getElementById("dropdownEmail").textContent = email;
+
+  const typeNames = {
+    student:"Öğrenci",
+    teacher:"Öğretmen",
+    admin:"Yönetici"
+  };
+
+  document.getElementById("accountType").textContent =
+    typeNames[accountType] || "Üye";
+
+  const studentsMenu =
+    document.getElementById("studentsMenu");
+
+  if(accountType === "teacher"){
+    studentsMenu.classList.remove("hidden");
+  }else{
+    studentsMenu.classList.add("hidden");
+  }
+}
+
+document.getElementById("accountLogout")
+  .addEventListener("click",async function(){
+
+    const {error} = await client.auth.signOut();
+
+    if(error){
+      alert("Çıkış yapılamadı: " + error.message);
+      return;
+    }
+
+    window.location.href = "index.html";
+  });
+
+async function checkSession(){
+  const {data,error} = await client.auth.getSession();
+
+  if(error){
+    console.error("Oturum kontrolü:",error.message);
+    showLoggedOut();
+    return;
+  }
+
+  await loadAccount(data.session);
+}
+
+client.auth.onAuthStateChange((event,session)=>{
+  if(event === "SIGNED_OUT" || !session){
+    showLoggedOut();
+  }else{
+    loadAccount(session);
+  }
+});
+
+checkSession();
 </script>
+
+</body>
+</html>
