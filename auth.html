@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -6,356 +6,76 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ELT Library | Hesabım</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --navy:#172f50;
-  --blue:#28558b;
-  --bright:#397fe0;
-  --bg:#f3f7fc;
-  --line:#e0e8f2;
-  --muted:#8291a5;
-}
-body{
-  min-height:100vh;
-  font-family:"Segoe UI",Arial,sans-serif;
-  background:var(--bg);
-  color:var(--navy);
-}
-a{text-decoration:none}
-button,input,select,textarea{font:inherit}
-.navbar{
-  min-height:70px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 6%;
-  background:white;
-  border-bottom:1px solid var(--line);
-}
-.logo{font-size:24px;font-weight:850;color:var(--navy)}
-.logo span{color:var(--bright)}
-.home-link{color:var(--blue);font-size:13px;font-weight:700}
-.layout{
-  max-width:1120px;
-  margin:auto;
-  padding:35px 20px 55px;
-}
-.page-heading{margin-bottom:25px}
-.page-heading h1{font-size:27px;margin-bottom:7px}
-.page-heading p{color:var(--muted);font-size:13px;line-height:1.6}
-.message{
-  display:none;
-  padding:13px 15px;
-  border-radius:9px;
-  font-size:13px;
-  line-height:1.6;
-  margin-bottom:18px;
-  overflow-wrap:anywhere;
-}
-.message.show{display:block}
-.message.info{background:#edf4ff;color:#28558b}
-.message.success{background:#eaf8ef;color:#23723d}
-.message.error{background:#fff0ef;color:#a3322b}
-.hidden{display:none!important}
-
-.auth-container{
-  width:100%;
-  max-width:510px;
-  margin:35px auto;
-  background:white;
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:34px;
-  box-shadow:0 12px 40px #142d4e0b;
-}
-.brand-small{
-  text-align:center;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:2px;
-  color:var(--bright);
-  margin-bottom:12px;
-}
+:root{--navy:#172f50;--blue:#28558b;--bright:#397fe0;--bg:#f3f7fc;--line:#e0e8f2;--muted:#8291a5}
+body{min-height:100vh;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--navy)}
+a{text-decoration:none}button,input,select,textarea{font:inherit}
+.navbar{min-height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:white;border-bottom:1px solid var(--line)}
+.logo{font-size:24px;font-weight:850;color:var(--navy)}.logo span{color:var(--bright)}.home-link{color:var(--blue);font-size:13px;font-weight:700}
+.layout{max-width:1120px;margin:auto;padding:35px 20px 55px}
+.message{display:none;padding:13px 15px;border-radius:9px;font-size:13px;line-height:1.6;margin-bottom:18px;overflow-wrap:anywhere}
+.message.show{display:block}.message.info{background:#edf4ff;color:#28558b}.message.success{background:#eaf8ef;color:#23723d}.message.error{background:#fff0ef;color:#a3322b}.hidden{display:none!important}
+.auth-container{width:100%;max-width:510px;margin:35px auto;background:white;border:1px solid var(--line);border-radius:18px;padding:34px;box-shadow:0 12px 40px #142d4e0b}
+.brand-small{text-align:center;font-size:10px;font-weight:800;letter-spacing:2px;color:var(--bright);margin-bottom:12px}
 .auth-container h1{text-align:center;font-size:27px;margin-bottom:9px}
-.subtitle{
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
-  margin-bottom:25px;
-}
-.tabs{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:7px;
-  background:#f0f4fa;
-  padding:5px;
-  border-radius:10px;
-  margin-bottom:24px;
-}
-.tab{
-  border:0;
-  padding:12px;
-  background:transparent;
-  color:#718198;
-  font-weight:700;
-  font-size:13px;
-  border-radius:7px;
-  cursor:pointer;
-}
-.tab.active{
-  background:white;
-  color:var(--navy);
-  box-shadow:0 2px 7px #142d4e12;
-}
+.subtitle{text-align:center;color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:25px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:#f0f4fa;padding:5px;border-radius:10px;margin-bottom:24px}
+.tab{border:0;padding:12px;background:transparent;color:#718198;font-weight:700;font-size:13px;border-radius:7px;cursor:pointer}
+.tab.active{background:white;color:var(--navy);box-shadow:0 2px 7px #142d4e12}
 .field{margin-bottom:15px}
-label{
-  display:block;
-  font-size:12px;
-  font-weight:700;
-  margin-bottom:7px;
-  color:#405570;
-}
-input,select,textarea{
-  display:block;
-  width:100%;
-  border:1px solid #dce5f0;
-  border-radius:9px;
-  padding:13px 14px;
-  font-size:14px;
-  background:white;
-  color:var(--navy);
-  outline:none;
-}
-input:focus,select:focus,textarea:focus{
-  border-color:var(--bright);
-  box-shadow:0 0 0 3px #397fe018;
-}
+label{display:block;font-size:12px;font-weight:700;margin-bottom:7px;color:#405570}
+input,select,textarea{display:block;width:100%;border:1px solid #dce5f0;border-radius:9px;padding:13px 14px;font-size:14px;background:white;color:var(--navy);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--bright);box-shadow:0 0 0 3px #397fe018}
 textarea{min-height:85px;resize:vertical}
-.primary,.secondary{
-  display:block;
-  width:100%;
-  border:0;
-  border-radius:9px;
-  padding:13px 15px;
-  background:var(--navy);
-  color:white;
-  font-weight:750;
-  font-size:13px;
-  cursor:pointer;
-  margin-top:8px;
-  text-align:center;
-}
-.primary:hover{background:var(--blue)}
-.primary:disabled{opacity:.55;cursor:not-allowed}
-.secondary{
-  background:white;
-  color:var(--navy);
-  border:1px solid var(--line);
-}
-.secondary:hover{background:#f4f7fc}
-.switch-text{
-  text-align:center;
-  font-size:12px;
-  color:var(--muted);
-  margin-top:19px;
-}
-.switch-text button{
-  border:0;
-  background:none;
-  color:var(--bright);
-  font-weight:800;
-  cursor:pointer;
-  padding:4px;
-}
-.forgot{
-  display:block;
-  text-align:right;
-  margin-top:-5px;
-  margin-bottom:15px;
-  color:var(--bright);
-  font-size:12px;
-  font-weight:700;
-  cursor:pointer;
-  background:none;
-  border:0;
-  width:100%;
-}
+.primary,.secondary{display:block;width:100%;border:0;border-radius:9px;padding:13px 15px;background:var(--navy);color:white;font-weight:750;font-size:13px;cursor:pointer;margin-top:8px;text-align:center}
+.primary:hover{background:var(--blue)}.primary:disabled{opacity:.55;cursor:not-allowed}
+.secondary{background:white;color:var(--navy);border:1px solid var(--line)}.secondary:hover{background:#f4f7fc}
+.switch-text{text-align:center;font-size:12px;color:var(--muted);margin-top:19px}
+.switch-text button{border:0;background:none;color:var(--bright);font-weight:800;cursor:pointer;padding:4px}
+.forgot{display:block;text-align:right;margin-top:-5px;margin-bottom:15px;color:var(--bright);font-size:12px;font-weight:700;cursor:pointer;background:none;border:0;width:100%}
 .note{font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 15px}
-.panel{
-  padding:20px;
-  border:1px solid var(--line);
-  background:white;
-  border-radius:13px;
-  margin-bottom:16px;
-}
+.panel{padding:20px;border:1px solid var(--line);background:white;border-radius:13px;margin-bottom:16px}
 .panel h3{font-size:15px;margin-bottom:9px}
 .panel p{color:#718198;font-size:12px;line-height:1.8;overflow-wrap:anywhere}
-.status{
-  display:inline-block;
-  margin:10px 0;
-  padding:6px 10px;
-  border-radius:20px;
-  background:#eaf1fd;
-  color:#28558b;
-  font-size:11px;
-  font-weight:800;
-}
-.dashboard-grid{
-  display:grid;
-  grid-template-columns:250px minmax(0,1fr);
-  gap:22px;
-  align-items:start;
-}
-.sidebar{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:17px;
-  position:sticky;
-  top:20px;
-}
-.user-summary{
-  padding:8px 5px 18px;
-  border-bottom:1px solid var(--line);
-  margin-bottom:12px;
-}
-.avatar{
-  width:46px;
-  height:46px;
-  border-radius:12px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:#eaf1fd;
-  color:var(--blue);
-  font-size:20px;
-  font-weight:850;
-  margin-bottom:10px;
-}
+.status{display:inline-block;margin:10px 0;padding:6px 10px;border-radius:20px;background:#eaf1fd;color:#28558b;font-size:11px;font-weight:800}
+.dashboard-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;position:sticky;top:20px}
+.user-summary{padding:8px 5px 18px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.avatar{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#eaf1fd;color:var(--blue);font-size:20px;font-weight:850;margin-bottom:10px}
 .user-summary strong{display:block;font-size:14px}
-.user-summary small{
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-  margin-top:5px;
-  overflow-wrap:anywhere;
-}
-.nav-section-title{
-  color:#9aa7b8;
-  font-size:10px;
-  font-weight:850;
-  letter-spacing:1px;
-  padding:12px 9px 7px;
-}
-.side-link{
-  width:100%;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:11px 10px;
-  border:0;
-  border-radius:8px;
-  background:transparent;
-  color:#526780;
-  font-size:12px;
-  font-weight:700;
-  text-align:left;
-  cursor:pointer;
-  margin:2px 0;
-}
-.side-link:hover,.side-link.active{
-  background:#edf4ff;
-  color:var(--blue);
-}
-.side-link .symbol{
-  width:20px;
-  text-align:center;
-  font-size:15px;
-}
+.user-summary small{display:block;color:var(--muted);font-size:11px;margin-top:5px;overflow-wrap:anywhere}
+.nav-section-title{color:#9aa7b8;font-size:10px;font-weight:850;letter-spacing:1px;padding:12px 9px 7px}
+.side-link{width:100%;display:flex;align-items:center;gap:10px;padding:11px 10px;border:0;border-radius:8px;background:transparent;color:#526780;font-size:12px;font-weight:700;text-align:left;cursor:pointer;margin:2px 0}
+.side-link:hover,.side-link.active{background:#edf4ff;color:var(--blue)}
+.side-link .symbol{width:20px;text-align:center;font-size:15px}
 .content-area{min-width:0}
-.content-title{
-  font-size:20px;
-  margin-bottom:7px;
-}
-.content-description{
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.7;
-  margin-bottom:20px;
-}
-.info-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  padding:13px 0;
-  border-bottom:1px solid #edf1f6;
-  font-size:12px;
-}
-.info-row:last-child{border-bottom:0}
-.info-row span:first-child{color:var(--muted)}
+.content-title{font-size:20px;margin-bottom:7px}
+.content-description{color:var(--muted);font-size:12px;line-height:1.7;margin-bottom:20px}
+.info-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:13px 0;border-bottom:1px solid #edf1f6;font-size:12px}
+.info-row:last-child{border-bottom:0}.info-row span:first-child{color:var(--muted)}
 .info-row strong{overflow-wrap:anywhere;text-align:right}
-.button-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin-top:14px;
-}
-.button-grid a{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  min-height:48px;
-  padding:12px;
-  border-radius:9px;
-  background:var(--navy);
-  color:white;
-  font-size:12px;
-  font-weight:750;
-  text-align:center;
-}
+.button-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.button-grid a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px;border-radius:9px;background:var(--navy);color:white;font-size:12px;font-weight:750;text-align:center}
 .button-grid a:hover{background:var(--blue)}
-.feature-placeholder{
-  padding:23px;
-  border:1px dashed #cbd8e8;
-  background:#f8faff;
-  border-radius:12px;
-  text-align:center;
-}
-.feature-placeholder .feature-icon{
-  font-size:27px;
-  margin-bottom:10px;
-}
+.feature-placeholder{padding:23px;border:1px dashed #cbd8e8;background:#f8faff;border-radius:12px;text-align:center}
+.feature-placeholder .feature-icon{font-size:27px;margin-bottom:10px}
 .feature-placeholder h3{font-size:15px;margin-bottom:8px}
-.feature-placeholder p{
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.8;
-}
-.footer{
-  text-align:center;
-  color:#94a1b2;
-  font-size:11px;
-  padding:0 15px 25px;
-}
-@media(max-width:760px){
-  .dashboard-grid{grid-template-columns:1fr}
-  .sidebar{position:static}
-  .navbar{padding:0 18px}
-  .layout{padding:25px 14px 40px}
-}
-@media(max-width:520px){
-  .auth-container{padding:25px 19px}
-  .logo{font-size:21px}
-  .auth-container h1{font-size:24px}
-  .button-grid{grid-template-columns:1fr}
-}
+.feature-placeholder p{color:var(--muted);font-size:12px;line-height:1.8}
+.data-list{display:grid;gap:10px}
+.data-item{background:white;border:1px solid var(--line);border-radius:11px;padding:15px}
+.data-item h3{font-size:14px;margin-bottom:6px;overflow-wrap:anywhere}
+.data-item p{font-size:12px;color:#718198;line-height:1.65;overflow-wrap:anywhere}
+.data-item .meta{font-size:11px;color:#94a1b2;margin-top:8px}
+.inline-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.small-button{border:1px solid var(--line);background:white;color:var(--navy);border-radius:7px;padding:8px 11px;font-size:11px;font-weight:700;cursor:pointer}
+.small-button.danger{color:#a3322b;border-color:#f0d5d2}
+.empty-state{padding:22px;text-align:center;background:#f8faff;border:1px dashed #cbd8e8;border-radius:11px;color:var(--muted);font-size:12px;line-height:1.8}
+.footer{text-align:center;color:#94a1b2;font-size:11px;padding:0 15px 25px}
+@media(max-width:760px){.dashboard-grid{grid-template-columns:1fr}.sidebar{position:static}.navbar{padding:0 18px}.layout{padding:25px 14px 40px}}
+@media(max-width:520px){.auth-container{padding:25px 19px}.logo{font-size:21px}.auth-container h1{font-size:24px}.button-grid{grid-template-columns:1fr}.info-row{align-items:flex-start}.info-row strong{max-width:65%}}
 </style>
 </head>
-
 <body>
 
 <header class="navbar">
@@ -364,10 +84,8 @@ textarea{min-height:85px;resize:vertical}
 </header>
 
 <main class="layout">
-
 <div id="message" class="message"></div>
 
-<!-- GİRİŞ VE KAYIT -->
 <section id="authArea" class="auth-container">
   <div class="brand-small">ENGLISH LEARNING PLATFORM</div>
   <h1 id="pageTitle">Hoş Geldin!</h1>
@@ -446,7 +164,6 @@ textarea{min-height:85px;resize:vertical}
   </form>
 </section>
 
-<!-- ŞİFRE KURTARMA -->
 <section id="recoveryArea" class="auth-container hidden">
   <div class="brand-small">ELT LIBRARY</div>
   <h1>Yeni Şifre Oluştur</h1>
@@ -460,7 +177,6 @@ textarea{min-height:85px;resize:vertical}
   </form>
 </section>
 
-<!-- HESAP PANELİ -->
 <section id="dashboard" class="hidden">
   <div class="page-heading">
     <h1>Hesabım</h1>
@@ -468,7 +184,6 @@ textarea{min-height:85px;resize:vertical}
   </div>
 
   <div class="dashboard-grid">
-
     <aside class="sidebar">
       <div class="user-summary">
         <div class="avatar" id="userAvatar">E</div>
@@ -477,61 +192,34 @@ textarea{min-height:85px;resize:vertical}
       </div>
 
       <div class="nav-section-title">HESABIM</div>
-      <button class="side-link active" data-section="overview">
-        <span class="symbol">⌂</span> Genel Bakış
-      </button>
-      <button class="side-link" data-section="profile">
-        <span class="symbol">♙</span> Profil Bilgilerim
-      </button>
-      <button class="side-link" data-section="school">
-        <span class="symbol">⌂</span> Okul Bilgilerim
-      </button>
-      <button class="side-link" data-section="password">
-        <span class="symbol">♢</span> Şifre ve Güvenlik
-      </button>
+      <button class="side-link active" data-section="overview"><span class="symbol">⌂</span> Genel Bakış</button>
+      <button class="side-link" data-section="profile"><span class="symbol">♙</span> Profil Bilgilerim</button>
+      <button class="side-link" data-section="school"><span class="symbol">⌂</span> Okul Bilgilerim</button>
+      <button class="side-link" data-section="password"><span class="symbol">♢</span> Şifre ve Güvenlik</button>
 
       <div class="nav-section-title">KÜTÜPHANEM</div>
-      <button class="side-link" data-section="downloads">
-        <span class="symbol">⇩</span> İndirmelerim
-      </button>
-      <button class="side-link" data-section="favorites">
-        <span class="symbol">♡</span> Favorilerim
-      </button>
+      <button class="side-link" data-section="downloads"><span class="symbol">⇩</span> İndirmelerim</button>
+      <button class="side-link" data-section="favorites"><span class="symbol">♡</span> Favorilerim</button>
 
       <div id="teacherMenu" class="hidden">
         <div class="nav-section-title">ÖĞRETMEN</div>
-        <button class="side-link" data-section="students">
-          <span class="symbol">♧</span> Öğrencilerim
-        </button>
+        <button class="side-link" data-section="students"><span class="symbol">♧</span> Öğrencilerim</button>
       </div>
 
       <div class="nav-section-title">İLETİŞİM</div>
-      <button class="side-link" data-section="notifications">
-        <span class="symbol">♧</span> Bildirimler
-      </button>
-      <button class="side-link" data-section="messages">
-        <span class="symbol">✉</span> Mesajlarım
-      </button>
-      <button class="side-link" data-section="support">
-        <span class="symbol">☏</span> Destek Merkezi
-      </button>
+      <button class="side-link" data-section="notifications"><span class="symbol">♧</span> Bildirimler</button>
+      <button class="side-link" data-section="messages"><span class="symbol">✉</span> Mesajlarım</button>
+      <button class="side-link" data-section="support"><span class="symbol">☏</span> Destek Merkezi</button>
 
       <div class="nav-section-title">DİĞER</div>
-      <button class="side-link" data-section="one-time">
-        <span class="symbol">⌁</span> Tek Kullanımlık Kod
-      </button>
-      <button class="side-link" data-section="delete">
-        <span class="symbol">♧</span> Hesabımı Sil
-      </button>
-      <button class="side-link" id="logoutButton">
-        <span class="symbol">↪</span> Çıkış Yap
-      </button>
+      <button class="side-link" data-section="one-time"><span class="symbol">⌁</span> Tek Kullanımlık Kod</button>
+      <button class="side-link" data-section="delete"><span class="symbol">♧</span> Hesabımı Sil</button>
+      <button class="side-link" id="logoutButton"><span class="symbol">↪</span> Çıkış Yap</button>
     </aside>
 
     <div class="content-area" id="contentArea"></div>
   </div>
 </section>
-
 </main>
 
 <footer class="footer">ELT Library © 2026 · Learn English, Explore More.</footer>
@@ -541,11 +229,7 @@ const SUPABASE_URL="https://einxuvohcmewesdzuufp.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_AZ6E04kpJmu2fuNio9iHQw_iwDzPn9O";
 const SITE_URL="https://mertege123.github.io/eltlibrary/";
 
-let client=null;
-let currentUser=null;
-let currentProfile=null;
-let dashboardRequest=null;
-
+let client=null,currentUser=null,currentProfile=null,dashboardRequest=null;
 const $=id=>document.getElementById(id);
 
 function showMessage(message,type="info"){
@@ -574,6 +258,11 @@ function setBusy(form,busy){
     button.textContent=button.dataset.original||button.textContent;
   }
 }
+function formatDate(value){
+  if(!value)return "";
+  const d=new Date(value);
+  return Number.isNaN(d.getTime())?"":d.toLocaleString("tr-TR");
+}
 function showTab(tab){
   clearMessage();
   const login=tab==="login";
@@ -582,15 +271,13 @@ function showTab(tab){
   $("loginTab").classList.toggle("active",login);
   $("registerTab").classList.toggle("active",!login);
   $("pageTitle").textContent=login?"Hoş Geldin!":"ELT Library'ye Katıl";
-  $("pageSubtitle").textContent=login
-    ?"Hesabına giriş yaparak kaynaklarına ulaş."
-    :"Ücretsiz hesabını oluştur.";
+  $("pageSubtitle").textContent=login?"Hesabına giriş yaparak kaynaklarına ulaş.":"Ücretsiz hesabını oluştur.";
 }
 function updateTeacherFields(){
-  const isTeacher=$("accountChoice").value==="teacher";
-  $("teacherFields").classList.toggle("hidden",!isTeacher);
-  $("applicationSchool").required=isTeacher;
-  $("applicationBranch").required=isTeacher;
+  const yes=$("accountChoice").value==="teacher";
+  $("teacherFields").classList.toggle("hidden",!yes);
+  $("applicationSchool").required=yes;
+  $("applicationBranch").required=yes;
 }
 
 $("loginTab").onclick=()=>showTab("login");
@@ -604,7 +291,6 @@ $("registerForm").addEventListener("submit",async event=>{
   event.preventDefault();
   clearMessage();
   if(!client)return showMessage("Supabase bağlantısı kurulamadı.","error");
-
   const form=event.currentTarget;
   setBusy(form,true);
 
@@ -624,31 +310,25 @@ $("registerForm").addEventListener("submit",async event=>{
       if(!school||!branch)throw new Error("Öğretmen başvurusu için okul adı ve branş zorunludur.");
       application={
         school_name:school,
-        branch:branch,
+        branch,
         experience:$("applicationExperience").value.trim()||null,
         application_note:$("applicationNote").value.trim()||null
       };
     }
 
     const {data,error}=await client.auth.signUp({
-      email,
-      password,
+      email,password,
       options:{data:{full_name:fullName,requested_role:requestedRole}}
     });
     if(error)throw error;
 
     if(data.session&&data.user){
       if(requestedRole==="teacher"){
-        const {error:applicationError}=await client
-          .from("teacher_applications")
-          .insert({user_id:data.user.id,...application});
-
-        if(applicationError){
-          showMessage("Hesabın oluşturuldu ancak öğretmen başvurusu kaydedilemedi: "+applicationError.message,"error");
-          await loadDashboard(data.user);
-          return;
-        }
-        showMessage("Hesabın ve öğretmen başvurun oluşturuldu! Yönetici onayı bekleniyor.","success");
+        const {error:e}=await client.from("teacher_applications").insert({
+          user_id:data.user.id,...application
+        });
+        if(e)showMessage("Hesabın oluşturuldu ancak öğretmen başvurusu kaydedilemedi: "+e.message,"error");
+        else showMessage("Hesabın ve öğretmen başvurun oluşturuldu! Yönetici onayı bekleniyor.","success");
       }else{
         showMessage("Öğrenci hesabın oluşturuldu! Hoş geldin.","success");
       }
@@ -669,7 +349,6 @@ $("loginForm").addEventListener("submit",async event=>{
   event.preventDefault();
   clearMessage();
   if(!client)return showMessage("Supabase bağlantısı kurulamadı.","error");
-
   const form=event.currentTarget;
   setBusy(form,true);
   try{
@@ -686,13 +365,12 @@ $("loginForm").addEventListener("submit",async event=>{
   }
 });
 
-/* ŞİFRE SIFIRLAMA E-POSTASI */
+/* ŞİFRE SIFIRLAMA */
 $("forgotButton").onclick=async()=>{
   clearMessage();
   if(!client)return showMessage("Supabase bağlantısı kurulamadı.","error");
   const email=$("loginEmail").value.trim();
   if(!email)return showMessage("Önce e-posta adresini yaz.","error");
-
   try{
     const {error}=await client.auth.resetPasswordForEmail(email,{
       redirectTo:SITE_URL+"auth.html"
@@ -704,7 +382,7 @@ $("forgotButton").onclick=async()=>{
   }
 };
 
-/* ŞİFRE KURTARMA */
+/* YENİ ŞİFRE */
 $("recoveryForm").addEventListener("submit",async event=>{
   event.preventDefault();
   const form=event.currentTarget;
@@ -723,126 +401,88 @@ $("recoveryForm").addEventListener("submit",async event=>{
   }
 });
 
-/* ÖĞRETMEN BAŞVURUSU */
-function renderApplicationForm(user){
-  const area=$("applicationArea");
-  area.innerHTML=`
-    <div class="panel">
-      <h3>Öğretmen başvurunu tamamla</h3>
-      <p>Öğretmen hesabı seçerek kayıt olduğun için başvuru bilgilerini burada tamamlayabilirsin.</p>
-      <form id="applicationForm" style="margin-top:15px">
-        <div class="field">
-          <label for="applicationSchool">Okul adı</label>
-          <input id="applicationSchool" required maxlength="150">
-        </div>
-        <div class="field">
-          <label for="applicationBranch">Branş</label>
-          <input id="applicationBranch" required maxlength="100" placeholder="Örneğin: İngilizce">
-        </div>
-        <div class="field">
-          <label for="applicationExperience">Mesleki deneyim (isteğe bağlı)</label>
-          <input id="applicationExperience" maxlength="150">
-        </div>
-        <div class="field">
-          <label for="applicationNote">Ek bilgi (isteğe bağlı)</label>
-          <textarea id="applicationNote" maxlength="1000"></textarea>
-        </div>
-        <button class="primary" type="submit">Başvuruyu Gönder</button>
-      </form>
-    </div>`;
-
-  $("applicationForm").addEventListener("submit",async event=>{
-    event.preventDefault();
-    const form=event.currentTarget;
-    setBusy(form,true);
-    try{
-      const {error}=await client.from("teacher_applications").insert({
-        user_id:user.id,
-        school_name:$("applicationSchool").value.trim(),
-        branch:$("applicationBranch").value.trim(),
-        experience:$("applicationExperience").value.trim()||null,
-        application_note:$("applicationNote").value.trim()||null
-      });
-      if(error)throw error;
-      showMessage("Öğretmen başvurun alındı! Yönetici onayı bekleniyor.","success");
-      await loadDashboard(user);
-    }catch(error){
-      showMessage("Başvuru gönderilemedi: "+error.message,"error");
-    }finally{
-      setBusy(form,false);
-    }
-  });
+/* PROFİL VE MENÜ */
+function updateSidebar(){
+  const name=currentProfile?.full_name||"Kullanıcı";
+  $("sidebarName").textContent=name;
+  $("sidebarEmail").textContent=currentUser?.email||"";
+  $("userAvatar").textContent=name.trim().charAt(0).toLocaleUpperCase("tr-TR")||"U";
+  $("teacherMenu").classList.toggle("hidden",!["teacher","admin"].includes(currentProfile?.account_type));
+}
+async function refreshProfile(){
+  const {data,error}=await client.from("profiles")
+    .select("full_name,email,account_type,teacher_status,school_name,branch")
+    .eq("id",currentUser.id).single();
+  if(error)throw error;
+  currentProfile=data;
+  updateSidebar();
 }
 
-/* HESAP ÖZETİ */
+/* GENEL BAKIŞ */
 function renderOverview(){
-  const profile=currentProfile;
-  const role=profile.account_type==="admin"?"Yönetici":
-    profile.account_type==="teacher"?"Öğretmen":"Öğrenci";
+  const p=currentProfile;
+  const role=p.account_type==="admin"?"Yönetici":
+    p.account_type==="teacher"?"Öğretmen":"Öğrenci";
 
   $("contentArea").innerHTML=`
     <h2 class="content-title">Genel Bakış</h2>
     <p class="content-description">Hesabının genel durumunu buradan takip edebilirsin.</p>
-
     <div class="panel">
-      <h3>Hoş geldin, ${escapeHTML(profile.full_name||"Kullanıcı")}!</h3>
+      <h3>Hoş geldin, ${escapeHTML(p.full_name||"Kullanıcı")}!</h3>
       <p>ELT Library hesabınla ilgili temel bilgiler aşağıda yer alıyor.</p>
-      <div class="info-row"><span>Ad Soyad</span><strong>${escapeHTML(profile.full_name||"-")}</strong></div>
+      <div class="info-row"><span>Ad Soyad</span><strong>${escapeHTML(p.full_name||"-")}</strong></div>
       <div class="info-row"><span>E-posta</span><strong>${escapeHTML(currentUser.email||"-")}</strong></div>
       <div class="info-row"><span>Hesap türü</span><strong>${role}</strong></div>
       <div class="info-row"><span>Hesap durumu</span><strong>Aktif</strong></div>
     </div>
-
     <div class="panel">
       <h3>Hızlı İşlemler</h3>
       <div class="button-grid">
         <a href="index.html">Kaynaklara Git</a>
-        <a href="javascript:void(0)" data-go="profile">Profilimi Düzenle</a>
-        <a href="javascript:void(0)" data-go="password">Şifremi Değiştir</a>
-        <a href="javascript:void(0)" data-go="support">Destek Merkezi</a>
+        <a href="#" data-go="profile">Profilimi Düzenle</a>
+        <a href="#" data-go="password">Şifremi Değiştir</a>
+        <a href="#" data-go="support">Destek Merkezi</a>
       </div>
     </div>
-
-    ${profile.account_type==="admin"?`
+    ${p.account_type==="admin"?`
       <div class="panel">
         <h3>Yönetici İşlemleri</h3>
         <p>Yönetici paneline buradan ulaşabilirsin.</p>
         <a class="primary" href="admin.html">Yönetici Panelini Aç</a>
       </div>`:""}
-
-    ${profile.account_type==="teacher"&&profile.teacher_status==="approved"?`
+    ${p.account_type==="teacher"&&p.teacher_status==="approved"?`
       <div class="panel">
         <h3>Öğretmen hesabın aktif!</h3>
         <span class="status">ÖĞRETMEN HESABI ONAYLANDI</span>
         <p>Öğretmen özelliklerine erişebilirsin.</p>
         <a class="primary" href="defter-doldur.html">Defter Doldur'a Git →</a>
       </div>`:""}
-
-    ${profile.account_type==="teacher"&&profile.teacher_status==="pending"?`
+    ${p.account_type==="teacher"&&p.teacher_status==="pending"?`
       <div class="panel">
         <h3>Öğretmen başvurun inceleniyor</h3>
         <span class="status">ONAY BEKLİYOR</span>
         <p>Başvurun yönetici tarafından değerlendirilecek.</p>
       </div>`:""}
-
-    ${profile.account_type==="teacher"&&profile.teacher_status==="rejected"?`
+    ${p.account_type==="teacher"&&p.teacher_status==="rejected"?`
       <div class="panel">
         <h3>Başvuru sonucu</h3>
         <span class="status">ONAYLANMADI</span>
         <p>Öğretmen başvurun onaylanmadı. Gerekirse yöneticiyle iletişime geçebilirsin.</p>
       </div>`:""}
   `;
-  $("contentArea").querySelectorAll("[data-go]").forEach(button=>{
-    button.addEventListener("click",()=>openSection(button.dataset.go));
+  $("contentArea").querySelectorAll("[data-go]").forEach(a=>{
+    a.addEventListener("click",e=>{
+      e.preventDefault();
+      openSection(a.dataset.go);
+    });
   });
 }
 
-/* PROFİL DÜZENLEME */
+/* PROFİL BİLGİLERİ */
 function renderProfile(){
   $("contentArea").innerHTML=`
     <h2 class="content-title">Profil Bilgilerim</h2>
     <p class="content-description">Adını ve e-posta adresini buradan yönetebilirsin.</p>
-
     <div class="panel">
       <form id="profileForm">
         <div class="field">
@@ -853,48 +493,41 @@ function renderProfile(){
           <label for="editEmail">E-posta adresi</label>
           <input id="editEmail" type="email" required value="${escapeHTML(currentUser.email||"")}">
         </div>
-        <p class="note">E-posta değişikliğinde Supabase güvenlik ayarlarına bağlı olarak yeni adresine doğrulama e-postası gönderilebilir.</p>
+        <p class="note">E-posta değişikliğinde yeni adresine doğrulama e-postası gönderilebilir.</p>
         <button class="primary" type="submit">Bilgilerimi Kaydet</button>
       </form>
     </div>
   `;
 
-  $("profileForm").addEventListener("submit",async event=>{
-    event.preventDefault();
-    const form=event.currentTarget;
-    setBusy(form,true);
+  $("profileForm").onsubmit=async e=>{
+    e.preventDefault();
+    const f=e.currentTarget;
+    setBusy(f,true);
     try{
       const name=$("editName").value.trim();
       const email=$("editEmail").value.trim();
+      if(name.length<2)throw Error("Ad ve soyad en az 2 karakter olmalı.");
 
-      if(name.length<2)throw new Error("Ad ve soyad en az 2 karakter olmalı.");
-
-      const {error:profileError}=await client.from("profiles")
-        .update({full_name:name})
-        .eq("id",currentUser.id);
-      if(profileError)throw profileError;
+      const {error:pe}=await client.from("profiles")
+        .update({full_name:name}).eq("id",currentUser.id);
+      if(pe)throw pe;
 
       const updates={data:{full_name:name}};
       if(email!==currentUser.email)updates.email=email;
+      const {error:ae}=await client.auth.updateUser(updates);
+      if(ae)throw ae;
 
-      const {error:authError}=await client.auth.updateUser(updates);
-      if(authError)throw authError;
-
-      showMessage(
-        email!==currentUser.email
-          ?"Profilin güncellendi. E-posta değişikliği için doğrulama gerekebilir."
-          :"Profil bilgilerin güncellendi.",
-        "success"
-      );
-
+      showMessage(email!==currentUser.email?
+        "Profilin güncellendi. E-posta değişikliği için doğrulama gerekebilir.":
+        "Profil bilgilerin güncellendi.","success");
       await refreshProfile();
       renderProfile();
-    }catch(error){
-      showMessage("Profil güncellenemedi: "+error.message,"error");
+    }catch(err){
+      showMessage("Profil güncellenemedi: "+err.message,"error");
     }finally{
-      setBusy(form,false);
+      setBusy(f,false);
     }
-  });
+  };
 }
 
 /* OKUL BİLGİLERİ */
@@ -902,7 +535,6 @@ function renderSchool(){
   $("contentArea").innerHTML=`
     <h2 class="content-title">Okul Bilgilerim</h2>
     <p class="content-description">Profilinde kayıtlı okul ve branş bilgilerini düzenleyebilirsin.</p>
-
     <div class="panel">
       <form id="schoolForm">
         <div class="field">
@@ -918,29 +550,28 @@ function renderSchool(){
     </div>
   `;
 
-  $("schoolForm").addEventListener("submit",async event=>{
-    event.preventDefault();
-    const form=event.currentTarget;
-    setBusy(form,true);
+  $("schoolForm").onsubmit=async e=>{
+    e.preventDefault();
+    const f=e.currentTarget;
+    setBusy(f,true);
     try{
       const {error}=await client.from("profiles").update({
         school_name:$("schoolName").value.trim()||null,
         branch:$("schoolBranch").value.trim()||null
       }).eq("id",currentUser.id);
-
       if(error)throw error;
       await refreshProfile();
-      showMessage("Okul bilgilerinin kaydedilmesi tamamlandı.","success");
+      showMessage("Okul bilgilerin kaydedildi.","success");
       renderSchool();
-    }catch(error){
-      showMessage("Okul bilgileri kaydedilemedi: "+error.message,"error");
+    }catch(err){
+      showMessage("Okul bilgileri kaydedilemedi: "+err.message,"error");
     }finally{
-      setBusy(form,false);
+      setBusy(f,false);
     }
-  });
+  };
 }
 
-/* ŞİFRE DEĞİŞTİRME */
+/* ŞİFRE VE GÜVENLİK */
 function renderPassword(){
   $("contentArea").innerHTML=`
     <h2 class="content-title">Şifre ve Güvenlik</h2>
@@ -960,152 +591,489 @@ function renderPassword(){
     </div>
   `;
 
-  $("passwordForm").addEventListener("submit",async event=>{
-    event.preventDefault();
-    const form=event.currentTarget;
-    setBusy(form,true);
+  $("passwordForm").onsubmit=async e=>{
+    e.preventDefault();
+    const f=e.currentTarget;
+    setBusy(f,true);
     try{
-      const password=$("changePassword").value;
-      const confirm=$("confirmPassword").value;
-
-      if(password.length<8)throw new Error("Şifre en az 8 karakter olmalı.");
-      if(password!==confirm)throw new Error("Şifreler birbiriyle eşleşmiyor.");
-
-      const {error}=await client.auth.updateUser({password});
+      const pw=$("changePassword").value;
+      if(pw.length<8)throw Error("Şifre en az 8 karakter olmalı.");
+      if(pw!==$("confirmPassword").value)throw Error("Şifreler birbiriyle eşleşmiyor.");
+      const {error}=await client.auth.updateUser({password:pw});
       if(error)throw error;
-
-      form.reset();
+      f.reset();
       showMessage("Şifren başarıyla güncellendi.","success");
-    }catch(error){
-      showMessage(error.message||"Şifre güncellenemedi.","error");
+    }catch(err){
+      showMessage(err.message,"error");
     }finally{
-      setBusy(form,false);
+      setBusy(f,false);
     }
+  };
+}
+
+function renderEmpty(title,desc){
+  $("contentArea").innerHTML=`
+    <h2 class="content-title">${title}</h2>
+    <p class="content-description">${desc}</p>
+    <div class="empty-state">Henüz burada gösterilecek kayıt yok.</div>
+  `;
+}
+
+/* FAVORİLER */
+async function renderFavorites(){
+  $("contentArea").innerHTML=`
+    <h2 class="content-title">Favorilerim</h2>
+    <p class="content-description">Kaydettiğin kaynaklar burada listelenir.</p>
+    <p class="note">Favorilere kaynak eklemek için kaynak sayfalarında ayrıca favori düğmesi bağlantısı kurulmalıdır.</p>
+    <div id="favoriteList" class="data-list">Yükleniyor...</div>
+  `;
+
+  const {data,error}=await client.from("favorites")
+    .select("id,resource_name,resource_path,created_at")
+    .eq("user_id",currentUser.id).order("created_at",{ascending:false});
+  if(error)throw error;
+
+  const list=$("favoriteList");
+  if(!data.length){
+    list.innerHTML='<div class="empty-state">Henüz favori kaynağın yok.</div>';
+    return;
+  }
+
+  list.innerHTML=data.map(x=>`
+    <article class="data-item">
+      <h3>${escapeHTML(x.resource_name)}</h3>
+      <p>${escapeHTML(x.resource_path)}</p>
+      <div class="meta">${formatDate(x.created_at)}</div>
+      <div class="inline-actions">
+        <a class="small-button" href="${escapeHTML(x.resource_path)}" target="_blank" rel="noopener">Kaynağı Aç</a>
+        <button class="small-button danger" data-remove-favorite="${x.id}">Favorilerden Kaldır</button>
+      </div>
+    </article>
+  `).join("");
+
+  list.querySelectorAll("[data-remove-favorite]").forEach(b=>{
+    b.onclick=async()=>{
+      if(!confirm("Bu kaynağı favorilerinden kaldırmak istiyor musun?"))return;
+      const {error:e}=await client.from("favorites").delete()
+        .eq("id",b.dataset.removeFavorite).eq("user_id",currentUser.id);
+      if(e)showMessage("Favori kaldırılamadı: "+e.message,"error");
+      else{
+        showMessage("Favorilerden kaldırıldı.","success");
+        await renderFavorites();
+      }
+    };
   });
 }
 
-/* HENÜZ VERİTABANI GEREKTİREN BÖLÜMLER */
-const featureInfo={
-  downloads:{
-    title:"İndirmelerim",
-    icon:"⇩",
-    description:"Daha önce indirdiğin çalışma kâğıtlarını ve diğer kaynakları burada görebileceksin.",
-    detail:"İndirme geçmişinin gösterilebilmesi için indirme kayıtlarının Supabase'de saklanması gerekiyor."
-  },
-  favorites:{
-    title:"Favorilerim",
-    icon:"♡",
-    description:"Beğendiğin ve daha sonra tekrar ulaşmak istediğin kaynaklar burada listelenecek.",
-    detail:"Favori kaynakların kullanıcı hesabınla eşleştirilmesi için favoriler tablosu gerekiyor."
-  },
-  notifications:{
-    title:"Bildirimler",
-    icon:"♧",
-    description:"Hesabınla ve ELT Library ile ilgili duyurular burada gösterilecek.",
-    detail:"Bildirimlerin kaydedilmesi ve okunma durumlarının takip edilmesi için veritabanı altyapısı gerekiyor."
-  },
-  messages:{
-    title:"Mesajlarım",
-    icon:"✉",
-    description:"Sana gönderilen mesajları bu bölümden takip edebileceksin.",
-    detail:"Mesajlaşma sistemi henüz veritabanına bağlanmadı."
-  },
-  support:{
-    title:"Destek Merkezi",
-    icon:"☏",
-    description:"Bir sorun yaşadığında destek talebi oluşturabileceğin ve önceki taleplerini görebileceğin alan.",
-    detail:"Destek taleplerinin gönderilmesi ve yanıtların görüntülenmesi için güvenli bir destek sistemi gerekiyor."
-  },
-  students:{
-    title:"Öğrencilerim",
-    icon:"♧",
-    description:"Öğretmen hesabına bağlı öğrencileri bu bölümde yönetebileceksin.",
-    detail:"Öğrenci bağlantıları ve öğretmen yetkilendirmeleri için ayrı bir sistem kurulması gerekiyor."
-  },
-  "one-time":{
-    title:"Tek Kullanımlık Kod",
-    icon:"⌁",
-    description:"Tek kullanımlık giriş kodu, hesabına şifre girmeden güvenli şekilde giriş yapmanı sağlayacak.",
-    detail:"Kodun 5 dakika sonra sona ermesi ve yalnızca bir kez kullanılabilmesi için sunucu tarafında çalışan güvenli bir fonksiyon gerekiyor. Bu özellik henüz etkin değil."
-  },
-  delete:{
-    title:"Hesabımı Sil",
-    icon:"♧",
-    description:"Hesabını kalıcı olarak silme işlemi bu bölümden yapılabilecek.",
-    detail:"Hesap silme işlemi kullanıcı oturumuyla doğrudan yapılmamalı. Güvenli sunucu tarafı doğrulaması ve ilişkili verilerin yönetimi gerekiyor."
+/* İNDİRMELER */
+async function renderDownloads(){
+  $("contentArea").innerHTML=`
+    <h2 class="content-title">İndirmelerim</h2>
+    <p class="content-description">İndirme geçmişindeki kaynaklar burada listelenir.</p>
+    <div id="downloadList" class="data-list">Yükleniyor...</div>
+  `;
+
+  const {data,error}=await client.from("downloads")
+    .select("id,resource_name,resource_path,downloaded_at")
+    .eq("user_id",currentUser.id).order("downloaded_at",{ascending:false});
+  if(error)throw error;
+
+  const list=$("downloadList");
+  if(!data.length){
+    list.innerHTML='<div class="empty-state">Henüz kaydedilmiş indirme geçmişin yok. İndirme kayıtları kaynak sayfalarına ayrıca bağlanmalıdır.</div>';
+    return;
   }
-};
 
-function renderFeature(section){
-  const item=featureInfo[section];
-  if(!item)return renderOverview();
+  list.innerHTML=data.map(x=>`
+    <article class="data-item">
+      <h3>${escapeHTML(x.resource_name)}</h3>
+      <p>${escapeHTML(x.resource_path)}</p>
+      <div class="meta">${formatDate(x.downloaded_at)}</div>
+      <div class="inline-actions">
+        <a class="small-button" href="${escapeHTML(x.resource_path)}" target="_blank" rel="noopener">Kaynağı Aç</a>
+      </div>
+    </article>
+  `).join("");
+}
 
-  if(section==="students"&&currentProfile.account_type!=="teacher"&&currentProfile.account_type!=="admin"){
-    showMessage("Bu bölüm yalnızca öğretmen hesaplarına açıktır.","error");
-    openSection("overview");
+/* BİLDİRİMLER */
+async function renderNotifications(){
+  $("contentArea").innerHTML=`
+    <h2 class="content-title">Bildirimler</h2>
+    <p class="content-description">Hesabına gönderilen duyuruları buradan takip edebilirsin.</p>
+    <div id="notificationList" class="data-list">Yükleniyor...</div>
+  `;
+
+  const {data,error}=await client.from("notifications")
+    .select("id,title,message,is_read,created_at")
+    .eq("user_id",currentUser.id).order("created_at",{ascending:false});
+  if(error)throw error;
+
+  const list=$("notificationList");
+  if(!data.length){
+    list.innerHTML='<div class="empty-state">Henüz bildirimin yok.</div>';
+    return;
+  }
+
+  list.innerHTML=data.map(x=>`
+    <article class="data-item">
+      <h3>${escapeHTML(x.title)} ${x.is_read?"":'<span class="status">YENİ</span>'}</h3>
+      <p>${escapeHTML(x.message)}</p>
+      <div class="meta">${formatDate(x.created_at)}</div>
+      ${x.is_read?"":`
+        <div class="inline-actions">
+          <button class="small-button" data-read-notification="${x.id}">Okundu olarak işaretle</button>
+        </div>`}
+    </article>
+  `).join("");
+
+  list.querySelectorAll("[data-read-notification]").forEach(b=>{
+    b.onclick=async()=>{
+      const {error:e}=await client.from("notifications").update({is_read:true})
+        .eq("id",b.dataset.readNotification).eq("user_id",currentUser.id);
+      if(e)showMessage("Bildirim güncellenemedi: "+e.message,"error");
+      else{
+        showMessage("Bildirim okundu olarak işaretlendi.","success");
+        await renderNotifications();
+      }
+    };
+  });
+}
+
+/* DESTEK MERKEZİ */
+async function renderSupport(){
+  $("contentArea").innerHTML=`
+    <h2 class="content-title">Destek Merkezi</h2>
+    <p class="content-description">Bir sorun yaşadığında bize destek talebi gönderebilirsin.</p>
+    <div class="panel">
+      <h3>Yeni destek talebi</h3>
+      <form id="supportForm" style="margin-top:14px">
+        <div class="field">
+          <label for="supportSubject">Konu</label>
+          <input id="supportSubject" required maxlength="180" placeholder="Örneğin: Hesabıma giriş yapamıyorum">
+        </div>
+        <div class="field">
+          <label for="supportMessage">Mesajın</label>
+          <textarea id="supportMessage" required maxlength="4000" placeholder="Sorununu ayrıntılı anlat..."></textarea>
+        </div>
+        <button class="primary" type="submit">Destek Talebi Gönder</button>
+      </form>
+    </div>
+    <h3 style="font-size:15px;margin:20px 0 10px">Önceki taleplerim</h3>
+    <div id="ticketList" class="data-list">Yükleniyor...</div>
+  `;
+
+  $("supportForm").onsubmit=async e=>{
+    e.preventDefault();
+    const f=e.currentTarget;
+    setBusy(f,true);
+    try{
+      const {error}=await client.from("support_tickets").insert({
+        user_id:currentUser.id,
+        subject:$("supportSubject").value.trim(),
+        message:$("supportMessage").value.trim()
+      });
+      if(error)throw error;
+      f.reset();
+      showMessage("Destek talebin gönderildi.","success");
+      await loadTickets();
+    }catch(err){
+      showMessage("Talep gönderilemedi: "+err.message,"error");
+    }finally{
+      setBusy(f,false);
+    }
+  };
+  await loadTickets();
+}
+
+async function loadTickets(){
+  const {data,error}=await client.from("support_tickets")
+    .select("id,subject,message,status,created_at")
+    .eq("user_id",currentUser.id).order("created_at",{ascending:false});
+  if(error)throw error;
+
+  const list=$("ticketList");
+  if(!data.length){
+    list.innerHTML='<div class="empty-state">Henüz destek talebin bulunmuyor.</div>';
+    return;
+  }
+
+  list.innerHTML=data.map(t=>`
+    <article class="data-item">
+      <h3>${escapeHTML(t.subject)}</h3>
+      <p>${escapeHTML(t.message)}</p>
+      <div class="meta">Durum: ${escapeHTML(t.status||"open")} · ${formatDate(t.created_at)}</div>
+    </article>
+  `).join("");
+}
+
+/* MESAJLAR */
+async function renderMessages(){
+  $("contentArea").innerHTML=`
+    <h2 class="content-title">Mesajlarım</h2>
+    <p class="content-description">Gönderdiğin ve aldığın mesajları burada görebilirsin.</p>
+    <div class="panel">
+      <h3>Yeni mesaj gönder</h3>
+      <p>Alıcının ELT Library hesap UUID bilgisini girmelisin. Bu bilgi e-posta adresi değildir.</p>
+      <form id="messageForm" style="margin-top:14px">
+        <div class="field">
+          <label for="receiverId">Alıcının kullanıcı UUID'si</label>
+          <input id="receiverId" required placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+        </div>
+        <div class="field">
+          <label for="messageSubject">Konu (isteğe bağlı)</label>
+          <input id="messageSubject" maxlength="180">
+        </div>
+        <div class="field">
+          <label for="messageBody">Mesaj</label>
+          <textarea id="messageBody" required maxlength="4000"></textarea>
+        </div>
+        <button class="primary" type="submit">Mesajı Gönder</button>
+      </form>
+    </div>
+    <div id="messageList" class="data-list">Yükleniyor...</div>
+  `;
+
+  $("messageForm").onsubmit=async e=>{
+    e.preventDefault();
+    const f=e.currentTarget;
+    setBusy(f,true);
+    try{
+      const receiver=$("receiverId").value.trim();
+      if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(receiver))
+        throw Error("Geçerli bir kullanıcı UUID'si gir.");
+      if(receiver===currentUser.id)throw Error("Kendine mesaj gönderemezsin.");
+
+      const {error}=await client.from("messages").insert({
+        sender_id:currentUser.id,
+        receiver_id:receiver,
+        subject:$("messageSubject").value.trim()||null,
+        message:$("messageBody").value.trim()
+      });
+      if(error)throw error;
+      f.reset();
+      showMessage("Mesaj gönderildi.","success");
+      await loadMessages();
+    }catch(err){
+      showMessage("Mesaj gönderilemedi: "+err.message,"error");
+    }finally{
+      setBusy(f,false);
+    }
+  };
+  await loadMessages();
+}
+
+async function loadMessages(){
+  const {data,error}=await client.from("messages")
+    .select("id,sender_id,receiver_id,subject,message,is_read,created_at")
+    .or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`)
+    .order("created_at",{ascending:false});
+  if(error)throw error;
+
+  const list=$("messageList");
+  if(!data.length){
+    list.innerHTML='<div class="empty-state">Henüz mesajın yok.</div>';
+    return;
+  }
+
+  list.innerHTML=data.map(m=>{
+    const sent=m.sender_id===currentUser.id;
+    return `
+      <article class="data-item">
+        <h3>${escapeHTML(m.subject||"Konu yok")}</h3>
+        <p>${escapeHTML(m.message)}</p>
+        <div class="meta">
+          ${sent?"Gönderilen":"Gelen"} · ${sent?"Alıcı":"Gönderen"}:
+          ${escapeHTML(sent?m.receiver_id:m.sender_id)} ·
+          ${formatDate(m.created_at)} · ${m.is_read?"Okundu":"Okunmadı"}
+        </div>
+        ${!sent&&!m.is_read?`
+          <div class="inline-actions">
+            <button class="small-button" data-read-message="${m.id}">Okundu olarak işaretle</button>
+          </div>`:""}
+      </article>
+    `;
+  }).join("");
+
+  list.querySelectorAll("[data-read-message]").forEach(b=>{
+    b.onclick=async()=>{
+      const {error:e}=await client.from("messages").update({is_read:true})
+        .eq("id",b.dataset.readMessage).eq("receiver_id",currentUser.id);
+      if(e)showMessage("Mesaj güncellenemedi: "+e.message,"error");
+      else{
+        showMessage("Mesaj okundu olarak işaretlendi.","success");
+        await loadMessages();
+      }
+    };
+  });
+}
+
+/* ÖĞRETMEN - ÖĞRENCİLER */
+async function renderStudents(){
+  if(currentProfile.account_type!=="teacher"||currentProfile.teacher_status!=="approved"){
+    renderEmpty("Öğrencilerim","Bu alan yalnızca onaylanmış öğretmen hesaplarına açıktır.");
     return;
   }
 
   $("contentArea").innerHTML=`
-    <h2 class="content-title">${item.title}</h2>
-    <p class="content-description">${item.description}</p>
-    <div class="feature-placeholder">
-      <div class="feature-icon">${item.icon}</div>
-      <h3>Bu bölüm hazırlanıyor</h3>
-      <p>${item.detail}</p>
+    <h2 class="content-title">Öğrencilerim</h2>
+    <p class="content-description">Öğrenci hesabının UUID bilgisini girerek hesabını sınıfına bağlayabilirsin.</p>
+    <div class="panel">
+      <form id="studentForm">
+        <div class="field">
+          <label for="studentId">Öğrencinin kullanıcı UUID'si</label>
+          <input id="studentId" required placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+        </div>
+        <button class="primary" type="submit">Öğrenci Ekle</button>
+      </form>
     </div>
-    <button class="secondary" id="backOverview">← Genel Bakışa Dön</button>
+    <div id="studentList" class="data-list">Yükleniyor...</div>
   `;
-  $("backOverview").onclick=()=>openSection("overview");
+
+  $("studentForm").onsubmit=async e=>{
+    e.preventDefault();
+    const f=e.currentTarget;
+    setBusy(f,true);
+    try{
+      const student=$("studentId").value.trim();
+      if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(student))
+        throw Error("Geçerli bir öğrenci UUID'si gir.");
+      if(student===currentUser.id)throw Error("Kendi hesabını öğrenci olarak ekleyemezsin.");
+
+      const {data:studentProfile,error:se}=await client.from("profiles")
+        .select("id,full_name,account_type").eq("id",student).maybeSingle();
+      if(se)throw se;
+      if(!studentProfile)throw Error("Bu UUID ile eşleşen profil bulunamadı.");
+      if(studentProfile.account_type!=="student")throw Error("Seçilen hesap öğrenci hesabı değil.");
+
+      const {error}=await client.from("teacher_student_links").insert({
+        teacher_id:currentUser.id,student_id:student
+      });
+      if(error)throw error;
+      f.reset();
+      showMessage("Öğrenci hesabınla ilişkilendirildi.","success");
+      await loadStudents();
+    }catch(err){
+      showMessage("Öğrenci eklenemedi: "+err.message,"error");
+    }finally{
+      setBusy(f,false);
+    }
+  };
+  await loadStudents();
+}
+
+async function loadStudents(){
+  const {data,error}=await client.from("teacher_student_links")
+    .select("id,student_id,created_at")
+    .eq("teacher_id",currentUser.id).order("created_at",{ascending:false});
+  if(error)throw error;
+
+  const list=$("studentList");
+  if(!data.length){
+    list.innerHTML='<div class="empty-state">Henüz hesabına bağlı öğrenci yok.</div>';
+    return;
+  }
+
+  const ids=data.map(x=>x.student_id);
+  const {data:profiles,error:pe}=await client.from("profiles")
+    .select("id,full_name,email").in("id",ids);
+  if(pe)throw pe;
+
+  const map=new Map((profiles||[]).map(p=>[p.id,p]));
+  list.innerHTML=data.map(x=>{
+    const p=map.get(x.student_id);
+    return `
+      <article class="data-item">
+        <h3>${escapeHTML(p?.full_name||"Öğrenci profili")}</h3>
+        <p>${escapeHTML(p?.email||x.student_id)}</p>
+        <div class="meta">Bağlantı tarihi: ${formatDate(x.created_at)}</div>
+        <div class="inline-actions">
+          <button class="small-button danger" data-unlink-student="${x.id}">Öğrenciyi Kaldır</button>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  list.querySelectorAll("[data-unlink-student]").forEach(b=>{
+    b.onclick=async()=>{
+      if(!confirm("Bu öğrenciyi listenden kaldırmak istiyor musun?"))return;
+      const {error:e}=await client.from("teacher_student_links").delete()
+        .eq("id",b.dataset.unlinkStudent).eq("teacher_id",currentUser.id);
+      if(e)showMessage("Öğrenci kaldırılamadı: "+e.message,"error");
+      else{
+        showMessage("Öğrenci listenden kaldırıldı.","success");
+        await loadStudents();
+      }
+    };
+  });
+}
+
+/* ŞİMDİLİK GÜVENLİK NEDENİYLE DEVRE DIŞI */
+const placeholders={
+  "one-time":{
+    title:"Tek Kullanımlık Kod",
+    icon:"⌁",
+    desc:"5 dakika geçerli ve yalnızca bir kez kullanılabilen giriş kodu.",
+    detail:"Bu özellik henüz etkin değil. Kod üretimi ve doğrulaması mutlaka sunucu tarafında, süre ve tek kullanım kontrolüyle yapılmalıdır. Şimdilik burada kod üretmiyoruz."
+  },
+  delete:{
+    title:"Hesabımı Sil",
+    icon:"♧",
+    desc:"Hesabını kalıcı olarak silme işlemi.",
+    detail:"Güvenli hesap silme için sunucu tarafında doğrulama gerekir. Bu nedenle bu sayfadan hesabın doğrudan silinmesine izin verilmiyor."
+  }
+};
+
+function renderPlaceholder(section){
+  const x=placeholders[section];
+  $("contentArea").innerHTML=`
+    <h2 class="content-title">${x.title}</h2>
+    <p class="content-description">${x.desc}</p>
+    <div class="feature-placeholder">
+      <div class="feature-icon">${x.icon}</div>
+      <h3>Bu özellik henüz etkin değil</h3>
+      <p>${x.detail}</p>
+    </div>
+  `;
 }
 
 /* BÖLÜM GEÇİŞLERİ */
-function openSection(section){
+async function openSection(section){
   clearMessage();
-
-  document.querySelectorAll(".side-link[data-section]").forEach(button=>{
-    button.classList.toggle("active",button.dataset.section===section);
+  document.querySelectorAll(".side-link[data-section]").forEach(b=>{
+    b.classList.toggle("active",b.dataset.section===section);
   });
 
   const renderers={
     overview:renderOverview,
     profile:renderProfile,
     school:renderSchool,
-    password:renderPassword
+    password:renderPassword,
+    favorites:renderFavorites,
+    downloads:renderDownloads,
+    notifications:renderNotifications,
+    messages:renderMessages,
+    support:renderSupport,
+    students:renderStudents
   };
-
-  if(renderers[section])renderers[section]();
-  else renderFeature(section);
 
   const url=new URL(location.href);
   url.searchParams.set("section",section);
-  history.replaceState({}, "", url);
+  history.replaceState({},"",url);
+
+  try{
+    if(renderers[section])await renderers[section]();
+    else if(placeholders[section])renderPlaceholder(section);
+    else renderOverview();
+  }catch(error){
+    $("contentArea").innerHTML='<div class="empty-state">Bu bölüm yüklenemedi.</div>';
+    showMessage("Bölüm yüklenemedi: "+error.message,"error");
+  }
 }
 
-document.querySelectorAll(".side-link[data-section]").forEach(button=>{
-  button.addEventListener("click",()=>openSection(button.dataset.section));
+document.querySelectorAll(".side-link[data-section]").forEach(b=>{
+  b.addEventListener("click",()=>openSection(b.dataset.section));
 });
-
-/* PROFİLİ YENİLE */
-async function refreshProfile(){
-  const {data,error}=await client.from("profiles")
-    .select("full_name,email,account_type,teacher_status,school_name,branch")
-    .eq("id",currentUser.id).single();
-
-  if(error)throw error;
-  currentProfile=data;
-  updateSidebar();
-}
-
-function updateSidebar(){
-  const name=currentProfile?.full_name||"Kullanıcı";
-  $("sidebarName").textContent=name;
-  $("sidebarEmail").textContent=currentUser?.email||"";
-  $("userAvatar").textContent=name.trim().charAt(0).toLocaleUpperCase("tr-TR")||"U";
-
-  const isTeacher=currentProfile?.account_type==="teacher";
-  $("teacherMenu").classList.toggle("hidden",!isTeacher);
-}
 
 /* HESAP PANELİNİ YÜKLE */
 async function loadDashboard(user){
@@ -1126,23 +1094,21 @@ async function loadDashboard(user){
     }
 
     currentProfile=profile;
-
     $("authArea").classList.add("hidden");
     $("recoveryArea").classList.add("hidden");
     $("dashboard").classList.remove("hidden");
-
     updateSidebar();
 
-    const requestedSection=new URLSearchParams(location.search).get("section")||"overview";
-    openSection(requestedSection);
+    const section=new URLSearchParams(location.search).get("section")||"overview";
+    await openSection(section);
 
     if(user.user_metadata?.requested_role==="teacher"&&
-       profile.account_type==="student"&&
-       !profile.teacher_status){
+       profile.account_type==="student"&&!profile.teacher_status){
+
       $("contentArea").insertAdjacentHTML("beforeend",`
         <div class="panel" id="applicationPanel">
           <h3>Öğretmen başvurunu tamamla</h3>
-          <p>Öğretmen hesabı seçerek kayıt olduğun için başvuru bilgilerini tamamlaman gerekiyor.</p>
+          <p>Öğretmen hesabı seçerek kayıt olduğun için başvuru bilgilerini burada tamamlayabilirsin.</p>
           <form id="applicationForm" style="margin-top:15px">
             <div class="field">
               <label for="applicationSchool">Okul adı</label>
@@ -1165,27 +1131,27 @@ async function loadDashboard(user){
         </div>
       `);
 
-      $("applicationForm").addEventListener("submit",async event=>{
-        event.preventDefault();
-        const form=event.currentTarget;
-        setBusy(form,true);
+      $("applicationForm").onsubmit=async e=>{
+        e.preventDefault();
+        const f=e.currentTarget;
+        setBusy(f,true);
         try{
-          const {error}=await client.from("teacher_applications").insert({
+          const {error:e2}=await client.from("teacher_applications").insert({
             user_id:user.id,
             school_name:$("applicationSchool").value.trim(),
             branch:$("applicationBranch").value.trim(),
             experience:$("applicationExperience").value.trim()||null,
             application_note:$("applicationNote").value.trim()||null
           });
-          if(error)throw error;
+          if(e2)throw e2;
           showMessage("Öğretmen başvurun alındı! Yönetici onayı bekleniyor.","success");
-          await loadDashboard(user);
-        }catch(error){
-          showMessage("Başvuru gönderilemedi: "+error.message,"error");
+          $("applicationPanel").remove();
+        }catch(err){
+          showMessage("Başvuru gönderilemedi: "+err.message,"error");
         }finally{
-          setBusy(form,false);
+          setBusy(f,false);
         }
-      });
+      };
     }
   })();
 
@@ -1204,12 +1170,10 @@ $("logoutButton").onclick=async()=>{
 
   currentUser=null;
   currentProfile=null;
-
   $("dashboard").classList.add("hidden");
   $("authArea").classList.remove("hidden");
   $("recoveryArea").classList.add("hidden");
-
-  history.replaceState({}, "", "auth.html");
+  history.replaceState({},"","auth.html");
   showTab("login");
   showMessage("Güvenli çıkış yapıldı.","success");
 };
@@ -1229,13 +1193,11 @@ async function startApp(){
   client=window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_PUBLISHABLE_KEY,
-    {
-      auth:{
-        persistSession:true,
-        autoRefreshToken:true,
-        detectSessionInUrl:true
-      }
-    }
+    {auth:{
+      persistSession:true,
+      autoRefreshToken:true,
+      detectSessionInUrl:true
+    }}
   );
 
   client.auth.onAuthStateChange((event,session)=>{
