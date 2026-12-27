@@ -1156,9 +1156,13 @@ async function openSection(section){
   showMessage("Bölüm yüklenemedi: "+error.message,"error");
  }
 }
+
 document.querySelectorAll(".side-link[data-section]").forEach(b=>{
  b.addEventListener("click",()=>openSection(b.dataset.section));
 });
+
+/* HESAP PANELİNİ YÜKLE */
+async function loadDashboard(user){
   if(!user||!client)return;
   if(dashboardRequest)return dashboardRequest;
 
