@@ -208,6 +208,13 @@ h1{
     margin-top:5px;
 }
 
+.file-actions{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    flex-shrink:0;
+}
+
 .open-file{
     border:0;
     background:#edf4ff;
@@ -220,21 +227,15 @@ h1{
     flex-shrink:0;
 }
 
-.open-file:hover{
-    .file-actions{
-    display:flex;
-    align-items:center;
-    gap:7px;
-    flex-shrink:0;
-}
+.open-file:hover{background:#dceaff}
 
 .favorite-button{
     border:1px solid #d9e4f2;
     background:white;
     color:#71829a;
     border-radius:8px;
-    padding:9px 11px;
-    font-size:16px;
+    padding:8px 11px;
+    font-size:18px;
     cursor:pointer;
     transition:.2s;
 }
@@ -250,8 +251,6 @@ h1{
     opacity:.5;
     cursor:wait;
 }
-    background:#dceaff;
-}
 
 .empty-state{
     background:white;
@@ -261,6 +260,7 @@ h1{
     text-align:center;
     color:var(--muted);
     line-height:1.7;
+    grid-column:1/-1;
 }
 
 .empty-icon{
@@ -400,6 +400,8 @@ footer{
 @media(max-width:380px){
     .open-file{padding:8px;font-size:11px}
     .file-card{gap:9px}
+    .file-actions{gap:5px}
+    .favorite-button{padding:7px 9px}
 }
 </style>
 </head>
@@ -458,12 +460,13 @@ footer{
 </div>
 
 <!-- GİRİŞ MODALI -->
+
 <div class="modal-overlay" id="loginModal">
     <div class="modal">
         <div class="modal-icon">🔐</div>
         <h2>Üyelik Gerekli</h2>
         <p>
-            Bu PDF dosyasını açabilmek için ELT Library hesabına
+            Bu işlemi gerçekleştirebilmek için ELT Library hesabına
             giriş yapmalısın.
         </p>
         <div class="modal-actions">
@@ -474,9 +477,11 @@ footer{
 </div>
 
 <!-- SUPABASE -->
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+
 /* SUPABASE AYARLARI */
 
 const SUPABASE_URL =
@@ -581,7 +586,7 @@ const categories = [
 ];
 
 
-/* SADECE 6. SINIFIN MEVCUT DOSYALARI */
+/* 6. SINIFIN MEVCUT DOSYALARI */
 
 const grade6Resources = {
 
@@ -651,7 +656,7 @@ const grade6Resources = {
 };
 
 
-/* SAYFA BİLGİLERİNİ OLUŞTUR */
+/* SAYFA BİLGİLERİ */
 
 const pageTitle = document.getElementById("pageTitle");
 const pageSubtitle = document.getElementById("pageSubtitle");
@@ -727,6 +732,112 @@ function renderCategories() {
 }
 
 
+/* FAVORİ KONTROLÜ */
+
+async function checkFavorite(resourcePath, button) {
+    try {
+        const { data: userData, error: userError } =
+            await db.auth.getUser();
+
+        if (userError) throw userError;
+
+        if (!userData.user) {
+            button.textContent = "♡";
+            button.title = "Giriş yaparak favorilerine ekleyebilirsin";
+            return;
+        }
+
+        const { data, error } = await db
+            .from("favorites")
+            .select("id")
+            .eq("user_id", userData.user.id)
+            .eq("resource_path", resourcePath)
+            .limit(1);
+
+        if (error) throw error;
+
+        if (data && data.length > 0) {
+            button.textContent = "♥";
+            button.classList.add("active");
+            button.title = "Favorilerden kaldır";
+        } else {
+            button.textContent = "♡";
+            button.classList.remove("active");
+            button.title = "Favorilere ekle";
+        }
+
+    } catch (error) {
+        console.error("Favori kontrol hatası:", error);
+    }
+}
+
+
+/* FAVORİ EKLE / KALDIR */
+
+async function toggleFavorite(resourceName, resourcePath, button) {
+    button.disabled = true;
+
+    try {
+        const { data: userData, error: userError } =
+            await db.auth.getUser();
+
+        if (userError) throw userError;
+
+        if (!userData.user) {
+            loginModal.classList.add("show");
+            return;
+        }
+
+        const userId = userData.user.id;
+
+        const { data: existing, error: checkError } =
+            await db
+                .from("favorites")
+                .select("id")
+                .eq("user_id", userId)
+                .eq("resource_path", resourcePath)
+                .limit(1);
+
+        if (checkError) throw checkError;
+
+        if (existing && existing.length > 0) {
+            const { error } = await db
+                .from("favorites")
+                .delete()
+                .eq("id", existing[0].id)
+                .eq("user_id", userId);
+
+            if (error) throw error;
+
+            button.textContent = "♡";
+            button.classList.remove("active");
+            button.title = "Favorilere ekle";
+
+        } else {
+            const { error } = await db
+                .from("favorites")
+                .insert({
+                    user_id: userId,
+                    resource_name: resourceName,
+                    resource_path: resourcePath
+                });
+
+            if (error) throw error;
+
+            button.textContent = "♥";
+            button.classList.add("active");
+            button.title = "Favorilerden kaldır";
+        }
+
+    } catch (error) {
+        console.error("Favori kaydetme hatası:", error);
+        alert("Favori işlemi gerçekleştirilemedi. Supabase izinlerini kontrol et.");
+    } finally {
+        button.disabled = false;
+    }
+}
+
+
 /* DOSYALARI GÖSTER */
 
 function renderFiles() {
@@ -791,17 +902,44 @@ function renderFiles() {
         info.appendChild(name);
         info.appendChild(type);
 
-        const button = document.createElement("button");
-        button.className = "open-file";
-        button.textContent = "Aç ↗";
+        const actions = document.createElement("div");
+        actions.className = "file-actions";
 
-        button.addEventListener("click", () => {
+        const objectPath =
+            "grade-6-cyd/" + fileName + ".pdf";
+
+        const favoriteButton = document.createElement("button");
+        favoriteButton.className = "favorite-button";
+        favoriteButton.type = "button";
+        favoriteButton.textContent = "♡";
+        favoriteButton.title = "Favorilere ekle";
+        favoriteButton.setAttribute("aria-label", "Favorilere ekle");
+
+        checkFavorite(objectPath, favoriteButton);
+
+        favoriteButton.addEventListener("click", async () => {
+            await toggleFavorite(
+                fileName,
+                objectPath,
+                favoriteButton
+            );
+        });
+
+        const openButton = document.createElement("button");
+        openButton.className = "open-file";
+        openButton.textContent = "Aç ↗";
+        openButton.type = "button";
+
+        openButton.addEventListener("click", () => {
             openPDF(fileName);
         });
 
+        actions.appendChild(favoriteButton);
+        actions.appendChild(openButton);
+
         card.appendChild(icon);
         card.appendChild(info);
-        card.appendChild(button);
+        card.appendChild(actions);
 
         fileList.appendChild(card);
     });
@@ -823,12 +961,13 @@ loginModal.addEventListener("click", event => {
 });
 
 
-/* GÜVENLİ PDF AÇMA */
+/* GÜVENLİ PDF AÇMA VE GEÇMİŞE KAYDETME */
 
 async function openPDF(fileName) {
 
-    /* Diğer sınıflar için 6. sınıf klasörünü kullanma. */
+    /* Diğer sınıflar için yanlış klasörü kullanma. */
     if (gradeNumber !== "6") {
+        alert("Bu sınıfın PDF kaynakları henüz bağlanmadı.");
         return;
     }
 
@@ -837,20 +976,13 @@ async function openPDF(fileName) {
     try {
         const { data, error } = await db.auth.getSession();
 
-        if (error) {
-            throw error;
-        }
+        if (error) throw error;
 
         if (!data.session) {
             loginModal.classList.add("show");
             return;
         }
 
-        /*
-          Yeni sekmeyi kullanıcı tıklaması sırasında aç.
-          Böylece tarayıcının açılır pencere engeline takılma
-          ihtimali azaltılır.
-        */
         newTab = window.open("about:blank", "_blank");
 
         if (!newTab) {
@@ -865,13 +997,32 @@ async function openPDF(fileName) {
                 .from(STORAGE_BUCKET)
                 .createSignedUrl(objectPath, SIGNED_URL_SECONDS);
 
-        if (signedError) {
-            throw signedError;
-        }
+        if (signedError) throw signedError;
 
         if (!signedData || !signedData.signedUrl) {
             throw new Error("Güvenli PDF bağlantısı oluşturulamadı.");
         }
+
+        /* KAYNAĞI İNDİRME GEÇMİŞİNE EKLE */
+
+        const userId = data.session.user.id;
+
+        const { error: historyError } = await db
+            .from("downloads")
+            .insert({
+                user_id: userId,
+                resource_name: fileName,
+                resource_path: objectPath
+            });
+
+        if (historyError) {
+            console.warn(
+                "İndirme geçmişine kaydedilemedi:",
+                historyError
+            );
+        }
+
+        /* PDF'Yİ AÇ */
 
         newTab.location.href = signedData.signedUrl;
 
