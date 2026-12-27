@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -910,173 +910,255 @@ async function loadMessages(){
 
 /* ÖĞRETMEN - ÖĞRENCİLER */
 async function renderStudents(){
-  if(currentProfile.account_type!=="teacher"||currentProfile.teacher_status!=="approved"){
-    renderEmpty("Öğrencilerim","Bu alan yalnızca onaylanmış öğretmen hesaplarına açıktır.");
-    return;
-  }
-
-  $("contentArea").innerHTML=`
-    <h2 class="content-title">Öğrencilerim</h2>
-    <p class="content-description">Öğrenci hesabının UUID bilgisini girerek hesabını sınıfına bağlayabilirsin.</p>
-    <div class="panel">
-      <form id="studentForm">
-        <div class="field">
-          <label for="studentId">Öğrencinin kullanıcı UUID'si</label>
-          <input id="studentId" required placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
-        </div>
-        <button class="primary" type="submit">Öğrenci Ekle</button>
-      </form>
-    </div>
-    <div id="studentList" class="data-list">Yükleniyor...</div>
-  `;
-
-  $("studentForm").onsubmit=async e=>{
-    e.preventDefault();
-    const f=e.currentTarget;
-    setBusy(f,true);
-    try{
-      const student=$("studentId").value.trim();
-      if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(student))
-        throw Error("Geçerli bir öğrenci UUID'si gir.");
-      if(student===currentUser.id)throw Error("Kendi hesabını öğrenci olarak ekleyemezsin.");
-
-      const {data:studentProfile,error:se}=await client.from("profiles")
-        .select("id,full_name,account_type").eq("id",student).maybeSingle();
-      if(se)throw se;
-      if(!studentProfile)throw Error("Bu UUID ile eşleşen profil bulunamadı.");
-      if(studentProfile.account_type!=="student")throw Error("Seçilen hesap öğrenci hesabı değil.");
-
-      const {error}=await client.from("teacher_student_links").insert({
-        teacher_id:currentUser.id,student_id:student
-      });
-      if(error)throw error;
-      f.reset();
-      showMessage("Öğrenci hesabınla ilişkilendirildi.","success");
-      await loadStudents();
-    }catch(err){
-      showMessage("Öğrenci eklenemedi: "+err.message,"error");
-    }finally{
-      setBusy(f,false);
-    }
-  };
-  await loadStudents();
+ if(currentProfile.account_type!=="teacher"||currentProfile.teacher_status!=="approved"){
+  renderEmpty("Öğrencilerim","Bu alan yalnızca onaylanmış öğretmen hesaplarına açıktır.");
+  return;
+ }
+ $("contentArea").innerHTML=`
+  <h2 class="content-title">Öğrencilerim</h2>
+  <p class="content-description">Öğrenciler, Tek Kullanımlık Kod bölümünden oluşturdukları kodu sana iletebilir. Kodu orada kullanarak hesabına bağlayabilirsin.</p>
+  <div id="studentList" class="data-list">Yükleniyor...</div>`;
+ await loadStudents();
 }
 
 async function loadStudents(){
-  const {data,error}=await client.from("teacher_student_links")
-    .select("id,student_id,created_at")
-    .eq("teacher_id",currentUser.id).order("created_at",{ascending:false});
-  if(error)throw error;
+ const {data,error}=await client
+  .from("teacher_student_links")
+  .select("id,student_id,created_at")
+  .eq("teacher_id",currentUser.id)
+  .order("created_at",{ascending:false});
 
-  const list=$("studentList");
-  if(!data.length){
-    list.innerHTML='<div class="empty-state">Henüz hesabına bağlı öğrenci yok.</div>';
-    return;
-  }
+ if(error)throw error;
 
-  const ids=data.map(x=>x.student_id);
-  const {data:profiles,error:pe}=await client.from("profiles")
-    .select("id,full_name,email").in("id",ids);
-  if(pe)throw pe;
+ const list=$("studentList");
+ if(!data.length){
+  list.innerHTML='<div class="empty-state">Henüz hesabına bağlı öğrenci yok.</div>';
+  return;
+ }
 
-  const map=new Map((profiles||[]).map(p=>[p.id,p]));
-  list.innerHTML=data.map(x=>{
-    const p=map.get(x.student_id);
-    return `
-      <article class="data-item">
-        <h3>${escapeHTML(p?.full_name||"Öğrenci profili")}</h3>
-        <p>${escapeHTML(p?.email||x.student_id)}</p>
-        <div class="meta">Bağlantı tarihi: ${formatDate(x.created_at)}</div>
-        <div class="inline-actions">
-          <button class="small-button danger" data-unlink-student="${x.id}">Öğrenciyi Kaldır</button>
-        </div>
-      </article>
-    `;
-  }).join("");
+ const ids=data.map(x=>x.student_id);
+ const {data:profiles,error:pe}=await client
+  .from("profiles")
+  .select("id,full_name,email")
+  .in("id",ids);
 
-  list.querySelectorAll("[data-unlink-student]").forEach(b=>{
-    b.onclick=async()=>{
-      if(!confirm("Bu öğrenciyi listenden kaldırmak istiyor musun?"))return;
-      const {error:e}=await client.from("teacher_student_links").delete()
-        .eq("id",b.dataset.unlinkStudent).eq("teacher_id",currentUser.id);
-      if(e)showMessage("Öğrenci kaldırılamadı: "+e.message,"error");
-      else{
-        showMessage("Öğrenci listenden kaldırıldı.","success");
-        await loadStudents();
-      }
-    };
-  });
+ if(pe)throw pe;
+
+ const map=new Map((profiles||[]).map(p=>[p.id,p]));
+
+ list.innerHTML=data.map(x=>{
+  const p=map.get(x.student_id);
+  return `
+   <article class="data-item">
+    <h3>${escapeHTML(p?.full_name||"Öğrenci profili")}</h3>
+    <p>${escapeHTML(p?.email||x.student_id)}</p>
+    <div class="meta">Bağlantı tarihi: ${formatDate(x.created_at)}</div>
+    <div class="inline-actions">
+     <button class="small-button danger" data-unlink-student="${x.id}">Öğrenciyi Kaldır</button>
+    </div>
+   </article>`;
+ }).join("");
+
+ list.querySelectorAll("[data-unlink-student]").forEach(b=>{
+  b.onclick=async()=>{
+   if(!confirm("Bu öğrenciyi listenden kaldırmak istiyor musun?"))return;
+   const {error:e}=await client
+    .from("teacher_student_links")
+    .delete()
+    .eq("id",b.dataset.unlinkStudent)
+    .eq("teacher_id",currentUser.id);
+
+   if(e)showMessage("Öğrenci kaldırılamadı: "+e.message,"error");
+   else{
+    showMessage("Öğrenci listenden kaldırıldı.","success");
+    await loadStudents();
+   }
+  };
+ });
 }
 
-/* ŞİMDİLİK GÜVENLİK NEDENİYLE DEVRE DIŞI */
 const placeholders={
-  "one-time":{
-    title:"Tek Kullanımlık Kod",
-    icon:"⌁",
-    desc:"5 dakika geçerli ve yalnızca bir kez kullanılabilen giriş kodu.",
-    detail:"Bu özellik henüz etkin değil. Kod üretimi ve doğrulaması mutlaka sunucu tarafında, süre ve tek kullanım kontrolüyle yapılmalıdır. Şimdilik burada kod üretmiyoruz."
-  },
-  delete:{
-    title:"Hesabımı Sil",
-    icon:"♧",
-    desc:"Hesabını kalıcı olarak silme işlemi.",
-    detail:"Güvenli hesap silme için sunucu tarafında doğrulama gerekir. Bu nedenle bu sayfadan hesabın doğrudan silinmesine izin verilmiyor."
-  }
+ delete:{
+  title:"Hesabımı Sil",
+  icon:"♧",
+  desc:"Hesabını kalıcı olarak silme işlemi.",
+  detail:"Güvenli hesap silme için sunucu tarafında doğrulama gerekir. Bu nedenle bu sayfadan hesabın doğrudan silinmesine izin verilmiyor."
+ }
 };
 
-function renderPlaceholder(section){
-  const x=placeholders[section];
+async function renderOneTimeCode(){
+ const role=currentProfile?.account_type;
+
+ // ÖĞRENCİ: KOD OLUŞTUR
+ if(role==="student"){
   $("contentArea").innerHTML=`
-    <h2 class="content-title">${x.title}</h2>
-    <p class="content-description">${x.desc}</p>
-    <div class="feature-placeholder">
-      <div class="feature-icon">${x.icon}</div>
-      <h3>Bu özellik henüz etkin değil</h3>
-      <p>${x.detail}</p>
+   <h2 class="content-title">Tek Kullanımlık Kod</h2>
+   <p class="content-description">Öğretmenine göndermek için kişisel bağlantı kodunu oluştur. Kod 15 dakika geçerlidir ve yalnızca bir kez kullanılabilir.</p>
+
+   <div class="panel">
+    <h3>Öğretmenine bağlan</h3>
+    <p>Yeni bir kod oluşturduğunda kodu öğretmenine ilet. Öğretmenin bu kodu kendi hesabındaki Tek Kullanımlık Kod bölümünde kullanacak.</p>
+
+    <button class="primary" id="createLinkCode" type="button">Kod Oluştur</button>
+
+    <div id="generatedCodeArea" class="hidden" style="margin-top:16px">
+     <label for="generatedCode">Öğretmenine ileteceğin kod</label>
+     <input id="generatedCode" readonly style="font-size:22px;font-weight:850;letter-spacing:4px;text-align:center">
+
+     <p class="note" style="margin-top:10px">Bu kod 15 dakika sonra geçersiz olur. Kodu yalnızca öğretmeninle paylaş.</p>
+
+     <button class="secondary" id="copyLinkCode" type="button">Kodu Kopyala</button>
     </div>
-  `;
-}
+   </div>`;
 
-/* BÖLÜM GEÇİŞLERİ */
-async function openSection(section){
-  clearMessage();
-  document.querySelectorAll(".side-link[data-section]").forEach(b=>{
-    b.classList.toggle("active",b.dataset.section===section);
-  });
+  $("createLinkCode").onclick=async()=>{
+   const b=$("createLinkCode");
+   b.disabled=true;
+   b.textContent="Kod oluşturuluyor...";
 
-  const renderers={
-    overview:renderOverview,
-    profile:renderProfile,
-    school:renderSchool,
-    password:renderPassword,
-    favorites:renderFavorites,
-    downloads:renderDownloads,
-    notifications:renderNotifications,
-    messages:renderMessages,
-    support:renderSupport,
-    students:renderStudents
+   try{
+    const {data,error}=await client.rpc("create_student_link_code");
+    if(error)throw error;
+
+    $("generatedCode").value=data;
+    $("generatedCodeArea").classList.remove("hidden");
+    showMessage("Kodun oluşturuldu! 15 dakika içinde öğretmenine ilet.","success");
+   }catch(err){
+    showMessage("Kod oluşturulamadı: "+err.message,"error");
+   }finally{
+    b.disabled=false;
+    b.textContent="Yeni Kod Oluştur";
+   }
   };
 
-  const url=new URL(location.href);
-  url.searchParams.set("section",section);
-  history.replaceState({},"",url);
+  $("copyLinkCode").onclick=async()=>{
+   const value=$("generatedCode").value;
+   try{
+    await navigator.clipboard.writeText(value);
+    showMessage("Kod panoya kopyalandı.","success");
+   }catch(_){
+    $("generatedCode").select();
+    showMessage("Kod seçildi. Kopyalamak için Ctrl+C tuşlarına bas.","info");
+   }
+  };
+  return;
+ }
 
-  try{
-    if(renderers[section])await renderers[section]();
-    else if(placeholders[section])renderPlaceholder(section);
-    else renderOverview();
-  }catch(error){
-    $("contentArea").innerHTML='<div class="empty-state">Bu bölüm yüklenemedi.</div>';
-    showMessage("Bölüm yüklenemedi: "+error.message,"error");
+ // ÖĞRETMEN: ÖĞRENCİ KODUNU KULLAN
+ if(role==="teacher"){
+  if(currentProfile.teacher_status!=="approved"){
+   $("contentArea").innerHTML=`
+    <h2 class="content-title">Tek Kullanımlık Kod</h2>
+    <div class="empty-state">Öğrenci kodu kullanabilmek için öğretmen hesabının yönetici tarafından onaylanması gerekiyor.</div>`;
+   return;
   }
+
+  $("contentArea").innerHTML=`
+   <h2 class="content-title">Tek Kullanımlık Kod</h2>
+   <p class="content-description">Öğrencinin oluşturduğu kodu buraya girerek onu öğrenci listene ekleyebilirsin. Kod 15 dakika geçerlidir ve yalnızca bir kez kullanılabilir.</p>
+
+   <div class="panel">
+    <form id="redeemCodeForm">
+     <div class="field">
+      <label for="studentLinkCode">Öğrencinin kodu</label>
+      <input
+       id="studentLinkCode"
+       required
+       maxlength="8"
+       minlength="8"
+       autocomplete="off"
+       placeholder="ÖRNEK: A1B2C3D4"
+       style="text-transform:uppercase;letter-spacing:3px;text-align:center;font-weight:800">
+     </div>
+
+     <button class="primary" type="submit">Kodu Kullan ve Öğrenciyi Ekle</button>
+    </form>
+   </div>`;
+
+  $("redeemCodeForm").onsubmit=async e=>{
+   e.preventDefault();
+   const f=e.currentTarget;
+   setBusy(f,true);
+
+   try{
+    const code=$("studentLinkCode").value.trim().toUpperCase();
+    const {data,error}=await client.rpc(
+     "redeem_student_link_code",
+     {p_code:code}
+    );
+
+    if(error)throw error;
+
+    showMessage("Öğrenci hesabına başarıyla bağlandı!","success");
+    await openSection("students");
+   }catch(err){
+    showMessage("Kod kullanılamadı: "+err.message,"error");
+   }finally{
+    setBusy(f,false);
+   }
+  };
+  return;
+ }
+
+ $("contentArea").innerHTML=`
+  <h2 class="content-title">Tek Kullanımlık Kod</h2>
+  <div class="empty-state">Bu özellik öğrenci ve onaylanmış öğretmen hesapları içindir.</div>`;
 }
 
-document.querySelectorAll(".side-link[data-section]").forEach(b=>{
-  b.addEventListener("click",()=>openSection(b.dataset.section));
-});
+function renderPlaceholder(section){
+ const x=placeholders[section];
+ $("contentArea").innerHTML=`
+  <h2 class="content-title">${x.title}</h2>
+  <p class="content-description">${x.desc}</p>
+  <div class="feature-placeholder">
+   <div class="feature-icon">${x.icon}</div>
+   <h3>Bu özellik henüz etkin değil</h3>
+   <p>${x.detail}</p>
+  </div>`;
+}
 
-/* HESAP PANELİNİ YÜKLE */
-async function loadDashboard(user){
+async function openSection(section){
+ clearMessage();
+
+ document.querySelectorAll(".side-link[data-section]").forEach(b=>{
+  b.classList.toggle("active",b.dataset.section===section);
+ });
+
+ const renderers={
+  overview:renderOverview,
+  profile:renderProfile,
+  school:renderSchool,
+  password:renderPassword,
+  favorites:renderFavorites,
+  downloads:renderDownloads,
+  notifications:renderNotifications,
+  messages:renderMessages,
+  support:renderSupport,
+  students:renderStudents
+ };
+
+ const url=new URL(location.href);
+ url.searchParams.set("section",section);
+ history.replaceState({},"",url);
+
+ try{
+  if(section==="one-time"){
+   await renderOneTimeCode();
+  }else if(renderers[section]){
+   await renderers[section]();
+  }else if(placeholders[section]){
+   renderPlaceholder(section);
+  }else{
+   renderOverview();
+  }
+ }catch(error){
+  $("contentArea").innerHTML='<div class="empty-state">Bu bölüm yüklenemedi.</div>';
+  showMessage("Bölüm yüklenemedi: "+error.message,"error");
+ }
+}
+document.querySelectorAll(".side-link[data-section]").forEach(b=>{
+ b.addEventListener("click",()=>openSection(b.dataset.section));
+});
   if(!user||!client)return;
   if(dashboardRequest)return dashboardRequest;
 
